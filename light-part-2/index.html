@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive lesson for NCERT Class 10 Science Chapter 9 Light, Part 2: ray diagrams and image formation by concave and convex mirrors, Tables 9.1 and 9.2.">
+<style>
+:root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Light: Mirror Images</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+/* Layout: same notebook page as the Statistics lessons. Centred column on faint graph paper, a red margin rule, lesson numbers written in the margin. */
+:root{
+  --paper:#F5F7FB;
+  --sheet:#FFFFFF;
+  --grid:#E6EBF3;
+  --ink:#16213A;
+  --ink-2:#47536E;
+  --ink-3:#5F6A84;
+  --rule:#D2DAE8;
+  --pen:#2A51C2;
+  --pen-ink:#FFFFFF;
+  --pen-soft:#E8EDFB;
+  --pen-faint:#F3F6FD;
+  --red:#C03636;
+  --hl:rgba(255,214,0,.48);
+  --good:#17744A;
+  --good-soft:#E2F2E9;
+  --bad:#B3261E;
+  --bad-soft:#FBE6E4;
+  --f-display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+  --f-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+    --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+    --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+  --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+  --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+  color-scheme:dark;
+}
+
+html{font-size:100%; scroll-behavior:smooth}
+html.big{font-size:118.75%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:1.0625rem;
+  line-height:1.6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+b,strong{font-weight:700}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px; border-radius:4px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top, 0px); z-index:20;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{max-width:980px; margin:0 auto; padding:.5rem 16px; display:flex; align-items:center; gap:.9rem}
+.brand{font-family:var(--f-display); font-weight:700; font-size:1.1rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+.brand span{color:var(--red)}
+.nav{display:flex; gap:.2rem; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap; text-decoration:none; color:var(--ink-2); font-size:.875rem; padding:.3rem .6rem; border-radius:999px}
+.nav a b{font-family:var(--f-hand); color:var(--red); font-size:1.1rem; margin-right:.15rem}
+.nav a:hover{background:var(--pen-soft); color:var(--ink)}
+.nav a:focus-visible{outline-offset:-3px}
+.nav a[aria-current="true"]{background:var(--pen-soft); color:var(--ink); font-weight:700}
+
+/* ---------- page + notebook margin ---------- */
+.page{max-width:980px; margin:0 auto; padding-inline:16px; padding-block:1rem 4rem; position:relative}
+.page::before{content:""; position:absolute; top:0; bottom:0; left:calc(16px + 4.6rem); border-left:2px solid var(--red); opacity:.5; pointer-events:none}
+.hero,.lesson{position:relative; padding-left:6rem}
+.lesson{padding-block:2.75rem; border-top:1px dashed var(--rule); scroll-margin-top:3.5rem}
+.qno{position:absolute; left:0; top:2.45rem; width:4rem; text-align:right; font-family:var(--f-hand); font-weight:700; font-size:2.7rem; line-height:1; color:var(--red)}
+.lesson > p,.lesson > h3,.lesson > ul,.lesson > ol,.hero p{max-width:66ch}
+@media (max-width:760px){
+  .page::before{display:none}
+  .hero,.lesson{padding-left:0}
+  .qno{position:static; display:block; width:auto; text-align:left; font-size:2.1rem; margin-bottom:.1rem}
+}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--f-display); color:var(--ink); text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2.1rem, 1.45rem + 3vw, 3.4rem); font-weight:700; letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem, 1.35rem + 1.8vw, 2.45rem); font-weight:700; margin-bottom:.9rem}
+h3{font-size:1.35rem; font-weight:600; margin:2.4rem 0 .6rem}
+h4{font-size:1.08rem; font-weight:600; margin-bottom:.3rem}
+p{margin:0 0 .9rem}
+.eyebrow{font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin-bottom:.6rem}
+.lead{font-size:1.18rem; color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.hl{background:linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 90%, transparent 90%); padding:0 .12em; border-radius:2px}
+.note{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; line-height:1.2; font-weight:500; margin:.6rem 0 1rem}
+.aside{font-size:.95rem; color:var(--ink-2); border-left:3px solid var(--rule); padding-left:.9rem}
+.steps-list{padding-left:1.4rem; margin:.4rem 0 1rem}
+.steps-list li{margin-bottom:.3rem; padding-left:.2rem}
+.steps-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+
+/* ---------- maths typesetting ---------- */
+.math{font-family:var(--f-math); font-size:1.22em; white-space:nowrap; line-height:1}
+.math i,.mi{font-family:var(--f-math); font-style:italic}
+.xbar{display:inline-block; position:relative; font-family:var(--f-math); font-style:italic; padding:0 .04em}
+.xbar::before{content:""; position:absolute; left:.1em; right:0; top:.08em; border-top:.065em solid currentColor}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .18em}
+.frac > span:first-child{padding:0 .3em .14em; border-bottom:.06em solid currentColor}
+.frac > span:last-child{padding:.14em .3em 0}
+.qm{color:var(--red); font-weight:600}
+
+.formula-box{display:inline-flex; flex-direction:column; align-items:center; gap:.6rem; border:2px solid var(--ink); border-radius:3px; padding:1.1rem 1.6rem; background:var(--sheet); max-width:100%}
+.formula-box .math{font-size:1.65rem}
+.formula-box .cap{font-size:.85rem; color:var(--ink-2); text-align:center}
+.formula-box.small{padding:.8rem 1.2rem; gap:.45rem}
+.formula-box.small .math{font-size:1.35rem}
+@media (max-width:480px){.formula-box{padding:1rem}.formula-box .math{font-size:1.35rem}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:2.5rem 2.75rem; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:2rem; align-items:center}
+.hero-goal{display:flex; flex-direction:column; align-items:flex-start; gap:.7rem}
+.hero-goal .note{margin:0; transform:rotate(-2deg)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* ---------- panels & controls ---------- */
+.panel{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.25rem; min-width:0}
+.try{display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--pen); margin-bottom:.75rem}
+.try::before{content:""; width:.55rem; height:.55rem; border-radius:50%; background:var(--pen)}
+.btn{font:700 .92rem/1.2 var(--f-body); border:1.5px solid var(--pen); color:var(--pen); background:transparent; border-radius:999px; padding:.45rem 1rem; cursor:pointer; transition:background .15s, color .15s}
+.btn:hover{background:var(--pen-soft)}
+.btn.primary{background:var(--pen); color:var(--pen-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn.small{padding:.3rem .65rem; font-size:.85rem}
+.btn-row{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.seg{display:inline-flex; flex-wrap:wrap; gap:3px; border:1.5px solid var(--rule); border-radius:14px; padding:3px; max-width:100%}
+.seg button{font:700 .88rem/1.2 var(--f-body); border:0; background:transparent; color:var(--ink-2); padding:.42rem .8rem; border-radius:11px; cursor:pointer}
+.seg button:hover{background:var(--pen-soft); color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--pen); color:var(--pen-ink)}
+.ctrl-row{display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin-bottom:.9rem}
+.ctrl-label{font-size:.85rem; color:var(--ink-2); font-weight:700}
+select{font:1rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.switch{display:inline-flex; align-items:center; gap:.5rem; font-size:.88rem; font-weight:700; color:var(--ink-2); cursor:pointer; user-select:none}
+.switch input{appearance:none; -webkit-appearance:none; width:2.4rem; height:1.35rem; border-radius:999px; background:var(--rule); position:relative; cursor:pointer; transition:background .2s; margin:0; flex:none}
+.switch input::after{content:""; position:absolute; top:3px; left:3px; width:calc(1.35rem - 6px); height:calc(1.35rem - 6px); border-radius:50%; background:var(--sheet); transition:transform .2s}
+.switch input:checked{background:var(--pen)}
+.switch input:checked::after{transform:translateX(1.05rem)}
+.switch input:focus-visible{outline:3px solid var(--pen); outline-offset:2px}
+
+/* ---------- chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin:.25rem 0 1rem}
+.chip{font-family:var(--f-math); font-variant-numeric:lining-nums tabular-nums; font-size:1.05rem; min-width:2.7em; text-align:center; padding:.18rem .45rem; border:1px solid var(--rule); border-radius:6px; background:var(--sheet); color:var(--ink)}
+.chip.mid{background:var(--hl); border-color:var(--ink-3)}
+.chip.pick{border:2px solid var(--red); font-weight:600}
+.flip{font:1.08rem var(--f-math); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:8px; padding:.4rem .7rem; cursor:pointer; min-width:7.5rem; transition:background .15s, border-color .15s}
+.flip:hover{border-color:var(--pen)}
+.flip[aria-pressed="true"]{background:var(--pen-soft); border-color:var(--pen)}
+.flip b{font-weight:600}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; margin:.5rem 0 1rem; min-width:0}
+.tbl{border-collapse:collapse; width:100%; min-width:22rem; font-variant-numeric:lining-nums tabular-nums}
+.tbl th{font-size:.85rem; font-weight:700; color:var(--ink-2); text-align:center; padding:.5rem .6rem; border-bottom:2px solid var(--ink); white-space:nowrap; vertical-align:bottom}
+.tbl th .math{font-size:1.1rem; color:var(--ink)}
+.tbl td{font-family:var(--f-math); font-size:1.08rem; text-align:center; padding:.42rem .6rem; border-bottom:1px solid var(--rule); white-space:nowrap}
+.tbl tfoot td{border-top:2px solid var(--ink); border-bottom:3px double var(--ink); font-weight:600}
+.tbl td.hard{background:var(--hl)}
+.tbl th.rowh,.tbl td.rowh{text-align:left; font-family:var(--f-body); font-size:.88rem; font-weight:700; color:var(--ink-2)}
+.tbl tr.sumrow td,.tbl tr.sumrow th{border-top:2px solid var(--ink); font-weight:600}
+.tbl tbody th{border-bottom:1px solid var(--rule); white-space:nowrap}
+
+/* ---------- step-by-step table (walker) ---------- */
+.wk{outline:none; border-radius:8px}
+.wk:focus-visible{outline:3px solid var(--pen); outline-offset:6px}
+.w-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem .8rem; align-items:center; margin-bottom:.7rem}
+.w-stages{display:flex; flex-wrap:wrap; gap:.3rem}
+.w-stages button{font:700 .82rem/1.2 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink-2); border-radius:999px; padding:.25rem .7rem; cursor:pointer}
+.w-stages button i{font-family:var(--f-math)}
+.w-stages button:hover{border-color:var(--pen)}
+.w-stages button.done{border-color:var(--pen-soft); background:var(--pen-soft); color:var(--pen)}
+.w-stages button.now{border-color:var(--pen); background:var(--pen); color:var(--pen-ink)}
+.w-count{font-size:.85rem; color:var(--ink-3); font-weight:700; font-variant-numeric:tabular-nums}
+.w-params{display:flex; flex-wrap:wrap; gap:.5rem; margin:.1rem 0 .7rem}
+.pill{font-family:var(--f-math); font-size:1.15rem; border:1.5px solid var(--rule); border-radius:999px; padding:.15rem .8rem; background:var(--sheet)}
+.w-work{background:var(--paper); border:1.5px dashed var(--ink-3); border-radius:10px; padding:.75rem 1rem .85rem; min-height:7.4rem; display:flex; flex-direction:column; gap:.2rem; min-width:0}
+.w-h{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-3)}
+.w-h .ok{color:var(--good); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-h .shown{color:var(--ink-3); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-calc{font-family:var(--f-math); font-size:1.6rem; line-height:1.5; overflow-x:auto; white-space:nowrap; padding-block:.15rem; min-width:0}
+.w-note{font-size:.98rem; color:var(--ink-2)}
+.w-ask{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.35rem}
+.w-ask label{font-weight:700; font-size:.92rem}
+.w-ask input{width:7.5rem; font:1.2rem var(--f-math); padding:.3rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.w-ask input:focus{outline:none; box-shadow:0 0 0 3px var(--pen-soft); border-color:var(--pen)}
+.w-fb{font-size:.95rem; font-weight:700}
+.w-fb.bad{color:var(--bad)}
+.w-fb:empty{display:none}
+.w-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.w-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.w-ctrl .switch{margin-left:0}.w-calc{font-size:1.3rem; white-space:normal}.w-line .math{white-space:normal}}
+.wtbl td > span{display:inline-block}
+.wk tbody tr.cur > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.wk td.q{color:var(--ink-3)}
+.wk tr > td.src,.wk .pill.src,.wk .w-line.src{box-shadow:inset 0 0 0 2.5px var(--pen); background:var(--pen-soft)}
+.wk tr > td.tgt,.wk .pill.tgt,.wk .w-line.tgt{background:var(--hl); font-weight:600}
+.wk tr > td.ask,.wk .pill.ask,.wk .w-line.ask{box-shadow:inset 0 0 0 2.5px var(--red); color:var(--red); font-weight:600}
+.wk .pop > span,.wk .pill.pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes pop{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
+.w-res{display:flex; flex-direction:column; gap:.5rem}
+.w-line{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.6rem .85rem; border-radius:8px; background:var(--paper); overflow-x:auto}
+.w-line .math{font-size:1.3rem}
+.w-line.final{border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.wk .w-line.final.tgt{background:var(--hl)}
+
+/* ---------- derivation ---------- */
+.derive{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.85rem 1rem; align-items:center; margin:1rem 0 .8rem; background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.2rem}
+.derive .dv{display:contents}
+.derive .l{font-size:.9rem; color:var(--ink-2); max-width:17rem}
+.derive .r{min-width:0; overflow-x:auto; padding-block:.2rem}
+.derive .r .math{font-size:1.3rem}
+.derive .dv.last .r{background:var(--hl); border-radius:6px; padding:.4rem .5rem}
+@media (max-width:600px){.derive{grid-template-columns:1fr; gap:.3rem}.derive .l{margin-top:.6rem}}
+
+/* ---------- misc blocks ---------- */
+.result{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.85rem 1rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet); margin-top:.6rem}
+.result .math{font-size:1.35rem}
+.tag{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; font-family:var(--f-body)}
+.tag.exact{background:var(--good-soft); color:var(--good)}
+.tag.est{background:var(--pen-soft); color:var(--pen)}
+.cards3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.mcard{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.05rem; display:flex; flex-direction:column; gap:.55rem; min-width:0}
+.mcard h4{margin:0}
+.mcard .fb-wrap{overflow-x:auto; padding-block:.3rem}
+.mcard .math{font-size:1.25rem}
+.mcard p{margin:0; color:var(--ink-2); font-size:.95rem}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.ht-lines{display:flex; flex-direction:column; gap:.3rem; margin-top:.4rem; font-size:1.05rem}
+.ht-lines .math{font-size:1.15em}
+.aa-ctrl{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin-bottom:.6rem}
+.aa-any{display:flex; gap:.4rem; align-items:center}
+.aa-any input{width:5.5rem; font:1.05rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.aa-msg{font-size:.9rem; color:var(--bad); font-weight:700}
+.aa-msg:empty{display:none}
+.aa-big{font-size:.95rem; color:var(--ink-2); margin-top:.5rem}
+.chart{width:100%; height:auto; display:block; max-width:680px}
+.chart .axis{stroke:var(--ink-2); stroke-width:1.5}
+.chart .gridl{stroke:var(--rule); stroke-width:1}
+.chart .ax{fill:var(--ink-2); font:12px var(--f-body)}
+.chart .arr{stroke:var(--pen); stroke-width:2.2; fill:none}
+.chart .arrh{fill:var(--pen)}
+.chart .cm{fill:var(--ink)}
+.chart .dl{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .redl{stroke:var(--red); stroke-width:2; stroke-dasharray:5 4}
+.chart .redt{fill:var(--red); font:700 12px var(--f-body)}
+.chart .meanm{fill:var(--good)}
+.chart .meant{fill:var(--good); font:700 12px var(--f-body)}
+.quiz{display:grid; gap:1rem}
+.qz{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.1rem}
+.qz p{margin:0 0 .6rem; font-weight:700}
+.qz .opts{display:flex; flex-wrap:wrap; gap:.45rem}
+.qz .opts button{font:1rem/1.3 var(--f-body); text-align:left; border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.qz .opts button:hover:not(:disabled){border-color:var(--pen)}
+.qz .opts button:disabled{cursor:default}
+.qz .opts button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.qz .opts button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.qz .why{margin:.6rem 0 0; font-size:.95rem; color:var(--ink-2); font-weight:400}
+.score{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700}
+footer.end{padding-block:2rem 0; border-top:1px dashed var(--rule); color:var(--ink-2); font-size:.92rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
+
+.terms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:.6rem 0 0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--sheet)}
+.terms div{padding:.75rem .9rem; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.terms div:nth-child(3n){border-right:0}
+.terms div:nth-last-child(-n+3){border-bottom:0}
+.terms dt{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); font-weight:700}
+.terms dd{margin:.15rem 0 0; font-family:var(--f-math); font-size:1.2rem}
+@media (max-width:640px){
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .terms div{border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+  .terms div:nth-child(3n){border-right:1px solid var(--rule)}
+  .terms div:nth-child(2n){border-right:0}
+  .terms div:nth-last-child(-n+3){border-bottom:1px solid var(--rule)}
+  .terms div:nth-last-child(-n+2){border-bottom:0}
+}
+
+
+/* ---------- additions for Parts 3 and 4 ---------- */
+.wk tbody tr.mark > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.rowtag{font-family:var(--f-hand); color:var(--red); font-style:normal; font-size:1.1rem; font-weight:700; margin-left:.35rem; white-space:nowrap}
+.chart .bx{fill:var(--pen-soft); stroke:var(--pen); stroke-width:1.5}
+.chart .bx.on{fill:var(--hl); stroke:var(--ink); stroke-width:2}
+.chart .val{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .tri{fill:var(--hl); stroke:none}
+.chart .cl{stroke:var(--red); stroke-width:2; fill:none}
+.chart .md{fill:var(--red)}
+.chart .dot{fill:var(--pen)}
+.chart .dot.off{fill:var(--sheet); stroke:var(--pen); stroke-width:1.5}
+.chart .axt{fill:var(--ink-3); font:700 11px var(--f-body); letter-spacing:.06em; text-transform:uppercase}
+.sliders{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem 1.2rem; margin-bottom:.8rem}
+.sliders label{display:flex; flex-direction:column; gap:.2rem; font-weight:700; font-size:.92rem}
+.sliders label span.math{font-size:1.15rem}
+.sliders input[type=range]{width:100%; accent-color:var(--pen)}
+@media (max-width:560px){.sliders{grid-template-columns:1fr}}
+.live{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.7rem .9rem; border-radius:8px; background:var(--paper); margin-top:.6rem; overflow-x:auto}
+.live .math{font-size:1.25rem}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.warn:empty{display:none}
+.which{display:grid; gap:.7rem}
+.which .qz p{margin-bottom:.5rem}
+.vs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0}
+.vs .mcard .big{font-family:var(--f-math); font-size:2.2rem; line-height:1.1; color:var(--ink)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+.tabs-row{margin-bottom:.9rem}
+
+/* ---------- Circles chapter ---------- */
+.status{display:inline-flex; align-items:center; gap:.5rem; font-weight:700; font-size:1rem; padding:.3rem .8rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.status.t{background:var(--hl); color:var(--ink)}
+.status.n{background:var(--paper); color:var(--ink-2); border:1px solid var(--rule)}
+.slider-row{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin:.6rem 0}
+.slider-row label{font-weight:700; font-size:.92rem}
+.slider-row input[type=range]{flex:1; min-width:12rem; accent-color:var(--pen)}
+.readout2{display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin-top:.5rem; font-size:1.02rem}
+.readout2 b{font-family:var(--f-math)}
+.geo{width:100%; height:auto; display:block}
+.geo .c{fill:none; stroke:var(--ink); stroke-width:2}
+.geo .c2{fill:none; stroke:var(--ink-3); stroke-width:1.5}
+.geo .s{stroke:var(--ink); stroke-width:2; fill:none}
+.geo .s.d{stroke-dasharray:6 5; stroke:var(--ink-2)}
+.geo .ln{stroke:var(--pen); stroke-width:2.4}
+.geo .ln.t{stroke:var(--red)}
+.geo .pg{fill:transparent; stroke:none}
+.geo .ra,.geo .an{fill:none; stroke:var(--ink-2); stroke-width:1.5}
+.geo .al{fill:var(--ink-2); font:italic 14px var(--f-math)}
+.geo .pt{fill:var(--ink)}
+.geo .pt.hot{fill:var(--red)}
+.geo .lb{fill:var(--ink); font:italic 17px var(--f-math)}
+.geo .lb.sm{font-size:14px}
+.geo .tx{fill:var(--ink-2); font:600 13px var(--f-body)}
+.geo .tx.r{fill:var(--red)}
+.geo .on.s,.geo .on.c{stroke:var(--pen); stroke-width:3.6; stroke-dasharray:none}
+.geo .on.pg{fill:var(--hl)}
+.geo .on.ra,.geo .on.an{stroke:var(--red); stroke-width:2.6}
+.geo .on.pt{fill:var(--red)}
+.geo .on.lb{fill:var(--red); font-weight:600}
+.sol{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.5rem; outline:none; min-width:0}
+.sol:focus-visible{outline:3px solid var(--pen); outline-offset:4px}
+.sol-head{display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:center; margin-bottom:.4rem}
+.ref{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; font-weight:700; line-height:1}
+.kind{font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.sol-q{font-size:1.08rem; font-weight:700; max-width:68ch; margin:0}
+.sol-q i,.step i,.gp i{font-family:var(--f-math)}
+.sol-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1.2rem; align-items:start; margin-top:.9rem}
+@media (max-width:820px){.sol-grid{grid-template-columns:1fr}}
+.fig{position:sticky; top:3.6rem; background:var(--paper); border-radius:10px; padding:.4rem; border:1px solid var(--rule)}
+@media (max-width:820px){.fig{position:static}}
+.fig svg{max-height:380px}
+.gp{display:flex; flex-direction:column; gap:.25rem; background:var(--paper); border-radius:8px; padding:.6rem .8rem; margin-bottom:.7rem; font-size:.98rem}
+.gp b{color:var(--ink-2); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-right:.3rem}
+.try-box{display:flex; flex-direction:column; gap:.5rem; margin-bottom:.8rem}
+.opts2{display:flex; flex-wrap:wrap; gap:.45rem}
+.opts2 button{font:1rem/1.3 var(--f-body); border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.opts2 button:hover:not(:disabled){border-color:var(--pen)}
+.opts2 button:disabled{cursor:default}
+.opts2 button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.opts2 button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.blanks{display:flex; flex-direction:column; gap:.45rem}
+.blanks label{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.98rem}
+.blanks input{font:1rem var(--f-body); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:11rem}
+.blanks input.ok{border-color:var(--good); background:var(--good-soft)}
+.blanks input.no{border-color:var(--bad); background:var(--bad-soft)}
+.msg{font-size:.95rem; font-weight:700}
+.msg.good{color:var(--good)}
+.msg.bad{color:var(--bad)}
+.msg:empty{display:none}
+.hint-box{font-size:.95rem; color:var(--ink-2); background:var(--paper); border-left:3px solid var(--red); padding:.45rem .7rem; border-radius:0 6px 6px 0}
+.steps-ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.45rem}
+.step{display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:.55rem; padding:.55rem .7rem; border-radius:8px; border:1.5px solid transparent; background:var(--paper)}
+.step .n{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.35rem; line-height:1.15}
+.step .tx2{line-height:1.55}
+.step .why{display:inline-block; margin-top:.3rem; font-size:.84rem; color:var(--ink-2); border:1px solid var(--rule); background:var(--sheet); border-radius:6px; padding:.05rem .5rem}
+.step.cur{border-color:var(--pen); background:var(--pen-faint)}
+.step.asking{border-color:var(--red)}
+.step-ask{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-top:.2rem}
+.step-ask label{font-weight:700; font-size:.92rem}
+.step-ask input{width:7rem; font:1.1rem var(--f-math); padding:.25rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.sol-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.sol-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.sol-ctrl .switch{margin-left:0}}
+.final{display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; margin-top:.8rem; padding:.7rem .9rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.final .lbl{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--good)}
+.final .ans{font-family:var(--f-math); font-size:1.15rem}
+.qfilter{display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 1rem}
+.qfilter a{font-size:.85rem; font-weight:700; text-decoration:none; border:1.5px solid var(--rule); border-radius:999px; padding:.2rem .65rem; color:var(--ink-2); background:var(--sheet)}
+.qfilter a:hover{border-color:var(--pen); color:var(--pen)}
+.cases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:1rem}
+.cases .mcard .big{font-family:var(--f-math); font-size:2rem; line-height:1}
+@media (max-width:700px){.cases{grid-template-columns:1fr}}
+.thm{border:2px solid var(--ink); border-radius:3px; background:var(--sheet); padding:.9rem 1.1rem; margin:.6rem 0 1rem; max-width:66ch}
+.thm b{font-family:var(--f-display); font-size:1.05rem}
+.summary-list{padding-left:1.4rem}
+.summary-list li{margin-bottom:.4rem}
+.summary-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+.sol{scroll-margin-top:4rem}
+.steps-ol .step,.final{scroll-margin:4.5rem 0 1rem}
+.geo .ra.goal:not(.on){visibility:hidden}
+.fig .geo .lb,.fig .geo .al{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
+.geo .on.al{fill:var(--red); font-weight:700}
+
+/* ---------- Light chapter ---------- */
+:root{
+  --ray:#C26A00; --ray-soft:rgba(232,140,0,.16); --mirror:#4E5D78; --glass:#DCE6F5;
+  --night:#121827; --night-ink:#A9B3CA; --glow:rgba(255,196,40,.42); --skin:#F1C9A0; --hair:#3B2A1F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+}
+:root[data-theme="dark"]{ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+
+.time{display:inline-block; vertical-align:middle; font:700 .78rem/1 var(--f-body); letter-spacing:.04em; color:var(--ink-3); border:1px solid var(--rule); border-radius:999px; padding:.3rem .6rem; margin-left:.4rem; background:var(--sheet)}
+.plan{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.15rem}
+.plan-h{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700; line-height:1; margin-bottom:.5rem}
+.plan ol{margin:0; padding-left:1.3rem}
+.plan li{padding:.18rem 0; border-bottom:1px dashed var(--rule)}
+.plan li:last-child{border-bottom:0}
+.plan li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.15rem}
+.plan li{display:list-item}
+.plan li span{display:inline}
+.plan li em{float:right; font-style:normal; color:var(--ink-3); font-size:.88rem; font-weight:700; margin-left:.6rem}
+.next{background:var(--hl); border-radius:10px; padding:1rem 1.15rem; margin-top:1.2rem; max-width:66ch}
+
+.fig svg{width:100%; height:auto; display:block; touch-action:none}
+.fig.drag svg{cursor:grab}
+.say{font-size:1.12rem; min-height:3.4em; margin:.8rem 0 .7rem; max-width:62ch}
+
+/* drawing classes */
+.lt .ray{stroke:var(--ray); stroke-width:2.6; fill:none; stroke-linecap:round}
+.lt .ray.thin{stroke-width:1.6; opacity:.85}
+.lt .ray.d{stroke-dasharray:6 6; stroke-width:2}
+.lt .ah{fill:var(--ray)}
+.lt .mir{stroke:var(--mirror); stroke-width:4; fill:none; stroke-linecap:round}
+.lt .hatch{stroke:var(--ink-3); stroke-width:1.3}
+.lt .nrm{stroke:var(--ink-2); stroke-width:1.6; stroke-dasharray:5 5}
+.lt .axis{stroke:var(--ink-2); stroke-width:1.4}
+.lt .ang{fill:none; stroke:var(--pen); stroke-width:2.2}
+.lt .ang.r{stroke:var(--red)}
+.lt .angt{fill:var(--pen); font:600 17px var(--f-math)}
+.lt .angt.r{fill:var(--red)}
+.lt .obj{stroke:var(--ink); stroke-width:3.5; fill:var(--ink); stroke-linecap:round}
+.lt .img{stroke:var(--ink-3); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgf{fill:var(--ink-3); opacity:.45}
+.lt .lab{fill:var(--ink-2); font:600 14px var(--f-body)}
+.lt .lab.r{fill:var(--red)}
+.lt .lab.p{fill:var(--pen)}
+.lt .letter{fill:var(--ink); font:italic 19px var(--f-math)}
+.lt .dim{stroke:var(--ink-3); stroke-width:1.3}
+.lt .dimt{fill:var(--ink-2); font:600 14px var(--f-math)}
+.lt .card{fill:var(--ink-2)}
+.lt .screen{fill:var(--sheet); stroke:var(--ink-3); stroke-width:1.4}
+.lt .umbra{fill:var(--ink); opacity:.88}
+.lt .pen{fill:var(--ink-3); opacity:.4}
+.lt .src{fill:var(--ray)}
+.lt .glow{fill:var(--glow)}
+.lt .flame{fill:#F59E0B}
+.lt .flame2{fill:#FDE68A}
+.lt .wax{fill:#E8E3D3; stroke:var(--ink-3); stroke-width:1}
+.lt .eye{fill:var(--sheet); stroke:var(--ink); stroke-width:2}
+.lt .pupil{fill:var(--ink)}
+.lt .handle{fill:var(--ray); stroke:var(--sheet); stroke-width:3; cursor:grab}
+.lt .x{stroke:var(--bad); stroke-width:3.5; stroke-linecap:round}
+.lt .pt{fill:var(--ink)}
+.lt .sph{fill:none; stroke:var(--ink-3); stroke-width:1.4; stroke-dasharray:4 6}
+.lt .on{stroke:var(--red) !important; fill:var(--red)}
+.lt line.on,.lt path.on{fill:none; stroke-width:4 !important; stroke-dasharray:none !important}
+.lt text.on{fill:var(--red) !important; stroke:none !important; font-weight:700}
+.lt circle.on{stroke:var(--sheet) !important; stroke-width:2; r:7px}
+
+/* room scene */
+.lt .room{fill:var(--night); transition:fill .4s}
+.lt .room.on{fill:var(--pen-faint)}
+.lt .room-t{fill:var(--night-ink); font:600 14px var(--f-body)}
+.lt .room.on ~ .room-t{fill:var(--ink-2)}
+.lt .table{stroke:var(--ink-3); stroke-width:4; stroke-linecap:round}
+.lt .apple{fill:#D23B2E}
+.lt .leaf{fill:#2F9E5B}
+.lt .dim-obj{opacity:.14}
+.lt .bulb{fill:#C9CED8; stroke:var(--ink-3); stroke-width:1.5}
+.lt .bulb.lit{fill:#FFD54A; stroke:#E0A800}
+.lt .cord{stroke:var(--ink-3); stroke-width:2}
+
+.sort{display:flex; flex-wrap:wrap; gap:.5rem}
+.sort button{font:700 .95rem/1.25 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:10px; padding:.5rem .8rem; cursor:pointer; text-align:left}
+.sort button:hover{border-color:var(--pen)}
+.sort button small{display:block; font-weight:700; font-size:.8rem; margin-top:.15rem}
+.sort button.own{border-color:var(--ray); background:var(--ray-soft)}
+.sort button.own small{color:var(--ray)}
+.sort button.ref{border-color:var(--pen); background:var(--pen-soft)}
+.sort button.ref small{color:var(--pen)}
+
+.cards4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem}
+.cards4 .mcard svg{width:100%; height:auto; display:block}
+@media (max-width:860px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.cards4{grid-template-columns:1fr}}
+
+.laws{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.laws .thm{margin:0; max-width:none}
+@media (max-width:700px){.laws{grid-template-columns:1fr}}
+
+.word-in{font:700 1.1rem var(--f-body); padding:.35rem .6rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:14rem; max-width:100%; letter-spacing:.06em}
+.lat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.4rem}
+.word{font:700 clamp(1.4rem, 1rem + 2.4vw, 2.4rem)/1.2 var(--f-body); letter-spacing:.06em; padding:.8rem 1rem; border:1px solid var(--rule); border-radius:10px; background:var(--paper); text-align:center; overflow:hidden; white-space:nowrap; margin-top:.3rem}
+.mirror-box{background:linear-gradient(135deg, var(--glass), var(--paper) 60%, var(--glass)); border:2px solid var(--mirror)}
+.flipx{display:inline-block; transform:scaleX(-1)}
+@media (max-width:600px){.lat{grid-template-columns:1fr}}
+
+.props{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.7rem}
+.props .mcard{padding:.8rem .85rem}
+.props .mcard p{font-size:.9rem}
+@media (max-width:900px){.props{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.spoon svg{max-width:620px; margin:0 auto}
+.lt .bowl{fill:var(--glass); stroke:var(--mirror); stroke-width:4}
+.lt .stem{fill:var(--mirror)}
+.lt .shine{fill:#fff; opacity:.35}
+.lt .skin{fill:var(--skin); stroke:#B58457; stroke-width:1.5}
+.lt .hair{fill:var(--hair)}
+.lt .feat{fill:#2A1E17}
+.lt .smile{fill:none; stroke:#7A2E1E; stroke-width:3; stroke-linecap:round}
+.lt .bow{fill:#D23B2E}
+.sym svg{width:100%; max-width:200px; height:auto; display:block; margin:.2rem auto}
+.uses{font-size:.92rem !important}
+
+.termbtns{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .8rem}
+.termbtns .flip{font-family:var(--f-body); font-size:.95rem; min-width:0}
+.termbtns .flip b{font-family:var(--f-math); font-style:italic}
+.def{min-height:4.2em; background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.6rem 0 .4rem; font-size:1.05rem}
+.def b{font-family:var(--f-display)}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.status.ok{background:var(--good-soft); color:var(--good)}
+.status.no{background:var(--bad-soft); color:var(--bad)}
+
+/* ---------- Light Part 2: ray diagrams ---------- */
+:root{ --r1:#C26A00; --r2:#1F6FD1; --r3:#15845A; --r4:#8E44C9; --img:#C03636 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 } }
+:root[data-theme="dark"]{ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 }
+
+.lt .ray.r1{stroke:var(--r1)} .lt .ah.r1{fill:var(--r1)}
+.lt .ray.r2{stroke:var(--r2)} .lt .ah.r2{fill:var(--r2)}
+.lt .ray.r3{stroke:var(--r3)} .lt .ah.r3{fill:var(--r3)}
+.lt .ray.r4{stroke:var(--r4)} .lt .ah.r4{fill:var(--r4)}
+.lt .guide{stroke:var(--ink-3); stroke-width:1.5; stroke-dasharray:2 5; stroke-linecap:round}
+.lt .imgR{stroke:var(--img); stroke-width:3.5; fill:var(--img)}
+.lt .imgV{stroke:var(--img); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgVh{fill:var(--img); opacity:.6}
+.lt .ipt{fill:var(--img)}
+.lt .letter.i{fill:var(--img)}
+.lt .lab.i{fill:var(--img)}
+.lt .car{fill:var(--ink-3); opacity:.28}
+.lt .car.seen{fill:var(--pen); opacity:1}
+.lt .wheel{fill:var(--ink); opacity:.5}
+.lt .cone{fill:var(--ray-soft); stroke:none}
+.lt .road{fill:var(--paper)}
+.lt .lane{stroke:var(--rule); stroke-width:3; stroke-dasharray:22 16}
+
+.rule-text{background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.2rem 0 .8rem; font-size:1.05rem; min-height:3.6em}
+.rule-text b{font-family:var(--f-display)}
+
+.ex-rays{display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:.2rem 0 .7rem}
+.sw{display:inline-block; width:1.4rem; height:4px; border-radius:2px; vertical-align:middle; margin-right:.1rem}
+.sw.r1{background:var(--r1)} .sw.r2{background:var(--r2)} .sw.r3{background:var(--r3)} .sw.r4{background:var(--r4)}
+.ex-dist{font-family:var(--f-math); font-size:1.15rem; min-width:4.5rem}
+.ex-say{font-size:1.06rem; min-height:2.8em; margin:.7rem 0 .4rem; max-width:70ch}
+.ex-say:empty{display:none}
+.ex-props{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin-top:.8rem}
+.ex-props > div{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:.55rem .75rem}
+.ex-props .w-h{margin-bottom:.15rem}
+.ex-props b{font-size:1.08rem}
+.ex-num{font-size:.98rem; color:var(--ink-2); margin-top:.6rem}
+@media (max-width:640px){.ex-props{grid-template-columns:1fr}}
+.ex-step{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.6rem}
+
+.cases-tbl td{font-family:var(--f-body); font-size:.98rem; white-space:normal; text-align:left}
+.cases-tbl th{text-align:left; white-space:normal}
+.cases-tbl tbody tr{cursor:pointer}
+.cases-tbl tbody tr:hover td{background:var(--pen-faint)}
+.cases-tbl tbody tr.cur td{background:var(--hl); font-weight:700}
+.cases-tbl td[colspan]{text-align:center; font-style:italic}
+.words td{font-family:var(--f-body); font-size:1rem; white-space:normal; text-align:left}
+.words th{text-align:left}
+
+.uses-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem}
+.uses-grid .mcard .btn{align-self:flex-start}
+@media (max-width:640px){.uses-grid{grid-template-columns:1fr}}
+
+.qa{display:grid; gap:.6rem}
+.qa details{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:.8rem 1rem}
+.qa summary{cursor:pointer; font-weight:700; list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"Show answer"; font-size:.8rem; color:var(--pen); border:1.5px solid var(--pen); border-radius:999px; padding:.1rem .55rem; margin-left:.6rem; white-space:nowrap}
+.qa details[open] summary::after{content:"Hide"}
+.qa details p{margin:.6rem 0 0; color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Chapter 9 <span>Light</span></a>
+    <nav class="nav" aria-label="Lesson parts">
+      <a href="#recap"><b>1</b> Recap</a>
+      <a href="#rules"><b>2</b> Four rays</a>
+      <a href="#concave"><b>3</b> Concave mirror</a>
+      <a href="#convex"><b>4</b> Convex mirror</a>
+      <a href="#view"><b>5</b> Wider view</a>
+      <a href="#uses"><b>6</b> Uses</a>
+      <a href="#questions"><b>7</b> Questions</a>
+      <a href="#summary"><b>8</b> Summary</a>
+    </nav>
+    <button class="btn small" id="bigtext" type="button" aria-pressed="false" title="Make text larger for the projector">A+</button>
+  </div>
+</header>
+
+<main class="page" id="top">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Class 10 · Science · Chapter 9 · Part 2</div>
+      <h1>Images formed by spherical mirrors</h1>
+      <p class="lead">Where does a concave mirror form the image, and what does it look like? It depends on where the object stands compared with P, F and C. Today we find out with ray diagrams.</p>
+      <p class="muted">Every diagram here is live. Pick a position, or drag the slider, and the rays redraw. Use <b>Draw step by step</b> to build a diagram one ray at a time while the class draws along.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-h">Today's 35 minutes</div>
+      <ol>
+        <li><span>Recap: P, F, C and image words</span><em>2 min</em></li>
+        <li><span>Four rays we can trust</span><em>8 min</em></li>
+        <li><span>Concave mirror: six positions</span><em>10 min</em></li>
+        <li><span>Convex mirror</span><em>4 min</em></li>
+        <li><span>Which mirror shows more?</span><em>3 min</em></li>
+        <li><span>Uses of spherical mirrors</span><em>3 min</em></li>
+        <li><span>Textbook questions and quick check</span><em>5 min</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. RECAP -->
+  <section class="lesson" id="recap">
+    <span class="qno" aria-hidden="true">1.</span>
+    <h2>Recap <span class="time">2 min</span></h2>
+    <div id="recap-svg" class="fig"></div>
+    <p class="muted" style="margin-top:.6rem">P is the pole, F the principal focus, C the centre of curvature. F lies midway between P and C, because <span class="math"><i>R</i> = 2<i>f</i></span>.</p>
+    <h3>Words we use to describe an image</h3>
+    <div class="table-wrap">
+      <table class="tbl words">
+        <thead><tr><th>Word</th><th>Meaning</th><th>Opposite</th></tr></thead>
+        <tbody>
+          <tr><td><b>Real</b></td><td>Light really meets there, so it can be caught on a screen</td><td><b>Virtual</b>: light only seems to come from there</td></tr>
+          <tr><td><b>Erect</b></td><td>The right way up</td><td><b>Inverted</b>: upside down</td></tr>
+          <tr><td><b>Enlarged</b></td><td>Bigger than the object</td><td><b>Diminished</b>: smaller than the object</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>To describe any image we always give three things: its <b>position</b>, its <b>size</b> and its <b>nature</b>.</p>
+  </section>
+
+  <!-- 2. FOUR RAYS -->
+  <section class="lesson" id="rules">
+    <span class="qno" aria-hidden="true">2.</span>
+    <h2>Four rays we can trust <span class="time">8 min</span></h2>
+    <p>Light leaves every point of an object in all directions. To find where the image of a point forms, we only need <b>two</b> rays whose path after reflection we already know. There are four such rays. Each one obeys the laws of reflection.</p>
+    <div class="panel">
+      <div class="ctrl-row">
+        <div class="seg" id="ru-n" role="group" aria-label="Choose a rule">
+          <button type="button" data-v="1" aria-pressed="true">Rule 1</button>
+          <button type="button" data-v="2" aria-pressed="false">Rule 2</button>
+          <button type="button" data-v="3" aria-pressed="false">Rule 3</button>
+          <button type="button" data-v="4" aria-pressed="false">Rule 4</button>
+        </div>
+        <div class="seg" id="ru-t" role="group" aria-label="Mirror type">
+          <button type="button" data-v="cc" aria-pressed="true">Concave</button>
+          <button type="button" data-v="cv" aria-pressed="false">Convex</button>
+        </div>
+      </div>
+      <div class="rule-text" id="ru-text" aria-live="polite"></div>
+      <div id="ru-svg" class="fig"></div>
+      <div class="btn-row" style="margin-top:.7rem">
+        <label class="switch"><input type="checkbox" id="ru-predict"><span>Let the class predict first</span></label>
+        <button class="btn primary" type="button" id="ru-reveal" hidden>Show the reflected ray</button>
+      </div>
+    </div>
+    <p class="aside">Rules 1 and 2 are the same path travelled in opposite directions. Any two of the four rays are enough to locate an image.</p>
+  </section>
+
+  <!-- 3. CONCAVE -->
+  <section class="lesson" id="concave">
+    <span class="qno" aria-hidden="true">3.</span>
+    <h2>Concave mirror: six positions <span class="time">10 min</span></h2>
+    <p><b>Activity 9.3.</b> Put a candle in front of a concave mirror and move a paper screen until a sharp image of the flame appears. Repeat with the candle far beyond C, just beyond C, at C, between F and C, at F, and between P and F. In one of these positions no image appears on the screen. Which one, and why?</p>
+    <div class="panel" id="ex-cc"></div>
+    <h3>Table 9.1 · Image formation by a concave mirror</h3>
+    <p class="muted">Tap a row to draw it above.</p>
+    <div class="table-wrap">
+      <table class="tbl cases-tbl" id="tbl-cc">
+        <thead><tr><th>Position of the object</th><th>Position of the image</th><th>Size of the image</th><th>Nature of the image</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Move the object towards the mirror: the real image moves away from it and grows. Inside F, the image jumps behind the mirror.</p>
+  </section>
+
+  <!-- 4. CONVEX -->
+  <section class="lesson" id="convex">
+    <span class="qno" aria-hidden="true">4.</span>
+    <h2>Convex mirror <span class="time">4 min</span></h2>
+    <p><b>Activity 9.5.</b> Hold a pencil upright in front of a convex mirror. Is the image erect or inverted? Bigger or smaller? Now move the pencil slowly away. What happens to the image?</p>
+    <div class="panel" id="ex-cv"></div>
+    <h3>Table 9.2 · Image formation by a convex mirror</h3>
+    <div class="table-wrap">
+      <table class="tbl cases-tbl" id="tbl-cv">
+        <thead><tr><th>Position of the object</th><th>Position of the image</th><th>Size of the image</th><th>Nature of the image</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">A convex mirror always gives a virtual, erect, diminished image between P and F.</p>
+  </section>
+
+  <!-- 5. FIELD OF VIEW -->
+  <section class="lesson" id="view">
+    <span class="qno" aria-hidden="true">5.</span>
+    <h2>Which mirror shows more? <span class="time">3 min</span></h2>
+    <p><b>Activity 9.6.</b> Try to see the full image of a distant tree in a small plane mirror, then in a convex mirror. The convex mirror wins, because it curves outwards and gathers light from a much wider area. This is why it is used as the wing mirror of a vehicle.</p>
+    <div class="panel">
+      <div class="ctrl-row">
+        <span class="ctrl-label">Wing mirror</span>
+        <div class="seg" id="fv-t" role="group" aria-label="Mirror type">
+          <button type="button" data-v="plane" aria-pressed="true">Plane mirror</button>
+          <button type="button" data-v="convex" aria-pressed="false">Convex mirror</button>
+        </div>
+      </div>
+      <div id="fv-svg" class="fig"></div>
+      <div class="readout2" aria-live="polite"><span class="status" id="fv-status"></span><span id="fv-read"></span></div>
+    </div>
+    <p class="aside">A convex mirror fitted in a wall of Agra Fort shows the full image of the Taj Mahal. Stand on the terrace next to the wall to see it.</p>
+  </section>
+
+  <!-- 6. USES -->
+  <section class="lesson" id="uses">
+    <span class="qno" aria-hidden="true">6.</span>
+    <h2>Uses of spherical mirrors <span class="time">3 min</span></h2>
+    <p>Each use is one row of the tables. Tap <b>See why</b> to jump to its ray diagram.</p>
+    <div class="uses-grid">
+      <div class="mcard"><h4>Torches, search-lights and headlights</h4><p>Concave. The bulb sits at F, so the light leaves as a powerful parallel beam.</p><button class="btn small" type="button" data-go="cc:atF">See why</button></div>
+      <div class="mcard"><h4>Shaving mirrors and dentists' mirrors</h4><p>Concave. The face or tooth is between P and F, so the image is enlarged and erect.</p><button class="btn small" type="button" data-go="cc:FP">See why</button></div>
+      <div class="mcard"><h4>Solar furnaces</h4><p>Concave. Sunlight arrives parallel and is concentrated at F, producing great heat.</p><button class="btn small" type="button" data-go="cc:inf">See why</button></div>
+      <div class="mcard"><h4>Rear-view (wing) mirrors</h4><p>Convex. The image is always erect, and the mirror shows a much wider area than a plane mirror.</p><button class="btn small" type="button" data-go="cv:fin">See why</button></div>
+    </div>
+  </section>
+
+  <!-- 7. QUESTIONS -->
+  <section class="lesson" id="questions">
+    <span class="qno" aria-hidden="true">7.</span>
+    <h2>Textbook questions <span class="time">5 min</span></h2>
+    <p>The in-text questions from page 142. Ask first, then reveal.</p>
+    <div class="qa" id="qa"></div>
+    <h3>Quick check</h3>
+    <p>Let the class vote before you tap an answer. <span class="score" id="qz-score"></span></p>
+    <div class="quiz" id="qz"></div>
+    <div class="btn-row" style="margin-top:1rem"><button class="btn" type="button" id="qz-reset">Start again</button></div>
+  </section>
+
+  <!-- 8. SUMMARY -->
+  <section class="lesson" id="summary">
+    <span class="qno" aria-hidden="true">8.</span>
+    <h2>What we learnt today</h2>
+    <ul class="steps-list">
+      <li>To locate an image, draw any two of the four rays: parallel to the axis, through (or towards) F, through (or towards) C, and to the pole P.</li>
+      <li>A concave mirror gives a real, inverted image for every object beyond F. The nearer the object comes to F, the larger and farther away the image.</li>
+      <li>With the object at F the reflected rays are parallel, so no image is formed. Between P and F the image is virtual, erect and enlarged, behind the mirror.</li>
+      <li>A convex mirror always gives a virtual, erect, diminished image between P and F, behind the mirror.</li>
+      <li>Convex mirrors have a wider field of view, so they are used as wing mirrors. Concave mirrors are used in torches, shaving mirrors and solar furnaces.</li>
+    </ul>
+    <div class="next">
+      <div class="plan-h">Next class</div>
+      <p style="margin:0">The New Cartesian sign convention, and the mirror formula <span class="math">1/<i>v</i> + 1/<i>u</i> = 1/<i>f</i></span> to calculate where the image forms.</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    Follows NCERT Class 10 Science, Chapter 9 Light – Reflection and Refraction (Reprint 2026-27): Sections 9.2.1 and 9.2.2, Tables 9.1 and 9.2, Figures 9.3 to 9.8, Activities 9.3 to 9.6 and the in-text questions on page 142. Ray diagrams are drawn to scale for a mirror of focal length 16 cm.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* ============ helpers ============ */
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const n=v=>+(+v).toFixed(1);
+  const rad=d=>d*Math.PI/180;
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const norm=a=>{ const l=Math.hypot(a[0],a[1])||1; return [a[0]/l,a[1]/l]; };
+  const L=(x1,y1,x2,y2,c)=>`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${c}"/>`;
+  function AH(x1,y1,x2,y2,t,c){
+    t=t==null?.5:t;
+    const a=Math.atan2(y2-y1,x2-x1), x=x1+(x2-x1)*t+6*Math.cos(a), y=y1+(y2-y1)*t+6*Math.sin(a), s=13;
+    const p=[[x,y],[x-s*Math.cos(a-.4),y-s*Math.sin(a-.4)],[x-s*Math.cos(a+.4),y-s*Math.sin(a+.4)]];
+    return `<polygon class="ah${c?" "+c:""}" points="${p.map(q=>n(q[0])+","+n(q[1])).join(" ")}"/>`;
+  }
+  const TX=(x,y,s,c,a)=>`<text x="${n(x)}" y="${n(y)}" class="${c||"lab"}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+  const SVG=(w,h,inner,label,vb)=>`<svg class="lt" viewBox="${vb||`0 0 ${w} ${h}`}" role="img" aria-label="${label}">${inner}</svg>`;
+  const EYE=(x,y,dir)=>`<path class="eye" d="M${x-17} ${y} Q${x} ${y-15} ${x+17} ${y} Q${x} ${y+15} ${x-17} ${y}Z"/><circle class="pupil" cx="${x+dir*5}" cy="${y}" r="5.5"/>`;
+  function ARC(cx,cy,r,a1,a2,c){
+    const p=a=>[cx+r*Math.cos(rad(a)),cy+r*Math.sin(rad(a))], A=p(a1), B=p(a2);
+    return `<path class="${c}" d="M${n(A[0])} ${n(A[1])} A${r} ${r} 0 0 ${a2>a1?1:0} ${n(B[0])} ${n(B[1])}"/>`;
+  }
+  function ARCHATCH(cx,cy,R,a1,a2,out){
+    let s=""; const step=12/R*180/Math.PI;
+    for(let a=a1+step/2; a<=a2; a+=step){
+      const c=Math.cos(rad(a)), sn=Math.sin(rad(a)), px=cx+R*c, py=cy+R*sn;
+      s+=L(px,py,px+out*(c*10)-sn*6,py+out*(sn*10)+c*6,"hatch");
+    }
+    return s;
+  }
+  function seg(el,cb){
+    $$("button",el).forEach(b=>b.addEventListener("click",()=>{ setSeg(el,b.dataset.v); cb(b.dataset.v); }));
+  }
+  function setSeg(el,v){ $$("button",el).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v))); }
+
+  /* ============ mirror geometry ============
+     Maths coordinates: pole P at the origin, x to the right, y up. Objects stand at negative x.
+     Scale 10 px = 1 cm. Focal length 16 cm, so R = 32 cm. Ray paths follow the paraxial mirror
+     formula, so every reflected ray passes exactly through the image. */
+  const W=960, H=400, AXY=200, FPX=160, RPX=320, AP=160, OH=40;
+  function cfg(type){ const cc=type==="cc"; return {cc, PX:cc?690:560, fs:cc?-FPX:FPX, cx:cc?-RPX:RPX}; }
+  const sx=(g,x)=>g.PX+x, sy=y=>AXY-y;
+  const LS=(g,a,b,c)=>L(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),c);
+  const AS=(g,a,b,t,c)=>AH(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),t,c);
+  const RAYS=(g,a,b,t,c)=>LS(g,a,b,"ray "+c)+(t===false?"":AS(g,a,b,t,c));
+  function base(g){
+    const C=sx(g,g.cx); let s=L(8,AXY,W-8,AXY,"axis");
+    const a1=g.cc?-30:150, a2=g.cc?30:210;
+    s+=ARC(C,AXY,RPX,g.cc?-30:210,g.cc?30:150,"mir")+ARCHATCH(C,AXY,RPX,a1,a2,g.cc?1:-1);
+    [["P",0],["F",g.fs],["C",2*g.fs]].forEach(([k,x])=>{
+      const X=sx(g,x); s+=`<circle class="pt" cx="${X}" cy="${AXY}" r="4.5"/>`+TX(X+(k==="P"?(g.cc?15:-15):0),AXY+25,k,"letter","middle");
+    });
+    return s;
+  }
+  function hitArc(g,O,d){
+    const ox=O[0]-g.cx, oy=O[1], b=ox*d[0]+oy*d[1], c=ox*ox+oy*oy-RPX*RPX, disc=b*b-c;
+    if(disc<0) return null;
+    const t=g.cc?-b+Math.sqrt(disc):-b-Math.sqrt(disc);
+    if(t<=1e-6) return null;
+    const p=[O[0]+t*d[0],O[1]+t*d[1]];
+    return Math.abs(p[1])>AP+.5?null:p;
+  }
+  function clip(g,Q,d){
+    const xm=8-g.PX, xM=W-8-g.PX, ym=-(H-AXY-8), yM=AXY-8; let t=1e9;
+    if(d[0]<0) t=Math.min(t,(xm-Q[0])/d[0]); if(d[0]>0) t=Math.min(t,(xM-Q[0])/d[0]);
+    if(d[1]<0) t=Math.min(t,(ym-Q[1])/d[1]); if(d[1]>0) t=Math.min(t,(yM-Q[1])/d[1]);
+    t=Math.max(t,0); return [Q[0]+t*d[0],Q[1]+t*d[1]];
+  }
+  function imageOf(g,u){
+    if(g.cc && Math.abs(u-g.fs)<1e-6) return {atF:true};
+    const v=1/(1/g.fs-1/u), m=-v/u; return {v,m,I:[v,m*OH],real:v<0};
+  }
+  function traceRay(g,id,u,im){
+    const O=[u,OH], F=[g.fs,0], C=[2*g.fs,0]; let d, guide=null;
+    if(id===1) d=[1,0];
+    else if(id===2){
+      if(g.cc){
+        if(Math.abs(u-g.fs)<1e-6) return {id,miss:"Ray 2 cannot be drawn here: from F it would run straight up."};
+        d=u<g.fs?sub(F,O):sub(O,F); if(u>g.fs) guide=[F,O];
+      } else d=sub(F,O);
+    }
+    else if(id===3){
+      if(g.cc){
+        if(Math.abs(u-2*g.fs)<1e-6) return {id,miss:"Ray 3 cannot be drawn here: the object stands at C itself."};
+        d=u<2*g.fs?sub(C,O):sub(O,C); if(u>2*g.fs) guide=[C,O];
+      } else d=sub(C,O);
+    }
+    else d=sub([0,0],O);
+    d=norm(d);
+    const hit=id===4?[0,0]:hitArc(g,O,d);
+    if(!hit) return {id,miss:`Ray ${id} misses the mirror for this position. Try another ray.`};
+    let rd, ext=null;
+    if(im.atF) rd=norm(sub(C,O));
+    else if(im.real) rd=norm(sub(im.I,hit));
+    else { rd=norm(sub(hit,im.I)); ext=[hit,im.I]; }
+    if(!g.cc){ if(id===2) guide=[hit,F]; if(id===3) guide=[hit,C]; }
+    return {id,inc:[O,hit],ref:[hit,clip(g,hit,rd)],ext,guide};
+  }
+
+  /* ============ 1. recap ============ */
+  (function(){
+    const g=cfg("cc"); let s=base(g);
+    [70,-70].forEach(h=>{ const hit=hitArc(g,[-680,h],[1,0]); s+=RAYS(g,[-680,h],hit,.5,"r1"); const F=[g.fs,0]; s+=RAYS(g,hit,[F[0]+(F[0]-hit[0])*.35,(F[1]-hit[1])*.35],.4,"r1"); });
+    s+=TX(sx(g,g.fs*.5),AXY-14,"f","letter","middle")+TX(sx(g,g.fs*1.5),AXY-14,"f","letter","middle");
+    s+=TX(sx(g,0)-30,40,"concave mirror","lab","end");
+    $("#recap-svg").innerHTML=SVG(W,300,s,"Concave mirror with pole P, focus F and centre of curvature C","0 30 960 340");
+  })();
+
+  /* ============ 2. four rules ============ */
+  (function(){
+    let N=1, T="cc", shown=true;
+    const TXT={
+      1:{t:"Rule 1 · Ray parallel to the principal axis",cc:"After reflection it passes through the principal focus F.",cv:"After reflection it appears to diverge from the principal focus F behind the mirror (dashed line)."},
+      2:{t:"Rule 2 · Ray through the focus",cc:"A ray passing through F becomes parallel to the principal axis after reflection.",cv:"A ray aimed towards F behind the mirror becomes parallel to the principal axis after reflection."},
+      3:{t:"Rule 3 · Ray through the centre of curvature",cc:"A ray passing through C is reflected back along the same path.",cv:"A ray aimed towards C behind the mirror is reflected back along the same path.",why:" Why? It strikes the mirror along the normal, so the angle of incidence is 0°."},
+      4:{t:"Rule 4 · Ray to the pole",cc:"A ray striking the pole P obliquely is reflected obliquely. The incident and reflected rays make equal angles with the principal axis.",cv:"A ray striking the pole P obliquely is reflected obliquely. The incident and reflected rays make equal angles with the principal axis."}
+    };
+    const predict=$("#ru-predict"), reveal=$("#ru-reveal");
+    function draw(){
+      const g=cfg(T), F=[g.fs,0], C=[2*g.fs,0]; let s=base(g), S, d;
+      if(N===1){ S=[-500,60]; d=[1,0]; }
+      else if(N===2){ S=g.cc?[-500,70]:[-500,100]; d=norm(sub(F,S)); }
+      else if(N===3){ S=g.cc?[-500,60]:[-500,90]; d=norm(sub(C,S)); }
+      else { S=[-400,150]; d=norm(sub([0,0],S)); }
+      const hit=N===4?[0,0]:hitArc(g,S,d);
+      const c="r"+N; let ref="", rd, end;
+      if(N===1){
+        if(g.cc){ end=[F[0]+(F[0]-hit[0])*.6,(F[1]-hit[1])*.6]; }
+        else { rd=norm(sub(hit,F)); end=clip(g,hit,rd); ref+=LS(g,hit,F,"ray d "+c); }
+      } else if(N===2){
+        end=clip(g,hit,[-1,0]);
+      } else if(N===3){
+        end=clip(g,hit,[-d[0],-d[1]]); if(!g.cc) ref+=LS(g,hit,C,"guide");
+      } else {
+        end=clip(g,hit,[-d[0],d[1]]);
+        const P=sx(g,0), th=Math.atan2(S[1],-S[0])*180/Math.PI;
+        s+=ARC(P,AXY,70,180,180+th,"ang")+TX(P-92,AXY-12,"θ","angt","middle");
+        ref+=ARC(P,AXY,70,180-th,180,"ang r")+TX(P-92,AXY+24,"θ","angt r","middle");
+      }
+      ref+=RAYS(g,hit,end,N===3?.62:.45,c);
+      s+=`<circle class="src" cx="${sx(g,S[0])}" cy="${sy(S[1])}" r="6"/>`+RAYS(g,S,hit,N===3?.3:.5,c);
+      if(N===2&&!g.cc) s+=LS(g,hit,F,"guide");
+      if(shown) s+=ref;
+      $("#ru-svg").innerHTML=SVG(W,H,s,TXT[N].t);
+      $("#ru-text").innerHTML=`<b>${TXT[N].t}</b><br>${TXT[N][T]}${TXT[N].why&&shown?TXT[N].why:""}`;
+      reveal.hidden=shown;
+    }
+    seg($("#ru-n"),v=>{ N=+v; shown=!predict.checked; draw(); });
+    seg($("#ru-t"),v=>{ T=v; shown=!predict.checked; draw(); });
+    predict.addEventListener("change",()=>{ shown=!predict.checked; draw(); });
+    reveal.addEventListener("click",()=>{ shown=true; draw(); });
+    draw();
+  })();
+
+  /* ============ 3 & 4. image explorers ============ */
+  const INFO={
+    cc:{
+      inf:["At infinity","At the focus F","Highly diminished, point-sized","Real and inverted"],
+      beyondC:["Beyond C","Between F and C","Diminished","Real and inverted"],
+      atC:["At C","At C","Same size","Real and inverted"],
+      CF:["Between C and F","Beyond C","Enlarged","Real and inverted"],
+      atF:["At F","At infinity","Image would not be formed",""],
+      FP:["Between P and F","Behind the mirror","Enlarged","Virtual and erect"]
+    },
+    cv:{
+      inf:["At infinity","At the focus F, behind the mirror","Highly diminished, point-sized","Virtual and erect"],
+      fin:["Between infinity and the pole P of the mirror","Between P and F, behind the mirror","Diminished","Virtual and erect"]
+    }
+  };
+  const PRESET={cc:{beyondC:40,atC:32,CF:24,atF:16,FP:8},cv:{fin:24}};
+  const DEFRAYS={beyondC:[1,2],atC:[1,2],CF:[1,3],atF:[1,3],FP:[3,4],fin:[1,3]};
+  function caseOf(type,d,inf){
+    if(inf) return "inf";
+    if(type==="cv") return "fin";
+    return d>32?"beyondC":d===32?"atC":d>16?"CF":d===16?"atF":"FP";
+  }
+  const EXP={};
+  function makeExplorer(root,type){
+    const g=cfg(type), cases=Object.keys(INFO[type]), max=type==="cc"?68:54;
+    root.innerHTML=`<div class="try">Try it · pick a position or drag the slider</div>
+      <div class="seg ex-cases" role="group" aria-label="Position of the object">${cases.map(c=>`<button type="button" data-v="${c}" aria-pressed="false">${INFO[type][c][0].replace(" of the mirror","")}</button>`).join("")}</div>
+      <div class="slider-row"><label for="${type}-d">Object distance from P</label><input type="range" id="${type}-d" min="2" max="${max}" step="1"><span class="ex-dist"></span></div>
+      <div class="ex-rays">${[1,2,3,4].map(i=>`<label class="switch"><input type="checkbox" data-ray="${i}"><span><i class="sw r${i}"></i> Ray ${i}: ${["parallel to axis",type==="cc"?"through F":"towards F",type==="cc"?"through C":"towards C","to the pole P"][i-1]}</span></label>`).join("")}</div>
+      <div class="fig ex-svg"></div>
+      <div class="ex-step">
+        <button class="btn" type="button" data-act="step">Draw step by step</button>
+        <button class="btn" type="button" data-act="back" hidden>◂ Back</button>
+        <button class="btn primary" type="button" data-act="next" hidden>Next ▸</button>
+        <button class="btn" type="button" data-act="all" hidden>Show all</button>
+        <span class="w-count"></span>
+      </div>
+      <p class="ex-say" aria-live="polite"></p>
+      <p class="warn ex-warn"></p>
+      <div class="ex-props" aria-live="polite">
+        <div><div class="w-h">Position of the image</div><b data-p="1"></b></div>
+        <div><div class="w-h">Size of the image</div><b data-p="2"></b></div>
+        <div><div class="w-h">Nature of the image</div><b data-p="3"></b></div>
+      </div>
+      <div class="ex-num"></div>`;
+    const sl=$("input[type=range]",root), casesEl=$(".ex-cases",root), svgEl=$(".ex-svg",root), say=$(".ex-say",root);
+    const tbl=$("#tbl-"+type);
+    tbl.querySelector("tbody").innerHTML=cases.map(c=>{ const r=INFO[type][c];
+      return `<tr data-case="${c}" tabindex="0"><td>${r[0]}</td><td>${r[1]}</td>${r[3]?`<td>${r[2]}</td><td>${r[3]}</td>`:`<td colspan="2">${r[2]}</td>`}</tr>`; }).join("");
+    let inf=false, cur=null, rays=new Set(), step=null, items=[];
+    function setRays(list){ rays=new Set(list); $$("[data-ray]",root).forEach(x=>{ x.checked=rays.has(+x.dataset.ray); }); }
+    function setCase(c){
+      inf=c==="inf"; if(!inf) sl.value=PRESET[type][c]; step=null; update(true);
+    }
+    function update(forceRays){
+      const d=+sl.value, c=caseOf(type,d,inf);
+      if(c!==cur||forceRays){ cur=c; if(DEFRAYS[c]) setRays(DEFRAYS[c]); }
+      setSeg(casesEl,c);
+      $$("tr",tbl.tBodies[0]).forEach(r=>r.classList.toggle("cur",r.dataset.case===c));
+      $(".ex-dist",root).textContent=inf?"∞":`${d} cm`;
+      const row=INFO[type][c];
+      $('[data-p="1"]',root).textContent=row[1]; $('[data-p="2"]',root).textContent=row[2]; $('[data-p="3"]',root).textContent=row[3]||"—";
+      $$("[data-ray]",root).forEach(x=>{ x.disabled=inf; });
+      draw(d,c);
+    }
+    function draw(d,c){
+      let s=base(g); items=[]; const warn=[]; let num="";
+      if(inf){
+        const F=[g.fs,0], hs=[60,25,-25,-60], incs=[], refs=[];
+        hs.forEach(h=>{ const O=[8-g.PX,h], hit=hitArc(g,O,[1,0]); incs.push(RAYS(g,O,hit,.5,"r1"));
+          if(g.cc){ refs.push(RAYS(g,hit,[F[0]+(F[0]-hit[0])*.45,(F[1]-hit[1])*.45],.45,"r1")); }
+          else { const rd=norm(sub(hit,F)); refs.push(RAYS(g,hit,clip(g,hit,rd),.4,"r1")+LS(g,hit,F,"ray d r1")); } });
+        items.push({svg:incs.join(""),say:"Rays from a very distant object arrive parallel to the principal axis."});
+        items.push({svg:refs.join(""),say:g.cc?"After reflection they all pass through the focus F.":"After reflection they spread out as if they came from F behind the mirror."});
+        items.push({svg:`<circle class="ipt" cx="${sx(g,g.fs)}" cy="${AXY}" r="7"/>`+TX(sx(g,g.fs),AXY-16,"image","lab i","middle"),
+          say:g.cc?"The image is a tiny bright point at F: real and inverted. This is the spot that burns paper in Activity 9.2.":"The image is a tiny point at F behind the mirror: virtual and erect."});
+        num="The object is very far away, so the image is at F, "+(g.cc?"16 cm in front of the mirror.":"16 cm behind the mirror.");
+      } else {
+        const u=-d*10, im=imageOf(g,u), O=[u,OH];
+        const X=sx(g,u);
+        s+=L(X,AXY,X,sy(OH),"obj")+AH(X,AXY,X,sy(OH),1,"")+TX(X-14,sy(OH)-4,"A","letter","middle")+TX(X-([g.fs,2*g.fs].some(p=>Math.abs(u-p)<24)?26:14),AXY+25,"B","letter","middle");
+        [1,2,3,4].forEach(id=>{
+          if(!rays.has(id)) return;
+          const r=traceRay(g,id,u,im);
+          if(r.miss){ warn.push(r.miss); return; }
+          const cl="r"+id;
+          items.push({svg:(r.guide&&g.cc?LS(g,r.guide[0],r.guide[1],"guide"):"")+RAYS(g,r.inc[0],r.inc[1],.5,cl),say:incSay(id,u)});
+          items.push({svg:RAYS(g,r.ref[0],r.ref[1],.35,cl)+(r.ext?LS(g,r.ext[0],r.ext[1],"ray d "+cl):"")+(r.guide&&!g.cc?LS(g,r.guide[0],r.guide[1],"guide"):""),say:refSay(id,im)});
+        });
+        if(im.atF){
+          items.push({svg:"",say:"The reflected rays are parallel to each other. They never meet, so the image is at infinity: no image is formed on any screen."});
+          num=`Object ${d} cm from P, at the focus. The reflected rays come out parallel.`;
+        } else {
+          const IX=sx(g,im.v), IY=sy(im.I[1]), off=IX<8||IX>W-8||IY<0||IY>H;
+          const sv=im.real?L(IX,AXY,IX,IY,"imgR")+AH(IX,AXY,IX,IY,1,"imgR"):L(IX,AXY,IX,IY,"imgV")+AH(IX,AXY,IX,IY,1,"imgVh");
+          items.push({svg:sv+TX(IX+16,IY+(im.I[1]<0?18:-4),"A′","letter i","middle")+TX(IX+16,AXY+(im.I[1]<0?-10:25),"B′","letter i","middle"),
+            say:im.real?"The reflected rays really meet at A′. Draw A′B′ down to the axis: that is the image. It is real, so it could be caught on a screen.":"The reflected rays spread apart and never meet in front. Traced backwards (dashed), they meet behind the mirror at A′. The image is virtual: no screen can catch it."});
+          if(off) warn.push("The image is so far away that it is off the board.");
+          const vv=Math.abs(im.v)/10, mm=Math.abs(im.m);
+          num=`Object <b>${d} cm</b> in front of P &nbsp;→&nbsp; image <b>${vv.toFixed(1)} cm</b> ${im.real?"in front of":"behind"} the mirror, <b>${mm.toFixed(2)}×</b> the height of the object.`;
+        }
+      }
+      if(!items.length) warn.push("Switch on at least one ray.");
+      const k=step===null?items.length:Math.min(step,items.length);
+      s+=items.slice(0,k).map(i=>i.svg).join("");
+      svgEl.innerHTML=SVG(W,H,s,"Ray diagram for a "+(g.cc?"concave":"convex")+" mirror");
+      say.textContent=step===null?"":(k>0?items[k-1].say:"Press Next to draw the first ray.");
+      $(".ex-warn",root).textContent=warn.join(" ");
+      $(".ex-num",root).innerHTML=num;
+      const stepping=step!==null;
+      $('[data-act="step"]',root).hidden=stepping; ["back","next","all"].forEach(a=>{ $(`[data-act="${a}"]`,root).hidden=!stepping; });
+      $(".w-count",root).textContent=stepping?`Step ${k} of ${items.length}`:"";
+      if(stepping){ $('[data-act="back"]',root).disabled=k===0; $('[data-act="next"]',root).disabled=k>=items.length; }
+    }
+    function incSay(id,u){
+      if(id===1) return "Ray 1 leaves A parallel to the principal axis.";
+      if(id===2) return g.cc?(u<g.fs?"Ray 2 leaves A and passes through the focus F on its way to the mirror.":"Ray 2 travels from A as if it had come from F (dotted line)."):"Ray 2 leaves A aimed towards F behind the mirror.";
+      if(id===3) return g.cc?(u<2*g.fs?"Ray 3 leaves A and passes through the centre of curvature C.":"Ray 3 travels from A along the line from C (dotted), so it meets the mirror along the normal."):"Ray 3 leaves A aimed towards C behind the mirror.";
+      return "Ray 4 goes from A to the pole P.";
+    }
+    function refSay(id,im){
+      const v=im.atF?"":(!im.real?" Its dashed backward extension is shown.":"");
+      if(id===1) return (g.cc?"After reflection it passes through F.":"After reflection it appears to come from F.")+v;
+      if(id===2) return "After reflection it travels parallel to the principal axis."+v;
+      if(id===3) return "It meets the mirror along the normal, so it comes straight back along the same line."+v;
+      return "It reflects making the same angle with the principal axis on the other side."+v;
+    }
+    seg(casesEl,c=>setCase(c));
+    sl.addEventListener("input",()=>{ inf=false; step=null; update(false); });
+    $$("[data-ray]",root).forEach(x=>x.addEventListener("change",()=>{ if(x.checked) rays.add(+x.dataset.ray); else rays.delete(+x.dataset.ray); update(false); }));
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act;
+      if(a==="step") step=0; else if(a==="all") step=null; else if(a==="next") step++; else if(a==="back") step=Math.max(0,step-1);
+      update(false);
+    });
+    tbl.addEventListener("click",e=>{ const r=e.target.closest("tr[data-case]"); if(r) setCase(r.dataset.case); });
+    tbl.addEventListener("keydown",e=>{ const r=e.target.closest("tr[data-case]"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); setCase(r.dataset.case); } });
+    setCase(type==="cc"?"beyondC":"fin");
+    return {setCase};
+  }
+  EXP.cc=makeExplorer($("#ex-cc"),"cc");
+  EXP.cv=makeExplorer($("#ex-cv"),"cv");
+
+  /* ============ 5. field of view ============ */
+  (function(){
+    const E=[480,236], CEN=[640,150], HW=60, RM=120;
+    const CARS=[[90,40],[250,90],[150,170],[330,150],[100,262],[300,282],[520,312]];
+    const refl=(d,m)=>{ const k=2*(d[0]*m[0]+d[1]*m[1]); return [d[0]-k*m[0],d[1]-k*m[1]]; };
+    function inPoly(p,poly){ let ins=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const a=poly[i], b=poly[j]; if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])) ins=!ins; } return ins; }
+    function draw(kind){
+      // sample the mirror from top to bottom; each point reflects the eye's sight line
+      const pts=[], far=[], cx=640+RM; let mir;
+      for(let k=0;k<=24;k++){
+        const y=CEN[1]-HW+2*HW*k/24; let p, nn;
+        if(kind==="plane"){ p=[640,y]; nn=[-1,0]; }
+        else { p=[cx-Math.sqrt(RM*RM-(y-CEN[1])**2),y]; nn=norm(sub(p,[cx,CEN[1]])); }
+        const d=refl(norm(sub(p,E)),nn); pts.push(p); far.push([p[0]+d[0]*1400,p[1]+d[1]*1400]);
+      }
+      if(kind==="plane") mir=L(640,CEN[1]-HW,640,CEN[1]+HW,"mir");
+      else { const a=Math.asin(HW/RM)*180/Math.PI; mir=ARC(cx,CEN[1],RM,180+a,180-a,"mir"); }
+      const top=pts[0], bot=pts[24], fT=far[0], fB=far[24];
+      const cone=pts.concat(far.slice().reverse());
+      let s=`<rect class="road" x="0" y="0" width="720" height="340" rx="10"/>`+L(0,170,600,170,"lane");
+      s+=`<polygon class="cone" points="${cone.map(p=>n(p[0])+","+n(p[1])).join(" ")}"/>`;
+      let seen=0;
+      CARS.forEach(([x,y])=>{ const v=inPoly([x,y],cone); if(v) seen++;
+        s+=`<rect class="car${v?" seen":""}" x="${x-24}" y="${y-12}" width="48" height="24" rx="7"/>`; });
+      s+=L(E[0],E[1],top[0],top[1],"ray thin")+L(E[0],E[1],bot[0],bot[1],"ray thin");
+      s+=L(top[0],top[1],fT[0],fT[1],"ray thin")+L(bot[0],bot[1],fB[0],fB[1],"ray thin");
+      s+=mir+EYE(E[0],E[1],1)+TX(E[0],E[1]+32,"driver's eye","lab","middle")+TX(660,CEN[1]-HW-14,"wing mirror","lab","middle");
+      $("#fv-svg").innerHTML=SVG(720,340,s,"Area a driver can see in a "+kind+" wing mirror");
+      const st=$("#fv-status"); st.className="status "+(kind==="plane"?"n":"ok");
+      st.textContent=`The driver sees ${seen} of ${CARS.length} cars`;
+      $("#fv-read").textContent=kind==="plane"?"A plane mirror shows only a narrow strip behind.":"The convex mirror shows a much wider area. The images are smaller, but always erect.";
+    }
+    seg($("#fv-t"),draw); draw("plane");
+  })();
+
+  /* ============ 6. uses → explorers ============ */
+  $$("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+    const [t,c]=b.dataset.go.split(":"); EXP[t].setCase(c);
+    document.getElementById(t==="cc"?"concave":"convex").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+
+  /* ============ 7. questions and quiz ============ */
+  (function(){
+    const QA=[
+      ["1. Define the principal focus of a concave mirror.","Rays of light parallel to the principal axis, after reflection from a concave mirror, meet at a point on the principal axis. This point is the principal focus F of the concave mirror."],
+      ["2. The radius of curvature of a spherical mirror is 20 cm. What is its focal length?","f = R ÷ 2 = 20 cm ÷ 2 = 10 cm."],
+      ["3. Name a mirror that can give an erect and enlarged image of an object.","A concave mirror, when the object is placed between its pole P and focus F."],
+      ["4. Why do we prefer a convex mirror as a rear-view mirror in vehicles?","A convex mirror always gives an erect (though diminished) image, and because it curves outwards it has a much wider field of view. The driver can see a much larger area of the traffic behind than with a plane mirror."]
+    ];
+    $("#qa").innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+    const QZ=[
+      {q:"An object is placed beyond C of a concave mirror. The image is",o:["beyond C, enlarged","between F and C, diminished","at F, point-sized","behind the mirror, enlarged"],a:1,w:"Beyond C gives a real, inverted, diminished image between F and C."},
+      {q:"Where should the object be placed to get an image of the same size from a concave mirror?",o:["At F","Between F and P","At C","At infinity"],a:2,w:"At C, the image also forms at C, same size, real and inverted."},
+      {q:"For which position does a concave mirror give a virtual image?",o:["Beyond C","At C","Between C and F","Between P and F"],a:3,w:"Only between P and F do the reflected rays spread out, so the image is virtual, erect and enlarged."},
+      {q:"A ray passing through the focus of a concave mirror, after reflection,",o:["passes through C","goes back along the same path","becomes parallel to the principal axis","passes through F again"],a:2,w:"That is Rule 2: through F, then parallel to the axis."},
+      {q:"A ray aimed at the centre of curvature of a mirror comes back along the same path because",o:["it hits the mirror along the normal","it passes through F","the mirror is curved","it is parallel to the axis"],a:0,w:"Every radius is a normal to the mirror, so the angle of incidence is 0° and the ray returns along itself."},
+      {q:"The image formed by a convex mirror is always",o:["real, inverted, enlarged","virtual, erect, diminished","virtual, inverted, diminished","real, erect, same size"],a:1,w:"Wherever the object is, a convex mirror gives a virtual, erect, diminished image between P and F."},
+      {q:"The bulb in a torch is placed at the mirror's",o:["pole","centre of curvature","focus","edge"],a:2,w:"Light from F becomes parallel after reflection, making a strong straight beam."}
+    ];
+    const box=$("#qz"), score=$("#qz-score"); let right=0, done=0;
+    function render(){
+      right=0; done=0; score.textContent="";
+      box.innerHTML=QZ.map((x,i)=>`<div class="qz" data-q="${i}"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("");
+    }
+    box.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const card=b.closest(".qz"), x=QZ[+card.dataset.q], j=+b.dataset.j;
+      $$("button",card).forEach((y,k)=>{ y.disabled=true; if(k===x.a) y.classList.add("right"); else if(k===j) y.classList.add("wrong"); });
+      const w=$(".why",card); w.hidden=false; w.textContent=(j===x.a?"Correct. ":"Not quite. ")+x.w;
+      done++; if(j===x.a) right++; score.textContent=`${right} / ${done}`;
+    });
+    $("#qz-reset").addEventListener("click",render);
+    render();
+  })();
+
+  /* ============ page chrome ============ */
+  (function(){
+    const big=$("#bigtext");
+    function setBig(on){ document.documentElement.classList.toggle("big",on); big.setAttribute("aria-pressed",String(on)); try{ localStorage.setItem("stat13-big",on?"1":"0"); }catch(e){} }
+    try{ if(localStorage.getItem("stat13-big")==="1") setBig(true); }catch(e){}
+    big.addEventListener("click",()=>setBig(!document.documentElement.classList.contains("big")));
+    if("IntersectionObserver" in window){
+      const links=$$(".nav a");
+      const io=new IntersectionObserver(es=>{
+        es.forEach(e=>{
+          if(!e.isIntersecting) return;
+          links.forEach(a=>a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+e.target.id)));
+          const cur=links.find(a=>a.getAttribute("href")==="#"+e.target.id), nav=cur&&cur.parentElement;
+          if(cur){ const nr=nav.getBoundingClientRect(), cr=cur.getBoundingClientRect(); if(cr.left<nr.left||cr.right>nr.right) nav.scrollLeft+=cr.left-nr.left-8; }
+        });
+      },{rootMargin:"-40% 0px -55% 0px"});
+      $$(".lesson").forEach(s=>io.observe(s));
+    }
+  })();
+})();
+</script>
+</body>
+</html>
