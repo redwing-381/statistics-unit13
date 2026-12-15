@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive lesson for NCERT Class 10 Science Chapter 9 Light, Part 4: refraction, the glass slab, laws of refraction, Snell's law and refractive index.">
+<style>
+:root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Light: Refraction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+/* Layout: same notebook page as the Statistics lessons. Centred column on faint graph paper, a red margin rule, lesson numbers written in the margin. */
+:root{
+  --paper:#F5F7FB;
+  --sheet:#FFFFFF;
+  --grid:#E6EBF3;
+  --ink:#16213A;
+  --ink-2:#47536E;
+  --ink-3:#5F6A84;
+  --rule:#D2DAE8;
+  --pen:#2A51C2;
+  --pen-ink:#FFFFFF;
+  --pen-soft:#E8EDFB;
+  --pen-faint:#F3F6FD;
+  --red:#C03636;
+  --hl:rgba(255,214,0,.48);
+  --good:#17744A;
+  --good-soft:#E2F2E9;
+  --bad:#B3261E;
+  --bad-soft:#FBE6E4;
+  --f-display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+  --f-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+    --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+    --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+  --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+  --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+  color-scheme:dark;
+}
+
+html{font-size:100%; scroll-behavior:smooth}
+html.big{font-size:118.75%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:1.0625rem;
+  line-height:1.6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+b,strong{font-weight:700}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px; border-radius:4px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top, 0px); z-index:20;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{max-width:980px; margin:0 auto; padding:.5rem 16px; display:flex; align-items:center; gap:.9rem}
+.brand{font-family:var(--f-display); font-weight:700; font-size:1.1rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+.brand span{color:var(--red)}
+.nav{display:flex; gap:.2rem; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap; text-decoration:none; color:var(--ink-2); font-size:.875rem; padding:.3rem .6rem; border-radius:999px}
+.nav a b{font-family:var(--f-hand); color:var(--red); font-size:1.1rem; margin-right:.15rem}
+.nav a:hover{background:var(--pen-soft); color:var(--ink)}
+.nav a:focus-visible{outline-offset:-3px}
+.nav a[aria-current="true"]{background:var(--pen-soft); color:var(--ink); font-weight:700}
+
+/* ---------- page + notebook margin ---------- */
+.page{max-width:980px; margin:0 auto; padding-inline:16px; padding-block:1rem 4rem; position:relative}
+.page::before{content:""; position:absolute; top:0; bottom:0; left:calc(16px + 4.6rem); border-left:2px solid var(--red); opacity:.5; pointer-events:none}
+.hero,.lesson{position:relative; padding-left:6rem}
+.lesson{padding-block:2.75rem; border-top:1px dashed var(--rule); scroll-margin-top:3.5rem}
+.qno{position:absolute; left:0; top:2.45rem; width:4rem; text-align:right; font-family:var(--f-hand); font-weight:700; font-size:2.7rem; line-height:1; color:var(--red)}
+.lesson > p,.lesson > h3,.lesson > ul,.lesson > ol,.hero p{max-width:66ch}
+@media (max-width:760px){
+  .page::before{display:none}
+  .hero,.lesson{padding-left:0}
+  .qno{position:static; display:block; width:auto; text-align:left; font-size:2.1rem; margin-bottom:.1rem}
+}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--f-display); color:var(--ink); text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2.1rem, 1.45rem + 3vw, 3.4rem); font-weight:700; letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem, 1.35rem + 1.8vw, 2.45rem); font-weight:700; margin-bottom:.9rem}
+h3{font-size:1.35rem; font-weight:600; margin:2.4rem 0 .6rem}
+h4{font-size:1.08rem; font-weight:600; margin-bottom:.3rem}
+p{margin:0 0 .9rem}
+.eyebrow{font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin-bottom:.6rem}
+.lead{font-size:1.18rem; color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.hl{background:linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 90%, transparent 90%); padding:0 .12em; border-radius:2px}
+.note{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; line-height:1.2; font-weight:500; margin:.6rem 0 1rem}
+.aside{font-size:.95rem; color:var(--ink-2); border-left:3px solid var(--rule); padding-left:.9rem}
+.steps-list{padding-left:1.4rem; margin:.4rem 0 1rem}
+.steps-list li{margin-bottom:.3rem; padding-left:.2rem}
+.steps-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+
+/* ---------- maths typesetting ---------- */
+.math{font-family:var(--f-math); font-size:1.22em; white-space:nowrap; line-height:1}
+.math i,.mi{font-family:var(--f-math); font-style:italic}
+.xbar{display:inline-block; position:relative; font-family:var(--f-math); font-style:italic; padding:0 .04em}
+.xbar::before{content:""; position:absolute; left:.1em; right:0; top:.08em; border-top:.065em solid currentColor}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .18em}
+.frac > span:first-child{padding:0 .3em .14em; border-bottom:.06em solid currentColor}
+.frac > span:last-child{padding:.14em .3em 0}
+.qm{color:var(--red); font-weight:600}
+
+.formula-box{display:inline-flex; flex-direction:column; align-items:center; gap:.6rem; border:2px solid var(--ink); border-radius:3px; padding:1.1rem 1.6rem; background:var(--sheet); max-width:100%}
+.formula-box .math{font-size:1.65rem}
+.formula-box .cap{font-size:.85rem; color:var(--ink-2); text-align:center}
+.formula-box.small{padding:.8rem 1.2rem; gap:.45rem}
+.formula-box.small .math{font-size:1.35rem}
+@media (max-width:480px){.formula-box{padding:1rem}.formula-box .math{font-size:1.35rem}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:2.5rem 2.75rem; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:2rem; align-items:center}
+.hero-goal{display:flex; flex-direction:column; align-items:flex-start; gap:.7rem}
+.hero-goal .note{margin:0; transform:rotate(-2deg)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* ---------- panels & controls ---------- */
+.panel{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.25rem; min-width:0}
+.try{display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--pen); margin-bottom:.75rem}
+.try::before{content:""; width:.55rem; height:.55rem; border-radius:50%; background:var(--pen)}
+.btn{font:700 .92rem/1.2 var(--f-body); border:1.5px solid var(--pen); color:var(--pen); background:transparent; border-radius:999px; padding:.45rem 1rem; cursor:pointer; transition:background .15s, color .15s}
+.btn:hover{background:var(--pen-soft)}
+.btn.primary{background:var(--pen); color:var(--pen-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn.small{padding:.3rem .65rem; font-size:.85rem}
+.btn-row{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.seg{display:inline-flex; flex-wrap:wrap; gap:3px; border:1.5px solid var(--rule); border-radius:14px; padding:3px; max-width:100%}
+.seg button{font:700 .88rem/1.2 var(--f-body); border:0; background:transparent; color:var(--ink-2); padding:.42rem .8rem; border-radius:11px; cursor:pointer}
+.seg button:hover{background:var(--pen-soft); color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--pen); color:var(--pen-ink)}
+.ctrl-row{display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin-bottom:.9rem}
+.ctrl-label{font-size:.85rem; color:var(--ink-2); font-weight:700}
+select{font:1rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.switch{display:inline-flex; align-items:center; gap:.5rem; font-size:.88rem; font-weight:700; color:var(--ink-2); cursor:pointer; user-select:none}
+.switch input{appearance:none; -webkit-appearance:none; width:2.4rem; height:1.35rem; border-radius:999px; background:var(--rule); position:relative; cursor:pointer; transition:background .2s; margin:0; flex:none}
+.switch input::after{content:""; position:absolute; top:3px; left:3px; width:calc(1.35rem - 6px); height:calc(1.35rem - 6px); border-radius:50%; background:var(--sheet); transition:transform .2s}
+.switch input:checked{background:var(--pen)}
+.switch input:checked::after{transform:translateX(1.05rem)}
+.switch input:focus-visible{outline:3px solid var(--pen); outline-offset:2px}
+
+/* ---------- chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin:.25rem 0 1rem}
+.chip{font-family:var(--f-math); font-variant-numeric:lining-nums tabular-nums; font-size:1.05rem; min-width:2.7em; text-align:center; padding:.18rem .45rem; border:1px solid var(--rule); border-radius:6px; background:var(--sheet); color:var(--ink)}
+.chip.mid{background:var(--hl); border-color:var(--ink-3)}
+.chip.pick{border:2px solid var(--red); font-weight:600}
+.flip{font:1.08rem var(--f-math); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:8px; padding:.4rem .7rem; cursor:pointer; min-width:7.5rem; transition:background .15s, border-color .15s}
+.flip:hover{border-color:var(--pen)}
+.flip[aria-pressed="true"]{background:var(--pen-soft); border-color:var(--pen)}
+.flip b{font-weight:600}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; margin:.5rem 0 1rem; min-width:0}
+.tbl{border-collapse:collapse; width:100%; min-width:22rem; font-variant-numeric:lining-nums tabular-nums}
+.tbl th{font-size:.85rem; font-weight:700; color:var(--ink-2); text-align:center; padding:.5rem .6rem; border-bottom:2px solid var(--ink); white-space:nowrap; vertical-align:bottom}
+.tbl th .math{font-size:1.1rem; color:var(--ink)}
+.tbl td{font-family:var(--f-math); font-size:1.08rem; text-align:center; padding:.42rem .6rem; border-bottom:1px solid var(--rule); white-space:nowrap}
+.tbl tfoot td{border-top:2px solid var(--ink); border-bottom:3px double var(--ink); font-weight:600}
+.tbl td.hard{background:var(--hl)}
+.tbl th.rowh,.tbl td.rowh{text-align:left; font-family:var(--f-body); font-size:.88rem; font-weight:700; color:var(--ink-2)}
+.tbl tr.sumrow td,.tbl tr.sumrow th{border-top:2px solid var(--ink); font-weight:600}
+.tbl tbody th{border-bottom:1px solid var(--rule); white-space:nowrap}
+
+/* ---------- step-by-step table (walker) ---------- */
+.wk{outline:none; border-radius:8px}
+.wk:focus-visible{outline:3px solid var(--pen); outline-offset:6px}
+.w-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem .8rem; align-items:center; margin-bottom:.7rem}
+.w-stages{display:flex; flex-wrap:wrap; gap:.3rem}
+.w-stages button{font:700 .82rem/1.2 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink-2); border-radius:999px; padding:.25rem .7rem; cursor:pointer}
+.w-stages button i{font-family:var(--f-math)}
+.w-stages button:hover{border-color:var(--pen)}
+.w-stages button.done{border-color:var(--pen-soft); background:var(--pen-soft); color:var(--pen)}
+.w-stages button.now{border-color:var(--pen); background:var(--pen); color:var(--pen-ink)}
+.w-count{font-size:.85rem; color:var(--ink-3); font-weight:700; font-variant-numeric:tabular-nums}
+.w-params{display:flex; flex-wrap:wrap; gap:.5rem; margin:.1rem 0 .7rem}
+.pill{font-family:var(--f-math); font-size:1.15rem; border:1.5px solid var(--rule); border-radius:999px; padding:.15rem .8rem; background:var(--sheet)}
+.w-work{background:var(--paper); border:1.5px dashed var(--ink-3); border-radius:10px; padding:.75rem 1rem .85rem; min-height:7.4rem; display:flex; flex-direction:column; gap:.2rem; min-width:0}
+.w-h{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-3)}
+.w-h .ok{color:var(--good); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-h .shown{color:var(--ink-3); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-calc{font-family:var(--f-math); font-size:1.6rem; line-height:1.5; overflow-x:auto; white-space:nowrap; padding-block:.15rem; min-width:0}
+.w-note{font-size:.98rem; color:var(--ink-2)}
+.w-ask{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.35rem}
+.w-ask label{font-weight:700; font-size:.92rem}
+.w-ask input{width:7.5rem; font:1.2rem var(--f-math); padding:.3rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.w-ask input:focus{outline:none; box-shadow:0 0 0 3px var(--pen-soft); border-color:var(--pen)}
+.w-fb{font-size:.95rem; font-weight:700}
+.w-fb.bad{color:var(--bad)}
+.w-fb:empty{display:none}
+.w-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.w-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.w-ctrl .switch{margin-left:0}.w-calc{font-size:1.3rem; white-space:normal}.w-line .math{white-space:normal}}
+.wtbl td > span{display:inline-block}
+.wk tbody tr.cur > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.wk td.q{color:var(--ink-3)}
+.wk tr > td.src,.wk .pill.src,.wk .w-line.src{box-shadow:inset 0 0 0 2.5px var(--pen); background:var(--pen-soft)}
+.wk tr > td.tgt,.wk .pill.tgt,.wk .w-line.tgt{background:var(--hl); font-weight:600}
+.wk tr > td.ask,.wk .pill.ask,.wk .w-line.ask{box-shadow:inset 0 0 0 2.5px var(--red); color:var(--red); font-weight:600}
+.wk .pop > span,.wk .pill.pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes pop{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
+.w-res{display:flex; flex-direction:column; gap:.5rem}
+.w-line{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.6rem .85rem; border-radius:8px; background:var(--paper); overflow-x:auto}
+.w-line .math{font-size:1.3rem}
+.w-line.final{border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.wk .w-line.final.tgt{background:var(--hl)}
+
+/* ---------- derivation ---------- */
+.derive{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.85rem 1rem; align-items:center; margin:1rem 0 .8rem; background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.2rem}
+.derive .dv{display:contents}
+.derive .l{font-size:.9rem; color:var(--ink-2); max-width:17rem}
+.derive .r{min-width:0; overflow-x:auto; padding-block:.2rem}
+.derive .r .math{font-size:1.3rem}
+.derive .dv.last .r{background:var(--hl); border-radius:6px; padding:.4rem .5rem}
+@media (max-width:600px){.derive{grid-template-columns:1fr; gap:.3rem}.derive .l{margin-top:.6rem}}
+
+/* ---------- misc blocks ---------- */
+.result{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.85rem 1rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet); margin-top:.6rem}
+.result .math{font-size:1.35rem}
+.tag{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; font-family:var(--f-body)}
+.tag.exact{background:var(--good-soft); color:var(--good)}
+.tag.est{background:var(--pen-soft); color:var(--pen)}
+.cards3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.mcard{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.05rem; display:flex; flex-direction:column; gap:.55rem; min-width:0}
+.mcard h4{margin:0}
+.mcard .fb-wrap{overflow-x:auto; padding-block:.3rem}
+.mcard .math{font-size:1.25rem}
+.mcard p{margin:0; color:var(--ink-2); font-size:.95rem}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.ht-lines{display:flex; flex-direction:column; gap:.3rem; margin-top:.4rem; font-size:1.05rem}
+.ht-lines .math{font-size:1.15em}
+.aa-ctrl{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin-bottom:.6rem}
+.aa-any{display:flex; gap:.4rem; align-items:center}
+.aa-any input{width:5.5rem; font:1.05rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.aa-msg{font-size:.9rem; color:var(--bad); font-weight:700}
+.aa-msg:empty{display:none}
+.aa-big{font-size:.95rem; color:var(--ink-2); margin-top:.5rem}
+.chart{width:100%; height:auto; display:block; max-width:680px}
+.chart .axis{stroke:var(--ink-2); stroke-width:1.5}
+.chart .gridl{stroke:var(--rule); stroke-width:1}
+.chart .ax{fill:var(--ink-2); font:12px var(--f-body)}
+.chart .arr{stroke:var(--pen); stroke-width:2.2; fill:none}
+.chart .arrh{fill:var(--pen)}
+.chart .cm{fill:var(--ink)}
+.chart .dl{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .redl{stroke:var(--red); stroke-width:2; stroke-dasharray:5 4}
+.chart .redt{fill:var(--red); font:700 12px var(--f-body)}
+.chart .meanm{fill:var(--good)}
+.chart .meant{fill:var(--good); font:700 12px var(--f-body)}
+.quiz{display:grid; gap:1rem}
+.qz{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.1rem}
+.qz p{margin:0 0 .6rem; font-weight:700}
+.qz .opts{display:flex; flex-wrap:wrap; gap:.45rem}
+.qz .opts button{font:1rem/1.3 var(--f-body); text-align:left; border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.qz .opts button:hover:not(:disabled){border-color:var(--pen)}
+.qz .opts button:disabled{cursor:default}
+.qz .opts button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.qz .opts button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.qz .why{margin:.6rem 0 0; font-size:.95rem; color:var(--ink-2); font-weight:400}
+.score{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700}
+footer.end{padding-block:2rem 0; border-top:1px dashed var(--rule); color:var(--ink-2); font-size:.92rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
+
+.terms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:.6rem 0 0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--sheet)}
+.terms div{padding:.75rem .9rem; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.terms div:nth-child(3n){border-right:0}
+.terms div:nth-last-child(-n+3){border-bottom:0}
+.terms dt{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); font-weight:700}
+.terms dd{margin:.15rem 0 0; font-family:var(--f-math); font-size:1.2rem}
+@media (max-width:640px){
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .terms div{border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+  .terms div:nth-child(3n){border-right:1px solid var(--rule)}
+  .terms div:nth-child(2n){border-right:0}
+  .terms div:nth-last-child(-n+3){border-bottom:1px solid var(--rule)}
+  .terms div:nth-last-child(-n+2){border-bottom:0}
+}
+
+
+/* ---------- additions for Parts 3 and 4 ---------- */
+.wk tbody tr.mark > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.rowtag{font-family:var(--f-hand); color:var(--red); font-style:normal; font-size:1.1rem; font-weight:700; margin-left:.35rem; white-space:nowrap}
+.chart .bx{fill:var(--pen-soft); stroke:var(--pen); stroke-width:1.5}
+.chart .bx.on{fill:var(--hl); stroke:var(--ink); stroke-width:2}
+.chart .val{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .tri{fill:var(--hl); stroke:none}
+.chart .cl{stroke:var(--red); stroke-width:2; fill:none}
+.chart .md{fill:var(--red)}
+.chart .dot{fill:var(--pen)}
+.chart .dot.off{fill:var(--sheet); stroke:var(--pen); stroke-width:1.5}
+.chart .axt{fill:var(--ink-3); font:700 11px var(--f-body); letter-spacing:.06em; text-transform:uppercase}
+.sliders{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem 1.2rem; margin-bottom:.8rem}
+.sliders label{display:flex; flex-direction:column; gap:.2rem; font-weight:700; font-size:.92rem}
+.sliders label span.math{font-size:1.15rem}
+.sliders input[type=range]{width:100%; accent-color:var(--pen)}
+@media (max-width:560px){.sliders{grid-template-columns:1fr}}
+.live{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.7rem .9rem; border-radius:8px; background:var(--paper); margin-top:.6rem; overflow-x:auto}
+.live .math{font-size:1.25rem}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.warn:empty{display:none}
+.which{display:grid; gap:.7rem}
+.which .qz p{margin-bottom:.5rem}
+.vs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0}
+.vs .mcard .big{font-family:var(--f-math); font-size:2.2rem; line-height:1.1; color:var(--ink)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+.tabs-row{margin-bottom:.9rem}
+
+/* ---------- Circles chapter ---------- */
+.status{display:inline-flex; align-items:center; gap:.5rem; font-weight:700; font-size:1rem; padding:.3rem .8rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.status.t{background:var(--hl); color:var(--ink)}
+.status.n{background:var(--paper); color:var(--ink-2); border:1px solid var(--rule)}
+.slider-row{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin:.6rem 0}
+.slider-row label{font-weight:700; font-size:.92rem}
+.slider-row input[type=range]{flex:1; min-width:12rem; accent-color:var(--pen)}
+.readout2{display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin-top:.5rem; font-size:1.02rem}
+.readout2 b{font-family:var(--f-math)}
+.geo{width:100%; height:auto; display:block}
+.geo .c{fill:none; stroke:var(--ink); stroke-width:2}
+.geo .c2{fill:none; stroke:var(--ink-3); stroke-width:1.5}
+.geo .s{stroke:var(--ink); stroke-width:2; fill:none}
+.geo .s.d{stroke-dasharray:6 5; stroke:var(--ink-2)}
+.geo .ln{stroke:var(--pen); stroke-width:2.4}
+.geo .ln.t{stroke:var(--red)}
+.geo .pg{fill:transparent; stroke:none}
+.geo .ra,.geo .an{fill:none; stroke:var(--ink-2); stroke-width:1.5}
+.geo .al{fill:var(--ink-2); font:italic 14px var(--f-math)}
+.geo .pt{fill:var(--ink)}
+.geo .pt.hot{fill:var(--red)}
+.geo .lb{fill:var(--ink); font:italic 17px var(--f-math)}
+.geo .lb.sm{font-size:14px}
+.geo .tx{fill:var(--ink-2); font:600 13px var(--f-body)}
+.geo .tx.r{fill:var(--red)}
+.geo .on.s,.geo .on.c{stroke:var(--pen); stroke-width:3.6; stroke-dasharray:none}
+.geo .on.pg{fill:var(--hl)}
+.geo .on.ra,.geo .on.an{stroke:var(--red); stroke-width:2.6}
+.geo .on.pt{fill:var(--red)}
+.geo .on.lb{fill:var(--red); font-weight:600}
+.sol{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.5rem; outline:none; min-width:0}
+.sol:focus-visible{outline:3px solid var(--pen); outline-offset:4px}
+.sol-head{display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:center; margin-bottom:.4rem}
+.ref{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; font-weight:700; line-height:1}
+.kind{font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.sol-q{font-size:1.08rem; font-weight:700; max-width:68ch; margin:0}
+.sol-q i,.step i,.gp i{font-family:var(--f-math)}
+.sol-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1.2rem; align-items:start; margin-top:.9rem}
+@media (max-width:820px){.sol-grid{grid-template-columns:1fr}}
+.fig{position:sticky; top:3.6rem; background:var(--paper); border-radius:10px; padding:.4rem; border:1px solid var(--rule)}
+@media (max-width:820px){.fig{position:static}}
+.fig svg{max-height:380px}
+.gp{display:flex; flex-direction:column; gap:.25rem; background:var(--paper); border-radius:8px; padding:.6rem .8rem; margin-bottom:.7rem; font-size:.98rem}
+.gp b{color:var(--ink-2); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-right:.3rem}
+.try-box{display:flex; flex-direction:column; gap:.5rem; margin-bottom:.8rem}
+.opts2{display:flex; flex-wrap:wrap; gap:.45rem}
+.opts2 button{font:1rem/1.3 var(--f-body); border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.opts2 button:hover:not(:disabled){border-color:var(--pen)}
+.opts2 button:disabled{cursor:default}
+.opts2 button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.opts2 button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.blanks{display:flex; flex-direction:column; gap:.45rem}
+.blanks label{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.98rem}
+.blanks input{font:1rem var(--f-body); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:11rem}
+.blanks input.ok{border-color:var(--good); background:var(--good-soft)}
+.blanks input.no{border-color:var(--bad); background:var(--bad-soft)}
+.msg{font-size:.95rem; font-weight:700}
+.msg.good{color:var(--good)}
+.msg.bad{color:var(--bad)}
+.msg:empty{display:none}
+.hint-box{font-size:.95rem; color:var(--ink-2); background:var(--paper); border-left:3px solid var(--red); padding:.45rem .7rem; border-radius:0 6px 6px 0}
+.steps-ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.45rem}
+.step{display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:.55rem; padding:.55rem .7rem; border-radius:8px; border:1.5px solid transparent; background:var(--paper)}
+.step .n{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.35rem; line-height:1.15}
+.step .tx2{line-height:1.55}
+.step .why{display:inline-block; margin-top:.3rem; font-size:.84rem; color:var(--ink-2); border:1px solid var(--rule); background:var(--sheet); border-radius:6px; padding:.05rem .5rem}
+.step.cur{border-color:var(--pen); background:var(--pen-faint)}
+.step.asking{border-color:var(--red)}
+.step-ask{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-top:.2rem}
+.step-ask label{font-weight:700; font-size:.92rem}
+.step-ask input{width:7rem; font:1.1rem var(--f-math); padding:.25rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.sol-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.sol-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.sol-ctrl .switch{margin-left:0}}
+.final{display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; margin-top:.8rem; padding:.7rem .9rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.final .lbl{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--good)}
+.final .ans{font-family:var(--f-math); font-size:1.15rem}
+.qfilter{display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 1rem}
+.qfilter a{font-size:.85rem; font-weight:700; text-decoration:none; border:1.5px solid var(--rule); border-radius:999px; padding:.2rem .65rem; color:var(--ink-2); background:var(--sheet)}
+.qfilter a:hover{border-color:var(--pen); color:var(--pen)}
+.cases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:1rem}
+.cases .mcard .big{font-family:var(--f-math); font-size:2rem; line-height:1}
+@media (max-width:700px){.cases{grid-template-columns:1fr}}
+.thm{border:2px solid var(--ink); border-radius:3px; background:var(--sheet); padding:.9rem 1.1rem; margin:.6rem 0 1rem; max-width:66ch}
+.thm b{font-family:var(--f-display); font-size:1.05rem}
+.summary-list{padding-left:1.4rem}
+.summary-list li{margin-bottom:.4rem}
+.summary-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+.sol{scroll-margin-top:4rem}
+.steps-ol .step,.final{scroll-margin:4.5rem 0 1rem}
+.geo .ra.goal:not(.on){visibility:hidden}
+.fig .geo .lb,.fig .geo .al{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
+.geo .on.al{fill:var(--red); font-weight:700}
+
+/* ---------- Light chapter ---------- */
+:root{
+  --ray:#C26A00; --ray-soft:rgba(232,140,0,.16); --mirror:#4E5D78; --glass:#DCE6F5;
+  --night:#121827; --night-ink:#A9B3CA; --glow:rgba(255,196,40,.42); --skin:#F1C9A0; --hair:#3B2A1F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+}
+:root[data-theme="dark"]{ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+
+.time{display:inline-block; vertical-align:middle; font:700 .78rem/1 var(--f-body); letter-spacing:.04em; color:var(--ink-3); border:1px solid var(--rule); border-radius:999px; padding:.3rem .6rem; margin-left:.4rem; background:var(--sheet)}
+.plan{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.15rem}
+.plan-h{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700; line-height:1; margin-bottom:.5rem}
+.plan ol{margin:0; padding-left:1.3rem}
+.plan li{padding:.18rem 0; border-bottom:1px dashed var(--rule)}
+.plan li:last-child{border-bottom:0}
+.plan li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.15rem}
+.plan li{display:list-item}
+.plan li span{display:inline}
+.plan li em{float:right; font-style:normal; color:var(--ink-3); font-size:.88rem; font-weight:700; margin-left:.6rem}
+.next{background:var(--hl); border-radius:10px; padding:1rem 1.15rem; margin-top:1.2rem; max-width:66ch}
+
+.fig svg{width:100%; height:auto; display:block; touch-action:none}
+.fig.drag svg{cursor:grab}
+.say{font-size:1.12rem; min-height:3.4em; margin:.8rem 0 .7rem; max-width:62ch}
+
+/* drawing classes */
+.lt .ray{stroke:var(--ray); stroke-width:2.6; fill:none; stroke-linecap:round}
+.lt .ray.thin{stroke-width:1.6; opacity:.85}
+.lt .ray.d{stroke-dasharray:6 6; stroke-width:2}
+.lt .ah{fill:var(--ray)}
+.lt .mir{stroke:var(--mirror); stroke-width:4; fill:none; stroke-linecap:round}
+.lt .hatch{stroke:var(--ink-3); stroke-width:1.3}
+.lt .nrm{stroke:var(--ink-2); stroke-width:1.6; stroke-dasharray:5 5}
+.lt .axis{stroke:var(--ink-2); stroke-width:1.4}
+.lt .ang{fill:none; stroke:var(--pen); stroke-width:2.2}
+.lt .ang.r{stroke:var(--red)}
+.lt .angt{fill:var(--pen); font:600 17px var(--f-math)}
+.lt .angt.r{fill:var(--red)}
+.lt .obj{stroke:var(--ink); stroke-width:3.5; fill:var(--ink); stroke-linecap:round}
+.lt .img{stroke:var(--ink-3); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgf{fill:var(--ink-3); opacity:.45}
+.lt .lab{fill:var(--ink-2); font:600 14px var(--f-body)}
+.lt .lab.r{fill:var(--red)}
+.lt .lab.p{fill:var(--pen)}
+.lt .letter{fill:var(--ink); font:italic 19px var(--f-math)}
+.lt .dim{stroke:var(--ink-3); stroke-width:1.3}
+.lt .dimt{fill:var(--ink-2); font:600 14px var(--f-math)}
+.lt .card{fill:var(--ink-2)}
+.lt .screen{fill:var(--sheet); stroke:var(--ink-3); stroke-width:1.4}
+.lt .umbra{fill:var(--ink); opacity:.88}
+.lt .pen{fill:var(--ink-3); opacity:.4}
+.lt .src{fill:var(--ray)}
+.lt .glow{fill:var(--glow)}
+.lt .flame{fill:#F59E0B}
+.lt .flame2{fill:#FDE68A}
+.lt .wax{fill:#E8E3D3; stroke:var(--ink-3); stroke-width:1}
+.lt .eye{fill:var(--sheet); stroke:var(--ink); stroke-width:2}
+.lt .pupil{fill:var(--ink)}
+.lt .handle{fill:var(--ray); stroke:var(--sheet); stroke-width:3; cursor:grab}
+.lt .x{stroke:var(--bad); stroke-width:3.5; stroke-linecap:round}
+.lt .pt{fill:var(--ink)}
+.lt .sph{fill:none; stroke:var(--ink-3); stroke-width:1.4; stroke-dasharray:4 6}
+.lt .on{stroke:var(--red) !important; fill:var(--red)}
+.lt line.on,.lt path.on{fill:none; stroke-width:4 !important; stroke-dasharray:none !important}
+.lt text.on{fill:var(--red) !important; stroke:none !important; font-weight:700}
+.lt circle.on{stroke:var(--sheet) !important; stroke-width:2; r:7px}
+
+/* room scene */
+.lt .room{fill:var(--night); transition:fill .4s}
+.lt .room.on{fill:var(--pen-faint)}
+.lt .room-t{fill:var(--night-ink); font:600 14px var(--f-body)}
+.lt .room.on ~ .room-t{fill:var(--ink-2)}
+.lt .table{stroke:var(--ink-3); stroke-width:4; stroke-linecap:round}
+.lt .apple{fill:#D23B2E}
+.lt .leaf{fill:#2F9E5B}
+.lt .dim-obj{opacity:.14}
+.lt .bulb{fill:#C9CED8; stroke:var(--ink-3); stroke-width:1.5}
+.lt .bulb.lit{fill:#FFD54A; stroke:#E0A800}
+.lt .cord{stroke:var(--ink-3); stroke-width:2}
+
+.sort{display:flex; flex-wrap:wrap; gap:.5rem}
+.sort button{font:700 .95rem/1.25 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:10px; padding:.5rem .8rem; cursor:pointer; text-align:left}
+.sort button:hover{border-color:var(--pen)}
+.sort button small{display:block; font-weight:700; font-size:.8rem; margin-top:.15rem}
+.sort button.own{border-color:var(--ray); background:var(--ray-soft)}
+.sort button.own small{color:var(--ray)}
+.sort button.ref{border-color:var(--pen); background:var(--pen-soft)}
+.sort button.ref small{color:var(--pen)}
+
+.cards4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem}
+.cards4 .mcard svg{width:100%; height:auto; display:block}
+@media (max-width:860px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.cards4{grid-template-columns:1fr}}
+
+.laws{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.laws .thm{margin:0; max-width:none}
+@media (max-width:700px){.laws{grid-template-columns:1fr}}
+
+.word-in{font:700 1.1rem var(--f-body); padding:.35rem .6rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:14rem; max-width:100%; letter-spacing:.06em}
+.lat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.4rem}
+.word{font:700 clamp(1.4rem, 1rem + 2.4vw, 2.4rem)/1.2 var(--f-body); letter-spacing:.06em; padding:.8rem 1rem; border:1px solid var(--rule); border-radius:10px; background:var(--paper); text-align:center; overflow:hidden; white-space:nowrap; margin-top:.3rem}
+.mirror-box{background:linear-gradient(135deg, var(--glass), var(--paper) 60%, var(--glass)); border:2px solid var(--mirror)}
+.flipx{display:inline-block; transform:scaleX(-1)}
+@media (max-width:600px){.lat{grid-template-columns:1fr}}
+
+.props{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.7rem}
+.props .mcard{padding:.8rem .85rem}
+.props .mcard p{font-size:.9rem}
+@media (max-width:900px){.props{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.spoon svg{max-width:620px; margin:0 auto}
+.lt .bowl{fill:var(--glass); stroke:var(--mirror); stroke-width:4}
+.lt .stem{fill:var(--mirror)}
+.lt .shine{fill:#fff; opacity:.35}
+.lt .skin{fill:var(--skin); stroke:#B58457; stroke-width:1.5}
+.lt .hair{fill:var(--hair)}
+.lt .feat{fill:#2A1E17}
+.lt .smile{fill:none; stroke:#7A2E1E; stroke-width:3; stroke-linecap:round}
+.lt .bow{fill:#D23B2E}
+.sym svg{width:100%; max-width:200px; height:auto; display:block; margin:.2rem auto}
+.uses{font-size:.92rem !important}
+
+.termbtns{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .8rem}
+.termbtns .flip{font-family:var(--f-body); font-size:.95rem; min-width:0}
+.termbtns .flip b{font-family:var(--f-math); font-style:italic}
+.def{min-height:4.2em; background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.6rem 0 .4rem; font-size:1.05rem}
+.def b{font-family:var(--f-display)}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.status.ok{background:var(--good-soft); color:var(--good)}
+.status.no{background:var(--bad-soft); color:var(--bad)}
+
+/* ---------- Light Part 2: ray diagrams ---------- */
+:root{ --r1:#C26A00; --r2:#1F6FD1; --r3:#15845A; --r4:#8E44C9; --img:#C03636 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 } }
+:root[data-theme="dark"]{ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 }
+
+.lt .ray.r1{stroke:var(--r1)} .lt .ah.r1{fill:var(--r1)}
+.lt .ray.r2{stroke:var(--r2)} .lt .ah.r2{fill:var(--r2)}
+.lt .ray.r3{stroke:var(--r3)} .lt .ah.r3{fill:var(--r3)}
+.lt .ray.r4{stroke:var(--r4)} .lt .ah.r4{fill:var(--r4)}
+.lt .guide{stroke:var(--ink-3); stroke-width:1.5; stroke-dasharray:2 5; stroke-linecap:round}
+.lt .imgR{stroke:var(--img); stroke-width:3.5; fill:var(--img)}
+.lt .imgV{stroke:var(--img); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgVh{fill:var(--img); opacity:.6}
+.lt .ipt{fill:var(--img)}
+.lt .letter.i{fill:var(--img)}
+.lt .lab.i{fill:var(--img)}
+.lt .car{fill:var(--ink-3); opacity:.28}
+.lt .car.seen{fill:var(--pen); opacity:1}
+.lt .wheel{fill:var(--ink); opacity:.5}
+.lt .cone{fill:var(--ray-soft); stroke:none}
+.lt .road{fill:var(--paper)}
+.lt .lane{stroke:var(--rule); stroke-width:3; stroke-dasharray:22 16}
+
+.rule-text{background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.2rem 0 .8rem; font-size:1.05rem; min-height:3.6em}
+.rule-text b{font-family:var(--f-display)}
+
+.ex-rays{display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:.2rem 0 .7rem}
+.sw{display:inline-block; width:1.4rem; height:4px; border-radius:2px; vertical-align:middle; margin-right:.1rem}
+.sw.r1{background:var(--r1)} .sw.r2{background:var(--r2)} .sw.r3{background:var(--r3)} .sw.r4{background:var(--r4)}
+.ex-dist{font-family:var(--f-math); font-size:1.15rem; min-width:4.5rem}
+.ex-say{font-size:1.06rem; min-height:2.8em; margin:.7rem 0 .4rem; max-width:70ch}
+.ex-say:empty{display:none}
+.ex-props{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin-top:.8rem}
+.ex-props > div{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:.55rem .75rem}
+.ex-props .w-h{margin-bottom:.15rem}
+.ex-props b{font-size:1.08rem}
+.ex-num{font-size:.98rem; color:var(--ink-2); margin-top:.6rem}
+@media (max-width:640px){.ex-props{grid-template-columns:1fr}}
+.ex-step{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.6rem}
+
+.cases-tbl td{font-family:var(--f-body); font-size:.98rem; white-space:normal; text-align:left}
+.cases-tbl th{text-align:left; white-space:normal}
+.cases-tbl tbody tr{cursor:pointer}
+.cases-tbl tbody tr:hover td{background:var(--pen-faint)}
+.cases-tbl tbody tr.cur td{background:var(--hl); font-weight:700}
+.cases-tbl td[colspan]{text-align:center; font-style:italic}
+.words td{font-family:var(--f-body); font-size:1rem; white-space:normal; text-align:left}
+.words th{text-align:left}
+
+.uses-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem}
+.uses-grid .mcard .btn{align-self:flex-start}
+@media (max-width:640px){.uses-grid{grid-template-columns:1fr}}
+
+.qa{display:grid; gap:.6rem}
+.qa details{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:.8rem 1rem}
+.qa summary{cursor:pointer; font-weight:700; list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"Show answer"; font-size:.8rem; color:var(--pen); border:1.5px solid var(--pen); border-radius:999px; padding:.1rem .55rem; margin-left:.6rem; white-space:nowrap}
+.qa details[open] summary::after{content:"Hide"}
+.qa details p{margin:.6rem 0 0; color:var(--ink-2)}
+
+/* ---------- Light Part 3: sign convention and mirror formula ---------- */
+.sgn-btn{font:700 1rem var(--f-math); border:1.5px dashed var(--pen); background:var(--pen-faint); color:var(--pen); border-radius:8px; padding:.15rem .8rem; cursor:pointer}
+.sgn-btn:hover{background:var(--pen-soft)}
+.sgn{font-family:var(--f-math); font-size:1.15rem; font-weight:600; white-space:nowrap}
+.sgn.neg{color:var(--red)}
+.sgn.pos{color:var(--good)}
+.signs-tbl td{vertical-align:middle}
+.signs-tbl td:first-child{font-family:var(--f-math); font-size:1.15rem; white-space:nowrap}
+
+.calc,.wsteps{display:grid; gap:.35rem}
+.calc{margin:.4rem 0 1rem}
+.cl{display:grid; grid-template-columns:10.5rem minmax(0,1fr); gap:.15rem 1rem; align-items:center; padding:.45rem .8rem; background:var(--paper); border-radius:8px}
+.cl-l{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-3)}
+.cl-m{font-family:var(--f-math); font-size:1.25rem; overflow-x:auto; padding-block:.2rem; min-width:0}
+.cl-m.txt{font-family:var(--f-body); font-size:1.05rem}
+.cl-n{grid-column:2; font-size:.95rem; color:var(--ink-2)}
+.cl.new{box-shadow:inset 0 0 0 2px var(--pen); background:var(--pen-faint)}
+.cl.ans{background:var(--hl)}
+.cl.ans.new{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:600px){.cl{grid-template-columns:1fr}.cl-n{grid-column:1}.cl-m{font-size:1.1rem}}
+
+.walk{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.4rem; min-width:0}
+.wq{font-size:1.06rem; margin:.5rem 0 .9rem; max-width:70ch}
+.wsteps{margin-bottom:.8rem}
+.wsteps:empty{display:none}
+.wfig{margin-top:.9rem}
+.rules3{margin-top:1.2rem}
+.rules3 .mcard p{font-size:.98rem}
+.qa details .fig{margin-top:.6rem}
+
+/* ---------- Light Part 4: refraction ---------- */
+:root{ --water:rgba(64,140,220,.22); --water-line:#3B82C4; --kero:rgba(214,170,60,.24); --kero-line:#B8892A; --slab:rgba(120,160,215,.24); --slab-line:#5A7DB0; --dia:rgba(160,205,235,.32) }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --water:rgba(90,160,240,.2); --water-line:#7FB2FF; --kero:rgba(230,190,90,.2); --kero-line:#E8C46A; --slab:rgba(140,180,240,.18); --slab-line:#9DB8E8; --dia:rgba(170,215,245,.22) } }
+:root[data-theme="dark"]{ --water:rgba(90,160,240,.2); --water-line:#7FB2FF; --kero:rgba(230,190,90,.2); --kero-line:#E8C46A; --slab:rgba(140,180,240,.18); --slab-line:#9DB8E8; --dia:rgba(170,215,245,.22) }
+
+.lt .liq{fill:var(--water)} .lt .liq.k{fill:var(--kero)}
+.lt .surf{stroke:var(--water-line); stroke-width:2.2} .lt .surf.k{stroke:var(--kero-line)}
+.lt .tumbler{fill:none; stroke:var(--ink-3); stroke-width:3; stroke-linejoin:round}
+.lt .pencil{stroke:#E0A43A; stroke-width:10; stroke-linecap:butt}
+.lt .pencil-tip{fill:#3A3A3A}
+.lt .pencil-real{stroke:var(--ink-3); stroke-width:3; stroke-dasharray:6 6; fill:none}
+.lt .slab{fill:var(--slab); stroke:var(--slab-line); stroke-width:2.2}
+.lt .slab.ghost{fill:none; stroke-dasharray:6 6}
+.lt .med2{fill:var(--slab)}
+.lt .med1{fill:var(--paper)}
+.lt .pin{fill:var(--red); stroke:var(--sheet); stroke-width:2}
+.lt .sight{stroke:var(--pen); stroke-width:1.6; stroke-dasharray:3 5; fill:none}
+.lt .bowl{fill:none; stroke:var(--ink-2); stroke-width:4; stroke-linejoin:round; stroke-linecap:round}
+.lt .coin{fill:#D4A82F; stroke:#9C7A1C; stroke-width:1.5}
+.lt .coin.ghost{fill:#D4A82F; opacity:.45; stroke-dasharray:3 3}
+.lt .blocked{stroke:var(--bad); stroke-width:2; stroke-dasharray:6 5}
+.lt .lane{fill:var(--paper); stroke:var(--rule)}
+.lt .lane.w{fill:var(--water)} .lt .lane.g{fill:var(--slab)} .lt .lane.d{fill:var(--dia)}
+.lt .pulse{fill:var(--ray)}
+.lt .trail{stroke:var(--ray); stroke-width:4; stroke-linecap:round; opacity:.5}
+.lt .finish{stroke:var(--ink); stroke-width:2; stroke-dasharray:4 4}
+.lt .medt{fill:var(--ink-2); font:700 15px var(--f-body)}
+.lt .shift{stroke:var(--red); stroke-width:2}
+
+.lbl{font-weight:700; font-size:.92rem; color:var(--ink-2)}
+.pick{display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:.92rem}
+.pick select{font:inherit; font-weight:600; padding:.35rem .5rem; border-radius:8px; border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink)}
+
+.ri-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(8,auto); grid-auto-flow:column; gap:.25rem 1.2rem; margin:.6rem 0 .8rem}
+.ri{display:grid; grid-template-columns:9.5rem 3.2rem minmax(0,1fr); align-items:center; gap:.6rem; font:inherit; text-align:left; background:none; border:0; border-radius:8px; padding:.3rem .5rem; cursor:pointer; color:var(--ink)}
+.ri:hover{background:var(--pen-faint)}
+.ri[aria-pressed="true"]{background:var(--hl)}
+.ri .v{font-family:var(--f-math); font-size:1.08rem; text-align:right}
+.ri .bar{height:.7rem; border-radius:999px; background:var(--pen); opacity:.75}
+.ri-out{min-height:2.2em; font-size:1.08rem}
+@media (max-width:700px){ .ri-list{grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row} .ri{grid-template-columns:8rem 3rem minmax(0,1fr)} }
+.lt .mz{stroke:none}
+#index .formula-box{overflow-x:auto; min-width:0}
+@media (max-width:600px){ #index .formula-box .math{font-size:1.02rem} #index .formula-box .frac>span{white-space:normal; max-width:9.5rem} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Chapter 9 <span>Light</span></a>
+    <nav class="nav" aria-label="Lesson parts">
+      <a href="#what"><b>1</b> What is refraction</a>
+      <a href="#coin"><b>2</b> The coin trick</a>
+      <a href="#slab"><b>3</b> Glass slab</a>
+      <a href="#laws"><b>4</b> Laws of refraction</a>
+      <a href="#index"><b>5</b> Refractive index</a>
+      <a href="#intext"><b>6</b> In-text questions</a>
+      <a href="#quiz"><b>7</b> Quick check</a>
+      <a href="#summary"><b>8</b> Summary</a>
+    </nav>
+    <button class="btn small" id="bigtext" type="button" aria-pressed="false" title="Make text larger for the projector">A+</button>
+  </div>
+</header>
+
+<main class="page" id="top">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Class 10 · Science · Chapter 9 · Part 4</div>
+      <h1>Refraction of light</h1>
+      <p class="lead">A pencil looks broken in a glass of water. A coin at the bottom of a bucket is never quite where you reach for it. Light bends when it passes from one material into another, and today we find out how and why.</p>
+      <p class="muted">Each diagram here is drawn with the real law of refraction, so the angles on screen are the angles you would measure.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-h">Today's 35 minutes</div>
+      <ol>
+        <li><span>What is refraction</span><em>4 min</em></li>
+        <li><span>The coin trick (Activity 9.8)</span><em>4 min</em></li>
+        <li><span>Glass slab (Activity 9.10)</span><em>8 min</em></li>
+        <li><span>Laws of refraction</span><em>6 min</em></li>
+        <li><span>Refractive index</span><em>7 min</em></li>
+        <li><span>In-text questions</span><em>3 min</em></li>
+        <li><span>Quick check</span><em>3 min</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. WHAT -->
+  <section class="lesson" id="what">
+    <span class="qno" aria-hidden="true">1.</span>
+    <h2>What is refraction? <span class="time">4 min</span></h2>
+    <p>Put a pencil in a glass of water and look from above. The part under water seems to bend up at the surface. The pencil is straight. The light coming from the part under water changes direction when it leaves the water, so that part seems to be somewhere else.</p>
+    <div class="panel">
+      <div class="try">Try it · the bent pencil</div>
+      <div class="ctrl-row">
+        <div class="seg" id="pc-liq" role="group" aria-label="Liquid in the glass">
+          <button type="button" data-v="0" aria-pressed="false">No water</button>
+          <button type="button" data-v="1.33" aria-pressed="true">Water</button>
+          <button type="button" data-v="1.44" aria-pressed="false">Kerosene</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="pc-real"><span>Show where the pencil really is</span></label>
+        <label class="switch"><input type="checkbox" id="pc-ray"><span>Show a ray from the tip</span></label>
+      </div>
+      <div class="slider-row"><label for="pc-ang">Tilt the pencil</label><input type="range" id="pc-ang" min="15" max="65" value="40"></div>
+      <div id="pc-svg" class="fig"></div>
+      <p class="say" id="pc-say" aria-live="polite"></p>
+    </div>
+    <div class="thm" style="margin-top:1rem"><b>Refraction:</b> when light travels <b>obliquely</b> (at a slant) from one transparent medium into another, its direction changes at the boundary. This bending of light is called refraction.</div>
+    <p style="margin-top:1rem">The same thing makes the bottom of a pond look raised, makes letters look raised under a glass slab (Activity 9.9), and makes a lemon in a glass of water look bigger. With kerosene the pencil bends a little more than with water. Different pairs of media bend light by different amounts.</p>
+  </section>
+
+  <!-- 2. COIN -->
+  <section class="lesson" id="coin">
+    <span class="qno" aria-hidden="true">2.</span>
+    <h2>The coin trick <span class="time">4 min</span></h2>
+    <p><b>Activity 9.8.</b> Put a coin in an empty bowl. Move back until the rim just hides the coin. Now ask a friend to pour water in gently. Without moving, you see the coin again.</p>
+    <div class="panel">
+      <div class="try">Try it · pour the water</div>
+      <div class="slider-row"><label for="cn-w">Pour water</label><input type="range" id="cn-w" min="0" max="100" value="0"></div>
+      <div id="cn-svg" class="fig"></div>
+      <div class="readout2"><span class="status" id="cn-st"></span></div>
+      <p class="say" id="cn-say" aria-live="polite"></p>
+    </div>
+    <p class="note">The coin did not move. The light from it bent at the water surface and came over the rim to the eye.</p>
+    <p class="aside"><b>Activity 9.7</b> (picking a coin out of a bucket of water in one go) fails for the same reason: the coin appears raised, so your hand goes to the wrong place.</p>
+  </section>
+
+  <!-- 3. SLAB -->
+  <section class="lesson" id="slab">
+    <span class="qno" aria-hidden="true">3.</span>
+    <h2>Refraction through a rectangular glass slab <span class="time">8 min</span></h2>
+    <p><b>Activity 9.10</b> and Figure 9.10. Press <b>Do it step by step</b> to follow the activity as the textbook describes it, then move the slider to change the angle.</p>
+    <div class="panel">
+      <div class="try">Try it · Activity 9.10</div>
+      <div class="ctrl-row">
+        <div class="seg" id="sl-m" role="group" aria-label="Slab material">
+          <button type="button" data-v="1.33" aria-pressed="false">Water</button>
+          <button type="button" data-v="1.52" aria-pressed="true">Crown glass</button>
+          <button type="button" data-v="2.42" aria-pressed="false">Diamond</button>
+        </div>
+      </div>
+      <div class="slider-row"><label for="sl-i">Angle of incidence <span class="math" id="sl-iv"></span></label><input type="range" id="sl-i" min="0" max="75" value="40"></div>
+      <div id="sl-svg" class="fig"></div>
+      <p class="say" id="sl-say" aria-live="polite"></p>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="sl-step">Do it step by step</button>
+        <button class="btn" type="button" id="sl-back">◂ Back</button>
+        <button class="btn" type="button" id="sl-next">Next ▸</button>
+        <button class="btn" type="button" id="sl-all">Show all</button>
+        <span class="w-count" id="sl-count"></span>
+      </div>
+      <div class="readout2" id="sl-read"></div>
+    </div>
+    <div class="cards3">
+      <div class="mcard"><h4>At O: air → glass</h4><p>Rarer to denser. The ray bends <b>towards</b> the normal, so <i>r</i> is smaller than <i>i</i>.</p></div>
+      <div class="mcard"><h4>At O′: glass → air</h4><p>Denser to rarer. The ray bends <b>away from</b> the normal, by the same amount.</p></div>
+      <div class="mcard"><h4>The result</h4><p>The <b>emergent ray is parallel</b> to the incident ray, but <b>shifted sideways</b> a little.</p></div>
+    </div>
+    <p style="margin-top:1rem">Set the angle to 0°. A ray that falls <b>along the normal</b> goes straight through without bending. This answers the textbook's question at the end of the activity.</p>
+  </section>
+
+  <!-- 4. LAWS -->
+  <section class="lesson" id="laws">
+    <span class="qno" aria-hidden="true">4.</span>
+    <h2>Laws of refraction <span class="time">6 min</span></h2>
+    <ol class="steps-list">
+      <li>The incident ray, the refracted ray and the normal at the point of incidence all lie in the <b>same plane</b>.</li>
+      <li>For light of a given colour and a given pair of media, <span class="math">sin <i>i</i> / sin <i>r</i></span> is a <b>constant</b>. This is <b>Snell's law</b> (for 0° &lt; <i>i</i> &lt; 90°).</li>
+    </ol>
+    <div class="formula-box"><span class="math"><span class="frac"><span>sin <i>i</i></span><span>sin <i>r</i></span></span> = constant</span><span class="cap">Equation 9.4 · the constant is the refractive index of the second medium with respect to the first</span></div>
+    <div class="panel">
+      <div class="try">Try it · check Snell's law</div>
+      <div class="ctrl-row">
+        <span class="lbl">From</span>
+        <div class="seg" id="sn-1" role="group" aria-label="First medium (top)"></div>
+        <span class="lbl">into</span>
+        <div class="seg" id="sn-2" role="group" aria-label="Second medium (bottom)"></div>
+      </div>
+      <div class="slider-row"><label for="sn-i">Angle of incidence</label><input type="range" id="sn-i" min="0" max="85" value="30"></div>
+      <div id="sn-svg" class="fig drag"></div>
+      <div class="readout2" id="sn-read"></div>
+      <div class="btn-row" style="margin-top:.7rem">
+        <button class="btn primary" type="button" id="sn-rec">Record this reading</button>
+        <button class="btn" type="button" id="sn-clr">Clear table</button>
+      </div>
+      <div class="table-wrap"><table class="tbl words" id="sn-tbl"><thead><tr><th><i>i</i></th><th><i>r</i></th><th>sin <i>i</i></th><th>sin <i>r</i></th><th>sin <i>i</i> / sin <i>r</i></th></tr></thead><tbody></tbody></table></div>
+      <p class="muted" style="margin:0;font-size:.92rem">Record three or four different angles. The last column stays the same: that is Snell's law.</p>
+    </div>
+  </section>
+
+  <!-- 5. INDEX -->
+  <section class="lesson" id="index">
+    <span class="qno" aria-hidden="true">5.</span>
+    <h2>Refractive index <span class="time">7 min</span></h2>
+    <p>Why does light bend at all? Because it <b>changes speed</b>. Light is fastest in vacuum, <span class="math">3 × 10<sup>8</sup> m/s</span>. In air it is almost as fast. In water and glass it is much slower.</p>
+    <div class="panel">
+      <div class="try">Try it · race the light</div>
+      <div id="rc-svg" class="fig"></div>
+      <div class="btn-row"><button class="btn primary" type="button" id="rc-go">Start the race</button><span class="w-count">Each lane is the same length.</span></div>
+    </div>
+    <div class="vs">
+      <div class="formula-box small"><span class="math"><i>n</i><sub>m</sub> = <span class="frac"><span>speed of light in air</span><span>speed of light in the medium</span></span> = <span class="frac"><span><i>c</i></span><span><i>v</i></span></span></span><span class="cap">Equation 9.7 · absolute refractive index</span></div>
+      <div class="formula-box small"><span class="math"><i>n</i><sub>21</sub> = <span class="frac"><span>speed in medium 1</span><span>speed in medium 2</span></span> = <span class="frac"><span><i>v</i><sub>1</sub></span><span><i>v</i><sub>2</sub></span></span></span><span class="cap">Equation 9.5 · medium 2 with respect to medium 1</span></div>
+    </div>
+    <p><i>n</i> has no unit: it is speed divided by speed. Its value tells you how many times slower light travels in that medium than in air.</p>
+    <h3>Table 9.3 · tap a material</h3>
+    <div class="ri-list" id="ri-list"></div>
+    <div class="readout2 ri-out" id="ri-out" aria-live="polite"></div>
+    <p class="muted" style="font-size:.92rem">You do not need to memorise these values.</p>
+    <h3>Optically denser is not the same as heavier</h3>
+    <div class="vs">
+      <div class="mcard"><h4>Optically denser</h4><p>The medium with the <b>larger refractive index</b>. Light is <b>slower</b> in it. Going into it, a ray bends <b>towards</b> the normal.</p></div>
+      <div class="mcard"><h4>Optically rarer</h4><p>The medium with the <b>smaller refractive index</b>. Light is <b>faster</b> in it. Going into it, a ray bends <b>away from</b> the normal.</p></div>
+    </div>
+    <p class="note">Kerosene floats on water, so it is lighter (less mass density). But its refractive index is 1.44, more than water's 1.33, so it is optically denser.</p>
+    <div class="panel">
+      <div class="try">Try it · compare any two media</div>
+      <div class="ctrl-row">
+        <label class="pick">Medium 1 <select id="rel-1"></select></label>
+        <label class="pick">Medium 2 <select id="rel-2"></select></label>
+      </div>
+      <div class="calc" id="rel-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 6. IN-TEXT -->
+  <section class="lesson" id="intext">
+    <span class="qno" aria-hidden="true">6.</span>
+    <h2>In-text questions <span class="time">3 min</span></h2>
+    <p>From page 150 of the textbook.</p>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <!-- 7. QUIZ -->
+  <section class="lesson" id="quiz">
+    <span class="qno" aria-hidden="true">7.</span>
+    <h2>Quick check <span class="time">3 min</span></h2>
+    <p>Let the class vote before you tap an answer. <span class="score" id="qz-score"></span></p>
+    <div class="quiz" id="qz"></div>
+    <div class="btn-row" style="margin-top:1rem"><button class="btn" type="button" id="qz-reset">Start again</button></div>
+  </section>
+
+  <!-- 8. SUMMARY -->
+  <section class="lesson" id="summary">
+    <span class="qno" aria-hidden="true">8.</span>
+    <h2>What we learnt today</h2>
+    <ul class="steps-list">
+      <li>Refraction is the change in direction of light when it passes obliquely from one transparent medium into another. It happens because the speed of light changes.</li>
+      <li>Rarer to denser: the ray slows down and bends towards the normal. Denser to rarer: it speeds up and bends away from the normal. Along the normal: no bending.</li>
+      <li>In a rectangular glass slab the emergent ray is parallel to the incident ray, shifted sideways.</li>
+      <li>Laws of refraction: the rays and the normal lie in one plane, and sin <i>i</i> / sin <i>r</i> is constant (Snell's law).</li>
+      <li>Refractive index <span class="math"><i>n</i> = <i>c</i>/<i>v</i></span>, and <span class="math"><i>n</i><sub>21</sub> = <i>v</i><sub>1</sub>/<i>v</i><sub>2</sub></span>. A larger <i>n</i> means optically denser and slower light. Optical density is not mass density.</li>
+    </ul>
+    <div class="next">
+      <div class="plan-h">Next class</div>
+      <p style="margin:0">Refraction by spherical lenses (Section 9.3.3): convex and concave lenses, and the images they form.</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    Follows NCERT Class 10 Science, Chapter 9 Light – Reflection and Refraction (Reprint 2026-27): Sections 9.3, 9.3.1 and 9.3.2, Activities 9.7 to 9.10, Figures 9.10 and 9.11, Table 9.3, and the in-text questions on page 150.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* ============ helpers ============ */
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const n=v=>+(+v).toFixed(1);
+  const rad=d=>d*Math.PI/180;
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const norm=a=>{ const l=Math.hypot(a[0],a[1])||1; return [a[0]/l,a[1]/l]; };
+  const L=(x1,y1,x2,y2,c)=>`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${c}"/>`;
+  function AH(x1,y1,x2,y2,t,c){
+    t=t==null?.5:t;
+    const a=Math.atan2(y2-y1,x2-x1), x=x1+(x2-x1)*t+6*Math.cos(a), y=y1+(y2-y1)*t+6*Math.sin(a), s=13;
+    const p=[[x,y],[x-s*Math.cos(a-.4),y-s*Math.sin(a-.4)],[x-s*Math.cos(a+.4),y-s*Math.sin(a+.4)]];
+    return `<polygon class="ah${c?" "+c:""}" points="${p.map(q=>n(q[0])+","+n(q[1])).join(" ")}"/>`;
+  }
+  const TX=(x,y,s,c,a)=>`<text x="${n(x)}" y="${n(y)}" class="${c||"lab"}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+  const SVG=(w,h,inner,label,vb)=>`<svg class="lt" viewBox="${vb||`0 0 ${w} ${h}`}" role="img" aria-label="${label}">${inner}</svg>`;
+  const EYE=(x,y,dir)=>`<path class="eye" d="M${x-17} ${y} Q${x} ${y-15} ${x+17} ${y} Q${x} ${y+15} ${x-17} ${y}Z"/><circle class="pupil" cx="${x+dir*5}" cy="${y}" r="5.5"/>`;
+  function ARC(cx,cy,r,a1,a2,c){
+    const p=a=>[cx+r*Math.cos(rad(a)),cy+r*Math.sin(rad(a))], A=p(a1), B=p(a2);
+    return `<path class="${c}" d="M${n(A[0])} ${n(A[1])} A${r} ${r} 0 0 ${a2>a1?1:0} ${n(B[0])} ${n(B[1])}"/>`;
+  }
+  function ARCHATCH(cx,cy,R,a1,a2,out){
+    let s=""; const step=12/R*180/Math.PI;
+    for(let a=a1+step/2; a<=a2; a+=step){
+      const c=Math.cos(rad(a)), sn=Math.sin(rad(a)), px=cx+R*c, py=cy+R*sn;
+      s+=L(px,py,px+out*(c*10)-sn*6,py+out*(sn*10)+c*6,"hatch");
+    }
+    return s;
+  }
+  function seg(el,cb){
+    $$("button",el).forEach(b=>b.addEventListener("click",()=>{ setSeg(el,b.dataset.v); cb(b.dataset.v); }));
+  }
+  function setSeg(el,v){ $$("button",el).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v))); }
+
+  /* ============ mirror geometry ============
+     Maths coordinates: pole P at the origin, x to the right, y up. Objects stand at negative x.
+     Scale 10 px = 1 cm. Focal length 16 cm, so R = 32 cm. Ray paths follow the paraxial mirror
+     formula, so every reflected ray passes exactly through the image. */
+  const W=960, H=400, AXY=200, FPX=160, RPX=320, AP=160, OH=40;
+  function cfg(type){ const cc=type==="cc"; return {cc, PX:cc?690:560, fs:cc?-FPX:FPX, cx:cc?-RPX:RPX}; }
+  const sx=(g,x)=>g.PX+x, sy=y=>AXY-y;
+  const LS=(g,a,b,c)=>L(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),c);
+  const AS=(g,a,b,t,c)=>AH(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),t,c);
+  const RAYS=(g,a,b,t,c)=>LS(g,a,b,"ray "+c)+(t===false?"":AS(g,a,b,t,c));
+  function base(g){
+    const C=sx(g,g.cx); let s=L(8,AXY,W-8,AXY,"axis");
+    const a1=g.cc?-30:150, a2=g.cc?30:210;
+    s+=ARC(C,AXY,RPX,g.cc?-30:210,g.cc?30:150,"mir")+ARCHATCH(C,AXY,RPX,a1,a2,g.cc?1:-1);
+    [["P",0],["F",g.fs],["C",2*g.fs]].forEach(([k,x])=>{
+      const X=sx(g,x); s+=`<circle class="pt" cx="${X}" cy="${AXY}" r="4.5"/>`+TX(X+(k==="P"?(g.cc?15:-15):0),AXY+25,k,"letter","middle");
+    });
+    return s;
+  }
+  function hitArc(g,O,d){
+    const ox=O[0]-g.cx, oy=O[1], b=ox*d[0]+oy*d[1], c=ox*ox+oy*oy-RPX*RPX, disc=b*b-c;
+    if(disc<0) return null;
+    const t=g.cc?-b+Math.sqrt(disc):-b-Math.sqrt(disc);
+    if(t<=1e-6) return null;
+    const p=[O[0]+t*d[0],O[1]+t*d[1]];
+    return Math.abs(p[1])>AP+.5?null:p;
+  }
+  function clip(g,Q,d){
+    const xm=8-g.PX, xM=W-8-g.PX, ym=-(H-AXY-8), yM=AXY-8; let t=1e9;
+    if(d[0]<0) t=Math.min(t,(xm-Q[0])/d[0]); if(d[0]>0) t=Math.min(t,(xM-Q[0])/d[0]);
+    if(d[1]<0) t=Math.min(t,(ym-Q[1])/d[1]); if(d[1]>0) t=Math.min(t,(yM-Q[1])/d[1]);
+    t=Math.max(t,0); return [Q[0]+t*d[0],Q[1]+t*d[1]];
+  }
+  function imageOf(g,u){
+    if(g.cc && Math.abs(u-g.fs)<1e-6) return {atF:true};
+    const v=1/(1/g.fs-1/u), m=-v/u; return {v,m,I:[v,m*OH],real:v<0};
+  }
+  function traceRay(g,id,u,im){
+    const O=[u,OH], F=[g.fs,0], C=[2*g.fs,0]; let d, guide=null;
+    if(id===1) d=[1,0];
+    else if(id===2){
+      if(g.cc){
+        if(Math.abs(u-g.fs)<1e-6) return {id,miss:"Ray 2 cannot be drawn here: from F it would run straight up."};
+        d=u<g.fs?sub(F,O):sub(O,F); if(u>g.fs) guide=[F,O];
+      } else d=sub(F,O);
+    }
+    else if(id===3){
+      if(g.cc){
+        if(Math.abs(u-2*g.fs)<1e-6) return {id,miss:"Ray 3 cannot be drawn here: the object stands at C itself."};
+        d=u<2*g.fs?sub(C,O):sub(O,C); if(u>2*g.fs) guide=[C,O];
+      } else d=sub(C,O);
+    }
+    else d=sub([0,0],O);
+    d=norm(d);
+    const hit=id===4?[0,0]:hitArc(g,O,d);
+    if(!hit) return {id,miss:`Ray ${id} misses the mirror for this position. Try another ray.`};
+    let rd, ext=null;
+    if(im.atF) rd=norm(sub(C,O));
+    else if(im.real) rd=norm(sub(im.I,hit));
+    else { rd=norm(sub(hit,im.I)); ext=[hit,im.I]; }
+    if(!g.cc){ if(id===2) guide=[hit,F]; if(id===3) guide=[hit,C]; }
+    return {id,inc:[O,hit],ref:[hit,clip(g,hit,rd)],ext,guide};
+  }
+
+
+  /* ============ page chrome ============ */
+  (function(){
+    const big=$("#bigtext");
+    function setBig(on){ document.documentElement.classList.toggle("big",on); big.setAttribute("aria-pressed",String(on)); try{ localStorage.setItem("stat13-big",on?"1":"0"); }catch(e){} }
+    try{ if(localStorage.getItem("stat13-big")==="1") setBig(true); }catch(e){}
+    big.addEventListener("click",()=>setBig(!document.documentElement.classList.contains("big")));
+    if("IntersectionObserver" in window){
+      const links=$$(".nav a");
+      const io=new IntersectionObserver(es=>{
+        es.forEach(e=>{
+          if(!e.isIntersecting) return;
+          links.forEach(a=>a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+e.target.id)));
+          const cur=links.find(a=>a.getAttribute("href")==="#"+e.target.id), nav=cur&&cur.parentElement;
+          if(cur){ const nr=nav.getBoundingClientRect(), cr=cur.getBoundingClientRect(); if(cr.left<nr.left||cr.right>nr.right) nav.scrollLeft+=cr.left-nr.left-8; }
+        });
+      },{rootMargin:"-40% 0px -55% 0px"});
+      $$(".lesson").forEach(s=>io.observe(s));
+    }
+  })();
+  /* ============ Part 4 helpers ============ */
+  const deg=r=>r*180/Math.PI;
+  const RY=(x1,y1,x2,y2,t,c)=>L(x1,y1,x2,y2,"ray"+(c?" "+c:""))+(t===false?"":AH(x1,y1,x2,y2,t,c));
+  const f1=x=>(Math.round(x*10)/10).toFixed(1), f2=x=>(Math.round(x*100)/100).toFixed(2);
+  function svgPoint(host,e){
+    const svg=$("svg",host), p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function dragOn(host,fn){
+    let down=false;
+    host.addEventListener("pointerdown",e=>{ down=true; try{ host.setPointerCapture(e.pointerId); }catch(_){} fn(svgPoint(host,e)); e.preventDefault(); });
+    host.addEventListener("pointermove",e=>{ if(down) fn(svgPoint(host,e)); });
+    ["pointerup","pointercancel"].forEach(t=>host.addEventListener(t,()=>{ down=false; }));
+  }
+  /* Point X on a horizontal surface y=S where a ray from P (below, refractive index nn) refracts to the eye E (above, in air). */
+  function surfPoint(P,E,S,nn){
+    const g=x=>nn*(x-P[0])/Math.hypot(x-P[0],P[1]-S)-(E[0]-x)/Math.hypot(E[0]-x,S-E[1]);
+    let lo=P[0], hi=E[0]; const glo=g(lo);
+    for(let k=0;k<60;k++){ const m=(lo+hi)/2; if((g(m)<0)===(glo<0)) lo=m; else hi=m; }
+    return [(lo+hi)/2,S];
+  }
+  /* Where the eye thinks P is: the eye's line of sight through X, traced back to the vertical through P. */
+  function seenAt(P,E,X,S,nn){
+    if(Math.abs(X[0]-E[0])<1e-6||Math.abs(P[0]-X[0])<1e-3) return [P[0],S+(P[1]-S)/nn];
+    const t=(P[0]-X[0])/(X[0]-E[0]); return [P[0],S+t*(S-E[1])];
+  }
+  function hitSeg(A,B,C,D){
+    const r=[B[0]-A[0],B[1]-A[1]], s=[D[0]-C[0],D[1]-C[1]], den=r[0]*s[1]-r[1]*s[0]; if(Math.abs(den)<1e-9) return null;
+    const t=((C[0]-A[0])*s[1]-(C[1]-A[1])*s[0])/den, u=((C[0]-A[0])*r[1]-(C[1]-A[1])*r[0])/den;
+    return t>=0&&t<=1&&u>=0&&u<=1?[A[0]+t*r[0],A[1]+t*r[1]]:null;
+  }
+  const XMARK=(x,y)=>L(x-9,y-9,x+9,y+9,"x")+L(x-9,y+9,x+9,y-9,"x");
+  function cline(label,html,note,ans){
+    return `<div class="cl${ans?" ans":""}"><span class="cl-l">${label}</span><span class="cl-m${ans?" txt":""}">${html}</span>${note?`<span class="cl-n">${note}</span>`:""}</div>`;
+  }
+  const FR=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  const TBL=[["Air",1.0003],["Ice",1.31],["Water",1.33],["Alcohol",1.36],["Kerosene",1.44],["Fused quartz",1.46],["Turpentine oil",1.47],["Benzene",1.50],["Crown glass",1.52],["Canada balsam",1.53],["Rock salt",1.54],["Carbon disulphide",1.63],["Dense flint glass",1.65],["Ruby",1.71],["Sapphire",1.77],["Diamond",2.42]];
+  const nStr=v=>v===1.0003?"1.0003":v.toFixed(2);
+  const speed=v=>f2(3/v);
+
+  /* ============ 1. bent pencil ============ */
+  (function(){
+    const W4=960, H4=420, S=170, Q=[560,S], E=[800,26], GL=300, GR=660, GB=380;
+    let nn=1.33;
+    const ang=$("#pc-ang"), real=$("#pc-real"), ray=$("#pc-ray");
+    function draw(){
+      const a=rad(+ang.value), d=[-Math.sin(a),Math.cos(a)];
+      const up=[Q[0]-175*d[0],Q[1]-175*d[1]];
+      const dn=Math.min((GB-14-S)/d[1],(Q[0]-GL-14)/Math.sin(a));
+      const B=[Q[0]+dn*d[0],Q[1]+dn*d[1]];
+      const k=nn==="0"||!nn?0:nn;
+      let s=`<rect x="${GL}" y="60" width="${GR-GL}" height="${GB-60}" fill="var(--sheet)"/>`;
+      s+=L(up[0],up[1],Q[0],Q[1],"pencil");
+      if(k){
+        const pts=[]; for(let j=0;j<=16;j++){ const P=[Q[0]+dn*d[0]*j/16,Q[1]+dn*d[1]*j/16]; pts.push(j?seenAt(P,E,surfPoint(P,E,S,k),S,k):Q); }
+        s+=`<polyline class="pencil" fill="none" points="${pts.map(p=>n(p[0])+","+n(p[1])).join(" ")}"/>`;
+        const T=pts[16]; s+=`<circle class="pencil-tip" cx="${n(T[0])}" cy="${n(T[1])}" r="5"/>`;
+        s+=`<rect class="liq${k>1.4?" k":""}" x="${GL}" y="${S}" width="${GR-GL}" height="${GB-S}"/>`+L(GL,S,GR,S,"surf"+(k>1.4?" k":""));
+        if(real.checked) s+=L(Q[0],Q[1],B[0],B[1],"pencil-real")+`<circle class="pt" cx="${n(B[0])}" cy="${n(B[1])}" r="4"/>`+TX(B[0]-12,B[1]+4,"real tip","lab","end");
+        if(ray.checked){
+          const X=surfPoint(B,E,S,k);
+          s+=L(X[0],S-70,X[0],S+70,"nrm")+RY(B[0],B[1],X[0],X[1],.5)+RY(X[0],X[1],E[0],E[1],.45)+L(X[0],X[1],T[0],T[1],"ray d");
+          s+=TX(T[0]-12,T[1]-10,"seen here","lab p","end");
+        }
+        s+=TX(GR+12,S+5,k>1.4?"kerosene":"water","lab","start");
+      } else {
+        s+=L(Q[0],Q[1],B[0],B[1],"pencil")+`<circle class="pencil-tip" cx="${n(B[0])}" cy="${n(B[1])}" r="5"/>`;
+        if(ray.checked) s+=RY(B[0],B[1],E[0],E[1],.5);
+      }
+      s+=`<path class="tumbler" d="M${GL} 60 L${GL} ${GB} L${GR} ${GB} L${GR} 60"/>`+EYE(E[0],E[1],-1)+TX(E[0]-28,E[1]+5,"eye","lab","end");
+      $("#pc-svg").innerHTML=SVG(W4,H4,s,"A pencil in a glass, seen from above");
+      $("#pc-say").innerHTML=!k?"With no water, light from every part of the pencil travels straight to the eye. The pencil looks straight."
+        :k>1.4?"Kerosene bends light <b>more</b> than water (its refractive index is 1.44, water's is 1.33), so the pencil looks even more bent."
+        :"Light from the part under water <b>bends</b> as it comes out into the air. The eye traces it back in a straight line, so that part of the pencil looks <b>raised</b>, and the pencil seems to bend at the surface.";
+    }
+    seg($("#pc-liq"),v=>{ nn=+v; draw(); });
+    [ang,real,ray].forEach(x=>x.addEventListener("input",draw));
+    draw();
+  })();
+
+  /* ============ 2. coin in a bowl ============ */
+  (function(){
+    const W4=960, H4=400, RIM=[330,190], BL=[380,330], BR=[700,330], RR=[750,190], C=[430,322], E=[110,150], nn=1.33;
+    const xl=y=>RIM[0]+(y-RIM[1])*(BL[0]-RIM[0])/(BL[1]-RIM[1]), xr=y=>RR[0]-(y-RR[1])*(RR[0]-BR[0])/(BR[1]-RR[1]);
+    const sl=$("#cn-w");
+    function draw(){
+      const p=+sl.value, Wy=330-p*1.25, wet=Wy<C[1]-6;
+      let s="";
+      if(p>0) s+=`<polygon class="liq" points="${n(xl(Wy))},${n(Wy)} ${BL.join(",")} ${BR.join(",")} ${n(xr(Wy))},${n(Wy)}"/>`+L(xl(Wy),Wy,xr(Wy),Wy,"surf");
+      s+=`<ellipse class="coin" cx="${C[0]}" cy="${C[1]+2}" rx="22" ry="6"/>`;
+      let vis=false;
+      if(!wet){
+        const h=hitSeg(C,E,RIM,BL);
+        if(h){ s+=L(C[0],C[1],h[0],h[1],"blocked")+XMARK(h[0],h[1])+L(h[0],h[1],E[0],E[1],"sight"); }
+        else { vis=true; s+=RY(C[0],C[1],E[0],E[1],.5); }
+      } else {
+        const X=surfPoint(C,E,Wy,nn), wall=[xl(Wy),Wy], h=hitSeg(X,E,RIM,wall);
+        s+=L(X[0],Wy-60,X[0],Wy+60,"nrm")+RY(C[0],C[1],X[0],X[1],.5);
+        if(h){ s+=L(X[0],X[1],h[0],h[1],"blocked")+XMARK(h[0],h[1]); }
+        else {
+          vis=true; const A=seenAt(C,E,X,Wy,nn);
+          s+=RY(X[0],X[1],E[0],E[1],.5)+L(X[0],X[1],A[0],A[1],"ray d")+`<ellipse class="coin ghost" cx="${n(A[0])}" cy="${n(A[1])}" rx="22" ry="6"/>`+TX(A[0]+30,A[1]+5,"coin seems to be here","lab p","start");
+        }
+      }
+      s+=`<polyline class="bowl" points="${[RIM,BL,BR,RR].map(q=>q.join(",")).join(" ")}"/>`+L(40,330+14,920,330+14,"table")+EYE(E[0],E[1],1)+TX(E[0],E[1]-22,"eye","lab","middle");
+      s+=TX(C[0],C[1]+30,"coin","lab","middle");
+      $("#cn-svg").innerHTML=SVG(W4,H4,s,"A coin in a bowl seen over the rim");
+      const st=$("#cn-st"); st.className="status "+(vis?"ok":"no"); st.textContent=vis?"Coin visible":"Coin hidden";
+      $("#cn-say").innerHTML=p===0?"The straight line from the coin to the eye runs into the side of the bowl. The rim hides the coin."
+        :!vis?"Now light from the coin bends at the water surface, but not enough yet to clear the rim. Keep pouring."
+        :"The light bends <b>away from the normal</b> as it comes out of the water and now clears the rim. The eye traces it back in a straight line, so the coin seems <b>raised</b>, at the faint coin.";
+    }
+    sl.addEventListener("input",draw); draw();
+  })();
+
+  /* ============ 3. glass slab (Activity 9.10) ============ */
+  (function(){
+    const W4=960, H4=480, X1=170, X2=790, TOP=135, BOT=335, T=BOT-TOP, O=[370,TOP];
+    let nn=1.52, step=-1;
+    const si=$("#sl-i");
+    const SAY=[
+      "Fix a sheet of paper on a drawing board, place the glass slab in the middle and draw its outline <b>ABCD</b>.",
+      "Fix two pins <b>E</b> and <b>F</b> upright, so that the line joining them is slanted to the edge AB.",
+      "Look through the opposite edge CD. Fix pins <b>G</b> and <b>H</b> so that they and the images of E and F all look to be in one straight line.",
+      "Remove the pins and the slab. Join E and F and extend the line to meet AB at <b>O</b>. Join H and G and extend it to meet CD at <b>O′</b>. Join O and O′.",
+      "Draw the normal <b>NN′</b> at O and <b>MM′</b> at O′. Extend EO as a dotted line to <b>P</b>: that is where the light would have gone without the slab.",
+      "Measure the angles. At O the ray bends <b>towards</b> the normal (r &lt; i). At O′ it bends <b>away</b> by the same amount, so <b>e = i</b>: the emergent ray is parallel to the incident ray, shifted sideways."
+    ];
+    const pin=(p,lab)=>`<circle class="pin" cx="${n(p[0])}" cy="${n(p[1])}" r="6"/>`+TX(p[0]-18,p[1]+2,lab,"letter","middle");
+    function draw(){
+      const iD=+si.value, i=rad(iD), r=Math.asin(Math.sin(i)/nn), rD=deg(r), d=[Math.sin(i),Math.cos(i)];
+      const O2=[O[0]+T*Math.tan(r),BOT], at=k=>[O[0]-k*d[0],O[1]-k*d[1]], out=k=>[O2[0]+k*d[0],O2[1]+k*d[1]];
+      const Q=out(165), proj=(Q[0]-O[0])*d[0]+(Q[1]-O[1])*d[1], Fq=[O[0]+proj*d[0],O[1]+proj*d[1]], ext=proj+30, P=[O[0]+ext*d[0],O[1]+ext*d[1]];
+      const shown=step<0?5:step, ghost=step>=3;
+      let s=`<rect class="slab${ghost?" ghost":""}" x="${X1}" y="${TOP}" width="${X2-X1}" height="${T}"/>`;
+      s+=TX(X1-12,TOP-6,"A","letter","end")+TX(X2+12,TOP-6,"B","letter","start")+TX(X2+12,BOT+20,"C","letter","start")+TX(X1-12,BOT+20,"D","letter","end");
+      if(!ghost) s+=TX(X1+14,BOT-14,nn===1.33?"water":nn===2.42?"diamond":"glass","lab","start");
+      if(shown>=4){
+        s+=L(O[0],TOP-85,O[0],TOP+70,"nrm")+TX(O[0],TOP-92,"N","letter","middle")+TX(O[0]-16,TOP+80,"N′","letter","middle");
+        s+=L(O2[0],BOT-70,O2[0],BOT+85,"nrm")+TX(O2[0]+16,BOT-66,"M","letter","middle")+TX(O2[0]-16,BOT+98,"M′","letter","middle");
+        if(iD>0) s+=L(O[0],O[1],P[0],P[1],"ray d thin")+TX(P[0]+12,P[1]+6,"P","letter","start");
+      }
+      if(shown>=3){
+        s+=RY(at(170)[0],at(170)[1],O[0],O[1],.5)+RY(O[0],O[1],O2[0],O2[1],.55)+RY(O2[0],O2[1],out(190)[0],out(190)[1],.6);
+        s+=TX(O[0]+(iD>3?-16:14),O[1]-10,"O","letter","middle")+TX(O2[0]+(iD>3?16:18),O2[1]+22,"O′","letter","middle");
+      }
+      if(shown>=5&&iD>0){
+        s+=ARC(O[0],O[1],44,-90-iD,-90,"ang")+TX(O[0]+62*Math.cos(rad(-90-iD/2)),O[1]+62*Math.sin(rad(-90-iD/2))+6,"i","angt","middle");
+        s+=ARC(O[0],O[1],44,90-rD,90,"ang r")+TX(O[0]+62*Math.cos(rad(90-rD/2)),O[1]+62*Math.sin(rad(90-rD/2))+6,"r","angt r","middle");
+        s+=ARC(O2[0],O2[1],44,-90-rD,-90,"ang r")+TX(O2[0]+62*Math.cos(rad(-90-rD/2)),O2[1]+62*Math.sin(rad(-90-rD/2))+6,"r","angt r","middle");
+        s+=ARC(O2[0],O2[1],44,90-iD,90,"ang")+TX(O2[0]+62*Math.cos(rad(90-iD/2)),O2[1]+62*Math.sin(rad(90-iD/2))+6,"e","angt","middle");
+        if(Math.hypot(Q[0]-Fq[0],Q[1]-Fq[1])>6) s+=L(Q[0],Q[1],Fq[0],Fq[1],"shift")+TX(Fq[0]+14*d[1]+4,Fq[1]-14*d[0]+4,"sideways shift","lab r","start");
+      }
+      if(shown>=1) s+=pin(at(140),"E")+pin(at(70),"F");
+      if(shown>=2){
+        s+=pin(out(60),"G")+pin(out(120),"H");
+        if(step===2){ const Ey=out(175); s+=L(Ey[0],Ey[1],O2[0],O2[1],"sight")+EYE(Ey[0],Ey[1],-1); }
+      }
+      $("#sl-svg").innerHTML=SVG(W4,H4,s,"Refraction through a rectangular glass slab");
+      $("#sl-iv").textContent=`i = ${iD}°`;
+      $("#sl-read").innerHTML=iD===0?`<span>Along the normal: <b>i = 0°</b>, <b>r = 0°</b>. No bending.</span>`
+        :`<span>Angle of incidence <b>i = ${iD}°</b></span><span>Angle of refraction <b>r = ${f1(rD)}°</b></span><span>Angle of emergence <b>e = ${iD}°</b></span><span>sin i ÷ sin r = <b>${f2(Math.sin(i)/Math.sin(r))}</b></span>`;
+      $("#sl-say").innerHTML=step>=0?SAY[step]
+        :iD===0?"The ray falls <b>along the normal</b>, so it goes straight through the slab without bending."
+        :`The ray enters glass at ${iD}° and bends <b>towards</b> the normal to ${f1(rD)}°. It leaves at ${iD}°, bending <b>away</b> by the same amount, so it comes out <b>parallel</b> to the incident ray, a little to the side.`;
+      $("#sl-count").textContent=step>=0?`Step ${step+1} of ${SAY.length}`:"";
+      $("#sl-back").hidden=$("#sl-next").hidden=step<0;
+      $("#sl-back").disabled=step<=0; $("#sl-next").disabled=step>=SAY.length-1;
+    }
+    $("#sl-step").addEventListener("click",()=>{ step=0; draw(); });
+    $("#sl-back").addEventListener("click",()=>{ step=Math.max(0,step-1); draw(); });
+    $("#sl-next").addEventListener("click",()=>{ step=Math.min(SAY.length-1,step+1); draw(); });
+    $("#sl-all").addEventListener("click",()=>{ step=-1; draw(); });
+    seg($("#sl-m"),v=>{ nn=+v; draw(); });
+    si.addEventListener("input",draw);
+    draw();
+  })();
+
+  /* ============ 4. Snell's law ============ */
+  (function(){
+    const W4=960, H4=420, O=[480,210], LEN=190;
+    const MED=[["a","Air",1.00,""],["w","Water",1.33,"w"],["g","Glass",1.52,"g"],["d","Diamond",2.42,"d"]];
+    let m1="a", m2="g"; const rows=[];
+    const si=$("#sn-i"), host=$("#sn-svg"), tb=$("#sn-tbl tbody");
+    const med=k=>MED.find(m=>m[0]===k);
+    ["sn-1","sn-2"].forEach((id,j)=>{
+      const el=$("#"+id); el.innerHTML=MED.map(m=>`<button type="button" data-v="${m[0]}" aria-pressed="${m[0]===(j?m2:m1)}">${m[1]}</button>`).join("");
+      seg(el,v=>{ if(j) m2=v; else m1=v; rows.length=0; table(); draw(); });
+    });
+    let cur=null;
+    function draw(){
+      const A=med(m1), B=med(m2), iD=+si.value, i=rad(iD), sr=A[2]*Math.sin(i)/B[2], tir=sr>1;
+      const S=[O[0]-LEN*Math.sin(i),O[1]-LEN*Math.cos(i)];
+      let s=`<rect class="lane ${A[3]} mz" x="0" y="0" width="${W4}" height="${O[1]}"/><rect class="lane ${B[3]} mz" x="0" y="${O[1]}" width="${W4}" height="${H4-O[1]}"/>`;
+      s+=L(0,O[1],W4,O[1],"axis")+L(O[0],20,O[0],H4-20,"nrm")+TX(O[0]+10,32,"normal","lab","start");
+      s+=TX(20,32,`${A[1]} (n = ${A[2].toFixed(2)})`,"medt","start")+TX(20,H4-18,`${B[1]} (n = ${B[2].toFixed(2)})`,"medt","start");
+      s+=RY(S[0],S[1],O[0],O[1],.5);
+      let r=null, note="";
+      if(tir){
+        const R=[O[0]+LEN*Math.sin(i),O[1]-LEN*Math.cos(i)]; s+=RY(O[0],O[1],R[0],R[1],.5);
+        note="At this angle no light gets into the second medium: it is all reflected back. You will study this in Class 12.";
+      } else {
+        r=Math.asin(sr); const R=[O[0]+LEN*Math.sin(r),O[1]+LEN*Math.cos(r)]; s+=RY(O[0],O[1],R[0],R[1],.5);
+        if(m1!==m2&&iD>0){ const ex=[O[0]+LEN*Math.sin(i),O[1]+LEN*Math.cos(i)]; s+=L(O[0],O[1],ex[0],ex[1],"guide")+TX(ex[0]+8,ex[1],"no bending","lab","start"); }
+        if(iD>0) s+=ARC(O[0],O[1],50,90-deg(r),90,"ang r")+TX(O[0]+70*Math.cos(rad(90-deg(r)/2)),O[1]+70*Math.sin(rad(90-deg(r)/2))+6,"r","angt r","middle");
+      }
+      if(iD>0) s+=ARC(O[0],O[1],50,-90-iD,-90,"ang")+TX(O[0]+70*Math.cos(rad(-90-iD/2)),O[1]+70*Math.sin(rad(-90-iD/2))+6,"i","angt","middle");
+      s+=`<circle class="handle" cx="${n(S[0])}" cy="${n(S[1])}" r="11"/>`;
+      host.innerHTML=SVG(W4,H4,s,"A ray of light crossing from one medium into another");
+      const rD=r==null?null:deg(r);
+      const bend=m1===m2?"Same medium on both sides: <b>no bending</b>.":iD===0?"Along the normal: <b>no bending</b>.":tir?note
+        :B[2]>A[2]?`Into an optically <b>denser</b> medium: light slows down and bends <b>towards</b> the normal.`:`Into an optically <b>rarer</b> medium: light speeds up and bends <b>away from</b> the normal.`;
+      $("#sn-read").innerHTML=(tir||iD===0?"":`<span><b>i = ${iD}°</b></span><span><b>r = ${f1(rD)}°</b></span><span>sin i = <b>${f2(Math.sin(i))}</b></span><span>sin r = <b>${f2(sr)}</b></span><span>sin i ÷ sin r = <b>${f2(Math.sin(i)/sr)}</b></span>`)+`<span style="flex-basis:100%">${bend}</span>`;
+      cur=tir||iD===0?null:{iD,rD,si:Math.sin(i),sr};
+      $("#sn-rec").disabled=!cur;
+    }
+    function table(){
+      tb.innerHTML=rows.length?rows.map(x=>`<tr><td>${x.iD}°</td><td>${f1(x.rD)}°</td><td>${f2(x.si)}</td><td>${f2(x.sr)}</td><td><b>${f2(x.si/x.sr)}</b></td></tr>`).join("")
+        :`<tr><td colspan="5" class="muted">No readings yet. Choose an angle and press "Record this reading".</td></tr>`;
+    }
+    $("#sn-rec").addEventListener("click",()=>{ if(cur&&!rows.some(x=>x.iD===cur.iD)){ rows.push(cur); rows.sort((a,b)=>a.iD-b.iD); table(); } });
+    $("#sn-clr").addEventListener("click",()=>{ rows.length=0; table(); });
+    si.addEventListener("input",draw);
+    dragOn(host,p=>{ if(p.y>=O[1]-4) return; si.value=Math.round(Math.max(0,Math.min(85,deg(Math.atan2(O[0]-p.x,O[1]-p.y))))); draw(); });
+    table(); draw();
+  })();
+
+  /* ============ 5. light race, Table 9.3, relative index ============ */
+  (function(){
+    const W4=960, H4=290, X0=200, XF=900, LANES=[["Air",1.0003,""],["Water",1.33,"w"],["Crown glass",1.52,"g"],["Diamond",2.42,"d"]];
+    let s=`<line class="finish" x1="${XF}" y1="14" x2="${XF}" y2="${H4-14}"/>`;
+    LANES.forEach((l,k)=>{ const y=22+k*66;
+      s+=`<rect class="lane ${l[2]}" x="${X0-10}" y="${y}" width="${XF-X0+20}" height="52" rx="8"/>`+TX(X0-20,y+24,l[0],"medt","end")+TX(X0-20,y+43,`n = ${nStr(l[1])}`,"lab","end");
+      s+=`<line class="trail" id="rc-t${k}" x1="${X0}" y1="${y+36}" x2="${X0}" y2="${y+36}"/><circle class="pulse" id="rc-p${k}" cx="${X0}" cy="${y+36}" r="9"/><text class="lab p" id="rc-l${k}" x="${XF-14}" y="${y+21}" text-anchor="end"></text>`;
+    });
+    $("#rc-svg").innerHTML=SVG(W4,H4,s,"Light racing through four materials");
+    let raf=0;
+    function place(t){
+      let all=true;
+      LANES.forEach((l,k)=>{ const f=Math.min(1,t/(2400*l[1])), x=X0+(XF-X0)*f;
+        $("#rc-p"+k).setAttribute("cx",n(x)); $("#rc-t"+k).setAttribute("x2",n(x));
+        $("#rc-l"+k).textContent=f>=1?(k===0?"3.00 × 10⁸ m/s (almost as fast as vacuum)":`${speed(l[1])} × 10⁸ m/s · ${l[1].toFixed(2)} times slower`):"";
+        if(f<1) all=false; });
+      return all;
+    }
+    $("#rc-go").addEventListener("click",()=>{
+      cancelAnimationFrame(raf);
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches){ place(1e9); return; }
+      const t0=performance.now(); const tick=now=>{ if(!place(now-t0)) raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
+    });
+
+    const list=$("#ri-list"), out=$("#ri-out");
+    list.innerHTML=TBL.map((m,k)=>`<button type="button" class="ri" data-k="${k}" aria-pressed="false"><span>${m[0]}</span><span class="v">${nStr(m[1])}</span><span class="bar" style="width:${Math.max(3,(m[1]-1)/1.42*100)}%"></span></button>`).join("");
+    function pick(k){
+      $$(".ri",list).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));
+      const m=TBL[k];
+      out.innerHTML=k===0?`<span><b>Air</b>: n = 1.0003, almost exactly 1. Light in air is almost as fast as in vacuum.</span>`
+        :`<span><b>${m[0]}</b>: n = ${nStr(m[1])}. Light travels ${nStr(m[1])} times slower in it than in air: <span class="math">v = 3 × 10⁸ ÷ ${nStr(m[1])} = ${speed(m[1])} × 10⁸ m/s</span>.</span>`;
+    }
+    list.addEventListener("click",e=>{ const b=e.target.closest(".ri"); if(b) pick(+b.dataset.k); });
+    pick(2);
+
+    const s1=$("#rel-1"), s2=$("#rel-2"), ro=$("#rel-out");
+    [s1,s2].forEach(sel=>{ sel.innerHTML=TBL.map((m,k)=>`<option value="${k}">${m[0]} (${nStr(m[1])})</option>`).join(""); });
+    s1.value="2"; s2.value="8";
+    function rel(){
+      const A=TBL[+s1.value], B=TBL[+s2.value], q=B[1]/A[1];
+      let h=cline("Given",`<i>n</i><sub>1</sub> = ${nStr(A[1])} (${A[0]}), &nbsp; <i>n</i><sub>2</sub> = ${nStr(B[1])} (${B[0]})`);
+      h+=cline("Use",`<i>n</i><sub>21</sub> = ${FR("<i>v</i><sub>1</sub>","<i>v</i><sub>2</sub>")} = ${FR("<i>c</i> / <i>n</i><sub>1</sub>","<i>c</i> / <i>n</i><sub>2</sub>")} = ${FR("<i>n</i><sub>2</sub>","<i>n</i><sub>1</sub>")}`,"Each speed is c divided by that medium's refractive index.");
+      h+=cline("Put in the values",`<i>n</i><sub>21</sub> = ${FR(nStr(B[1]),nStr(A[1]))} = ${f2(q)}`);
+      h+=cline("Meaning",A===B?"The same medium on both sides: the ray goes straight on."
+        :q>1?`Light is ${f2(q)} times slower in ${B[0].toLowerCase()} than in ${A[0].toLowerCase()}. ${B[0]} is optically <b>denser</b>, so a ray going from ${A[0].toLowerCase()} into ${B[0].toLowerCase()} bends <b>towards</b> the normal.`
+        :`Light is faster in ${B[0].toLowerCase()} than in ${A[0].toLowerCase()}. ${B[0]} is optically <b>rarer</b>, so a ray going from ${A[0].toLowerCase()} into ${B[0].toLowerCase()} bends <b>away from</b> the normal.`,null,true);
+      ro.innerHTML=h;
+    }
+    [s1,s2].forEach(x=>x.addEventListener("change",rel)); rel();
+  })();
+
+  /* ============ 6–7. questions and quiz ============ */
+  (function(){
+    const QA=[
+      ["1. A ray of light travelling in air enters obliquely into water. Does the light ray bend towards the normal or away from the normal? Why?","It bends <b>towards the normal</b>. Water (n = 1.33) is optically denser than air (n = 1.0003), so light slows down when it enters water."],
+      ["2. Light enters from air to glass having refractive index 1.50. What is the speed of light in the glass? The speed of light in vacuum is 3 × 10⁸ m s⁻¹.","n = c / v, so v = c / n = (3 × 10⁸) ÷ 1.50 = <b>2 × 10⁸ m/s</b>."],
+      ["3. Find out, from Table 9.3, the medium having highest optical density. Also find the medium with lowest optical density.","Highest: <b>diamond</b> (n = 2.42). Lowest: <b>air</b> (n = 1.0003)."],
+      ["4. You are given kerosene, turpentine and water. In which of these does the light travel fastest? Use the information given in Table 9.3.","Kerosene 1.44, turpentine oil 1.47, water 1.33. Light is fastest where n is smallest, so it travels fastest in <b>water</b>."],
+      ["5. The refractive index of diamond is 2.42. What is the meaning of this statement?","The speed of light in air (vacuum) is 2.42 times its speed in diamond. Light travels 2.42 times slower in diamond: v = 3 × 10⁸ ÷ 2.42 ≈ 1.24 × 10⁸ m/s."]
+    ];
+    $("#qa").innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+    const QZ=[
+      {q:"A ray of light goes obliquely from air into glass. It bends",o:["away from the normal","towards the normal","along the surface","not at all"],a:1,w:"Glass is optically denser than air. Light slows down and bends towards the normal."},
+      {q:"A ray falls on a glass slab along the normal. It",o:["bends towards the normal","bends away from the normal","goes straight through without bending","is reflected back"],a:2,w:"Along the normal, i = 0°, so r = 0°: no bending."},
+      {q:"The ray coming out of a rectangular glass slab is",o:["parallel to the incident ray, shifted sideways","along the same line as the incident ray","perpendicular to the incident ray","bent towards the base"],a:0,w:"The bending at the two parallel faces is equal and opposite, so the emergent ray is parallel to the incident ray, shifted sideways."},
+      {q:"Light bends when it goes from one medium into another because",o:["it is reflected","its colour changes","its speed changes","the second medium is heavier"],a:2,w:"Refraction is caused by the change in the speed of light."},
+      {q:"The refractive index of a glass is 1.5. The speed of light in it is",o:["4.5 × 10⁸ m/s","3 × 10⁸ m/s","2 × 10⁸ m/s","1.5 × 10⁸ m/s"],a:2,w:"v = c / n = 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ m/s."},
+      {q:"Kerosene (n = 1.44) floats on water (n = 1.33). Which is optically denser?",o:["Water, because it is heavier","Kerosene, because its refractive index is larger","Both are equal","Neither"],a:1,w:"Optical density depends on refractive index, not on mass density."},
+      {q:"Snell's law says",o:["i = r","i / r = constant","sin i / sin r = constant","sin i × sin r = constant"],a:2,w:"For a given pair of media and a given colour of light, sin i / sin r is constant."}
+    ];
+    const box=$("#qz"), score=$("#qz-score"); let right=0, done=0;
+    function render(){
+      right=0; done=0; score.textContent="";
+      box.innerHTML=QZ.map((x,i)=>`<div class="qz" data-q="${i}"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("");
+    }
+    box.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const card=b.closest(".qz"), x=QZ[+card.dataset.q], j=+b.dataset.j;
+      $$("button",card).forEach((y,k)=>{ y.disabled=true; if(k===x.a) y.classList.add("right"); else if(k===j) y.classList.add("wrong"); });
+      const w=$(".why",card); w.hidden=false; w.textContent=(j===x.a?"Correct. ":"Not quite. ")+x.w;
+      done++; if(j===x.a) right++; score.textContent=`${right} / ${done}`;
+    });
+    $("#qz-reset").addEventListener("click",render);
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
