@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive lesson for NCERT Class 10 Science Chapter 9 Light, Part 5: convex and concave lenses, ray diagrams and the images formed by lenses.">
+<style>
+:root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Light: Lenses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+/* Layout: same notebook page as the Statistics lessons. Centred column on faint graph paper, a red margin rule, lesson numbers written in the margin. */
+:root{
+  --paper:#F5F7FB;
+  --sheet:#FFFFFF;
+  --grid:#E6EBF3;
+  --ink:#16213A;
+  --ink-2:#47536E;
+  --ink-3:#5F6A84;
+  --rule:#D2DAE8;
+  --pen:#2A51C2;
+  --pen-ink:#FFFFFF;
+  --pen-soft:#E8EDFB;
+  --pen-faint:#F3F6FD;
+  --red:#C03636;
+  --hl:rgba(255,214,0,.48);
+  --good:#17744A;
+  --good-soft:#E2F2E9;
+  --bad:#B3261E;
+  --bad-soft:#FBE6E4;
+  --f-display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+  --f-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+    --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+    --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1424; --sheet:#141D31; --grid:#152037; --ink:#E6EBF5; --ink-2:#A9B3CA; --ink-3:#7F8AA4;
+  --rule:#2A3652; --pen:#8DA9FF; --pen-ink:#0D1424; --pen-soft:#1C2848; --pen-faint:#162039; --red:#FF8C84;
+  --hl:rgba(255,206,0,.27); --good:#5FD39B; --good-soft:#123222; --bad:#FF8C84; --bad-soft:#3A1818;
+  color-scheme:dark;
+}
+
+html{font-size:100%; scroll-behavior:smooth}
+html.big{font-size:118.75%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:1.0625rem;
+  line-height:1.6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+b,strong{font-weight:700}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px; border-radius:4px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top, 0px); z-index:20;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{max-width:980px; margin:0 auto; padding:.5rem 16px; display:flex; align-items:center; gap:.9rem}
+.brand{font-family:var(--f-display); font-weight:700; font-size:1.1rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+.brand span{color:var(--red)}
+.nav{display:flex; gap:.2rem; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap; text-decoration:none; color:var(--ink-2); font-size:.875rem; padding:.3rem .6rem; border-radius:999px}
+.nav a b{font-family:var(--f-hand); color:var(--red); font-size:1.1rem; margin-right:.15rem}
+.nav a:hover{background:var(--pen-soft); color:var(--ink)}
+.nav a:focus-visible{outline-offset:-3px}
+.nav a[aria-current="true"]{background:var(--pen-soft); color:var(--ink); font-weight:700}
+
+/* ---------- page + notebook margin ---------- */
+.page{max-width:980px; margin:0 auto; padding-inline:16px; padding-block:1rem 4rem; position:relative}
+.page::before{content:""; position:absolute; top:0; bottom:0; left:calc(16px + 4.6rem); border-left:2px solid var(--red); opacity:.5; pointer-events:none}
+.hero,.lesson{position:relative; padding-left:6rem}
+.lesson{padding-block:2.75rem; border-top:1px dashed var(--rule); scroll-margin-top:3.5rem}
+.qno{position:absolute; left:0; top:2.45rem; width:4rem; text-align:right; font-family:var(--f-hand); font-weight:700; font-size:2.7rem; line-height:1; color:var(--red)}
+.lesson > p,.lesson > h3,.lesson > ul,.lesson > ol,.hero p{max-width:66ch}
+@media (max-width:760px){
+  .page::before{display:none}
+  .hero,.lesson{padding-left:0}
+  .qno{position:static; display:block; width:auto; text-align:left; font-size:2.1rem; margin-bottom:.1rem}
+}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--f-display); color:var(--ink); text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2.1rem, 1.45rem + 3vw, 3.4rem); font-weight:700; letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem, 1.35rem + 1.8vw, 2.45rem); font-weight:700; margin-bottom:.9rem}
+h3{font-size:1.35rem; font-weight:600; margin:2.4rem 0 .6rem}
+h4{font-size:1.08rem; font-weight:600; margin-bottom:.3rem}
+p{margin:0 0 .9rem}
+.eyebrow{font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin-bottom:.6rem}
+.lead{font-size:1.18rem; color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.hl{background:linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 90%, transparent 90%); padding:0 .12em; border-radius:2px}
+.note{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; line-height:1.2; font-weight:500; margin:.6rem 0 1rem}
+.aside{font-size:.95rem; color:var(--ink-2); border-left:3px solid var(--rule); padding-left:.9rem}
+.steps-list{padding-left:1.4rem; margin:.4rem 0 1rem}
+.steps-list li{margin-bottom:.3rem; padding-left:.2rem}
+.steps-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+
+/* ---------- maths typesetting ---------- */
+.math{font-family:var(--f-math); font-size:1.22em; white-space:nowrap; line-height:1}
+.math i,.mi{font-family:var(--f-math); font-style:italic}
+.xbar{display:inline-block; position:relative; font-family:var(--f-math); font-style:italic; padding:0 .04em}
+.xbar::before{content:""; position:absolute; left:.1em; right:0; top:.08em; border-top:.065em solid currentColor}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .18em}
+.frac > span:first-child{padding:0 .3em .14em; border-bottom:.06em solid currentColor}
+.frac > span:last-child{padding:.14em .3em 0}
+.qm{color:var(--red); font-weight:600}
+
+.formula-box{display:inline-flex; flex-direction:column; align-items:center; gap:.6rem; border:2px solid var(--ink); border-radius:3px; padding:1.1rem 1.6rem; background:var(--sheet); max-width:100%}
+.formula-box .math{font-size:1.65rem}
+.formula-box .cap{font-size:.85rem; color:var(--ink-2); text-align:center}
+.formula-box.small{padding:.8rem 1.2rem; gap:.45rem}
+.formula-box.small .math{font-size:1.35rem}
+@media (max-width:480px){.formula-box{padding:1rem}.formula-box .math{font-size:1.35rem}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:2.5rem 2.75rem; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:2rem; align-items:center}
+.hero-goal{display:flex; flex-direction:column; align-items:flex-start; gap:.7rem}
+.hero-goal .note{margin:0; transform:rotate(-2deg)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* ---------- panels & controls ---------- */
+.panel{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.25rem; min-width:0}
+.try{display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--pen); margin-bottom:.75rem}
+.try::before{content:""; width:.55rem; height:.55rem; border-radius:50%; background:var(--pen)}
+.btn{font:700 .92rem/1.2 var(--f-body); border:1.5px solid var(--pen); color:var(--pen); background:transparent; border-radius:999px; padding:.45rem 1rem; cursor:pointer; transition:background .15s, color .15s}
+.btn:hover{background:var(--pen-soft)}
+.btn.primary{background:var(--pen); color:var(--pen-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn.small{padding:.3rem .65rem; font-size:.85rem}
+.btn-row{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.seg{display:inline-flex; flex-wrap:wrap; gap:3px; border:1.5px solid var(--rule); border-radius:14px; padding:3px; max-width:100%}
+.seg button{font:700 .88rem/1.2 var(--f-body); border:0; background:transparent; color:var(--ink-2); padding:.42rem .8rem; border-radius:11px; cursor:pointer}
+.seg button:hover{background:var(--pen-soft); color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--pen); color:var(--pen-ink)}
+.ctrl-row{display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin-bottom:.9rem}
+.ctrl-label{font-size:.85rem; color:var(--ink-2); font-weight:700}
+select{font:1rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.switch{display:inline-flex; align-items:center; gap:.5rem; font-size:.88rem; font-weight:700; color:var(--ink-2); cursor:pointer; user-select:none}
+.switch input{appearance:none; -webkit-appearance:none; width:2.4rem; height:1.35rem; border-radius:999px; background:var(--rule); position:relative; cursor:pointer; transition:background .2s; margin:0; flex:none}
+.switch input::after{content:""; position:absolute; top:3px; left:3px; width:calc(1.35rem - 6px); height:calc(1.35rem - 6px); border-radius:50%; background:var(--sheet); transition:transform .2s}
+.switch input:checked{background:var(--pen)}
+.switch input:checked::after{transform:translateX(1.05rem)}
+.switch input:focus-visible{outline:3px solid var(--pen); outline-offset:2px}
+
+/* ---------- chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin:.25rem 0 1rem}
+.chip{font-family:var(--f-math); font-variant-numeric:lining-nums tabular-nums; font-size:1.05rem; min-width:2.7em; text-align:center; padding:.18rem .45rem; border:1px solid var(--rule); border-radius:6px; background:var(--sheet); color:var(--ink)}
+.chip.mid{background:var(--hl); border-color:var(--ink-3)}
+.chip.pick{border:2px solid var(--red); font-weight:600}
+.flip{font:1.08rem var(--f-math); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:8px; padding:.4rem .7rem; cursor:pointer; min-width:7.5rem; transition:background .15s, border-color .15s}
+.flip:hover{border-color:var(--pen)}
+.flip[aria-pressed="true"]{background:var(--pen-soft); border-color:var(--pen)}
+.flip b{font-weight:600}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; margin:.5rem 0 1rem; min-width:0}
+.tbl{border-collapse:collapse; width:100%; min-width:22rem; font-variant-numeric:lining-nums tabular-nums}
+.tbl th{font-size:.85rem; font-weight:700; color:var(--ink-2); text-align:center; padding:.5rem .6rem; border-bottom:2px solid var(--ink); white-space:nowrap; vertical-align:bottom}
+.tbl th .math{font-size:1.1rem; color:var(--ink)}
+.tbl td{font-family:var(--f-math); font-size:1.08rem; text-align:center; padding:.42rem .6rem; border-bottom:1px solid var(--rule); white-space:nowrap}
+.tbl tfoot td{border-top:2px solid var(--ink); border-bottom:3px double var(--ink); font-weight:600}
+.tbl td.hard{background:var(--hl)}
+.tbl th.rowh,.tbl td.rowh{text-align:left; font-family:var(--f-body); font-size:.88rem; font-weight:700; color:var(--ink-2)}
+.tbl tr.sumrow td,.tbl tr.sumrow th{border-top:2px solid var(--ink); font-weight:600}
+.tbl tbody th{border-bottom:1px solid var(--rule); white-space:nowrap}
+
+/* ---------- step-by-step table (walker) ---------- */
+.wk{outline:none; border-radius:8px}
+.wk:focus-visible{outline:3px solid var(--pen); outline-offset:6px}
+.w-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem .8rem; align-items:center; margin-bottom:.7rem}
+.w-stages{display:flex; flex-wrap:wrap; gap:.3rem}
+.w-stages button{font:700 .82rem/1.2 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink-2); border-radius:999px; padding:.25rem .7rem; cursor:pointer}
+.w-stages button i{font-family:var(--f-math)}
+.w-stages button:hover{border-color:var(--pen)}
+.w-stages button.done{border-color:var(--pen-soft); background:var(--pen-soft); color:var(--pen)}
+.w-stages button.now{border-color:var(--pen); background:var(--pen); color:var(--pen-ink)}
+.w-count{font-size:.85rem; color:var(--ink-3); font-weight:700; font-variant-numeric:tabular-nums}
+.w-params{display:flex; flex-wrap:wrap; gap:.5rem; margin:.1rem 0 .7rem}
+.pill{font-family:var(--f-math); font-size:1.15rem; border:1.5px solid var(--rule); border-radius:999px; padding:.15rem .8rem; background:var(--sheet)}
+.w-work{background:var(--paper); border:1.5px dashed var(--ink-3); border-radius:10px; padding:.75rem 1rem .85rem; min-height:7.4rem; display:flex; flex-direction:column; gap:.2rem; min-width:0}
+.w-h{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-3)}
+.w-h .ok{color:var(--good); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-h .shown{color:var(--ink-3); text-transform:none; letter-spacing:0; font-size:.9rem; margin-left:.4rem}
+.w-calc{font-family:var(--f-math); font-size:1.6rem; line-height:1.5; overflow-x:auto; white-space:nowrap; padding-block:.15rem; min-width:0}
+.w-note{font-size:.98rem; color:var(--ink-2)}
+.w-ask{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.35rem}
+.w-ask label{font-weight:700; font-size:.92rem}
+.w-ask input{width:7.5rem; font:1.2rem var(--f-math); padding:.3rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.w-ask input:focus{outline:none; box-shadow:0 0 0 3px var(--pen-soft); border-color:var(--pen)}
+.w-fb{font-size:.95rem; font-weight:700}
+.w-fb.bad{color:var(--bad)}
+.w-fb:empty{display:none}
+.w-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.w-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.w-ctrl .switch{margin-left:0}.w-calc{font-size:1.3rem; white-space:normal}.w-line .math{white-space:normal}}
+.wtbl td > span{display:inline-block}
+.wk tbody tr.cur > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.wk td.q{color:var(--ink-3)}
+.wk tr > td.src,.wk .pill.src,.wk .w-line.src{box-shadow:inset 0 0 0 2.5px var(--pen); background:var(--pen-soft)}
+.wk tr > td.tgt,.wk .pill.tgt,.wk .w-line.tgt{background:var(--hl); font-weight:600}
+.wk tr > td.ask,.wk .pill.ask,.wk .w-line.ask{box-shadow:inset 0 0 0 2.5px var(--red); color:var(--red); font-weight:600}
+.wk .pop > span,.wk .pill.pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes pop{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
+.w-res{display:flex; flex-direction:column; gap:.5rem}
+.w-line{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.6rem .85rem; border-radius:8px; background:var(--paper); overflow-x:auto}
+.w-line .math{font-size:1.3rem}
+.w-line.final{border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.wk .w-line.final.tgt{background:var(--hl)}
+
+/* ---------- derivation ---------- */
+.derive{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.85rem 1rem; align-items:center; margin:1rem 0 .8rem; background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.2rem}
+.derive .dv{display:contents}
+.derive .l{font-size:.9rem; color:var(--ink-2); max-width:17rem}
+.derive .r{min-width:0; overflow-x:auto; padding-block:.2rem}
+.derive .r .math{font-size:1.3rem}
+.derive .dv.last .r{background:var(--hl); border-radius:6px; padding:.4rem .5rem}
+@media (max-width:600px){.derive{grid-template-columns:1fr; gap:.3rem}.derive .l{margin-top:.6rem}}
+
+/* ---------- misc blocks ---------- */
+.result{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.85rem 1rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet); margin-top:.6rem}
+.result .math{font-size:1.35rem}
+.tag{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; font-family:var(--f-body)}
+.tag.exact{background:var(--good-soft); color:var(--good)}
+.tag.est{background:var(--pen-soft); color:var(--pen)}
+.cards3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.mcard{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.05rem; display:flex; flex-direction:column; gap:.55rem; min-width:0}
+.mcard h4{margin:0}
+.mcard .fb-wrap{overflow-x:auto; padding-block:.3rem}
+.mcard .math{font-size:1.25rem}
+.mcard p{margin:0; color:var(--ink-2); font-size:.95rem}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.ht-lines{display:flex; flex-direction:column; gap:.3rem; margin-top:.4rem; font-size:1.05rem}
+.ht-lines .math{font-size:1.15em}
+.aa-ctrl{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin-bottom:.6rem}
+.aa-any{display:flex; gap:.4rem; align-items:center}
+.aa-any input{width:5.5rem; font:1.05rem var(--f-math); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink)}
+.aa-msg{font-size:.9rem; color:var(--bad); font-weight:700}
+.aa-msg:empty{display:none}
+.aa-big{font-size:.95rem; color:var(--ink-2); margin-top:.5rem}
+.chart{width:100%; height:auto; display:block; max-width:680px}
+.chart .axis{stroke:var(--ink-2); stroke-width:1.5}
+.chart .gridl{stroke:var(--rule); stroke-width:1}
+.chart .ax{fill:var(--ink-2); font:12px var(--f-body)}
+.chart .arr{stroke:var(--pen); stroke-width:2.2; fill:none}
+.chart .arrh{fill:var(--pen)}
+.chart .cm{fill:var(--ink)}
+.chart .dl{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .redl{stroke:var(--red); stroke-width:2; stroke-dasharray:5 4}
+.chart .redt{fill:var(--red); font:700 12px var(--f-body)}
+.chart .meanm{fill:var(--good)}
+.chart .meant{fill:var(--good); font:700 12px var(--f-body)}
+.quiz{display:grid; gap:1rem}
+.qz{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.1rem}
+.qz p{margin:0 0 .6rem; font-weight:700}
+.qz .opts{display:flex; flex-wrap:wrap; gap:.45rem}
+.qz .opts button{font:1rem/1.3 var(--f-body); text-align:left; border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.qz .opts button:hover:not(:disabled){border-color:var(--pen)}
+.qz .opts button:disabled{cursor:default}
+.qz .opts button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.qz .opts button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.qz .why{margin:.6rem 0 0; font-size:.95rem; color:var(--ink-2); font-weight:400}
+.score{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700}
+footer.end{padding-block:2rem 0; border-top:1px dashed var(--rule); color:var(--ink-2); font-size:.92rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
+
+.terms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:.6rem 0 0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--sheet)}
+.terms div{padding:.75rem .9rem; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.terms div:nth-child(3n){border-right:0}
+.terms div:nth-last-child(-n+3){border-bottom:0}
+.terms dt{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); font-weight:700}
+.terms dd{margin:.15rem 0 0; font-family:var(--f-math); font-size:1.2rem}
+@media (max-width:640px){
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .terms div{border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+  .terms div:nth-child(3n){border-right:1px solid var(--rule)}
+  .terms div:nth-child(2n){border-right:0}
+  .terms div:nth-last-child(-n+3){border-bottom:1px solid var(--rule)}
+  .terms div:nth-last-child(-n+2){border-bottom:0}
+}
+
+
+/* ---------- additions for Parts 3 and 4 ---------- */
+.wk tbody tr.mark > td:not(.src):not(.tgt):not(.ask){background:var(--pen-faint)}
+.rowtag{font-family:var(--f-hand); color:var(--red); font-style:normal; font-size:1.1rem; font-weight:700; margin-left:.35rem; white-space:nowrap}
+.chart .bx{fill:var(--pen-soft); stroke:var(--pen); stroke-width:1.5}
+.chart .bx.on{fill:var(--hl); stroke:var(--ink); stroke-width:2}
+.chart .val{fill:var(--ink); font:600 13px var(--f-math)}
+.chart .tri{fill:var(--hl); stroke:none}
+.chart .cl{stroke:var(--red); stroke-width:2; fill:none}
+.chart .md{fill:var(--red)}
+.chart .dot{fill:var(--pen)}
+.chart .dot.off{fill:var(--sheet); stroke:var(--pen); stroke-width:1.5}
+.chart .axt{fill:var(--ink-3); font:700 11px var(--f-body); letter-spacing:.06em; text-transform:uppercase}
+.sliders{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem 1.2rem; margin-bottom:.8rem}
+.sliders label{display:flex; flex-direction:column; gap:.2rem; font-weight:700; font-size:.92rem}
+.sliders label span.math{font-size:1.15rem}
+.sliders input[type=range]{width:100%; accent-color:var(--pen)}
+@media (max-width:560px){.sliders{grid-template-columns:1fr}}
+.live{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding:.7rem .9rem; border-radius:8px; background:var(--paper); margin-top:.6rem; overflow-x:auto}
+.live .math{font-size:1.25rem}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.warn:empty{display:none}
+.which{display:grid; gap:.7rem}
+.which .qz p{margin-bottom:.5rem}
+.vs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0}
+.vs .mcard .big{font-family:var(--f-math); font-size:2.2rem; line-height:1.1; color:var(--ink)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+.tabs-row{margin-bottom:.9rem}
+
+/* ---------- Circles chapter ---------- */
+.status{display:inline-flex; align-items:center; gap:.5rem; font-weight:700; font-size:1rem; padding:.3rem .8rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.status.t{background:var(--hl); color:var(--ink)}
+.status.n{background:var(--paper); color:var(--ink-2); border:1px solid var(--rule)}
+.slider-row{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin:.6rem 0}
+.slider-row label{font-weight:700; font-size:.92rem}
+.slider-row input[type=range]{flex:1; min-width:12rem; accent-color:var(--pen)}
+.readout2{display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin-top:.5rem; font-size:1.02rem}
+.readout2 b{font-family:var(--f-math)}
+.geo{width:100%; height:auto; display:block}
+.geo .c{fill:none; stroke:var(--ink); stroke-width:2}
+.geo .c2{fill:none; stroke:var(--ink-3); stroke-width:1.5}
+.geo .s{stroke:var(--ink); stroke-width:2; fill:none}
+.geo .s.d{stroke-dasharray:6 5; stroke:var(--ink-2)}
+.geo .ln{stroke:var(--pen); stroke-width:2.4}
+.geo .ln.t{stroke:var(--red)}
+.geo .pg{fill:transparent; stroke:none}
+.geo .ra,.geo .an{fill:none; stroke:var(--ink-2); stroke-width:1.5}
+.geo .al{fill:var(--ink-2); font:italic 14px var(--f-math)}
+.geo .pt{fill:var(--ink)}
+.geo .pt.hot{fill:var(--red)}
+.geo .lb{fill:var(--ink); font:italic 17px var(--f-math)}
+.geo .lb.sm{font-size:14px}
+.geo .tx{fill:var(--ink-2); font:600 13px var(--f-body)}
+.geo .tx.r{fill:var(--red)}
+.geo .on.s,.geo .on.c{stroke:var(--pen); stroke-width:3.6; stroke-dasharray:none}
+.geo .on.pg{fill:var(--hl)}
+.geo .on.ra,.geo .on.an{stroke:var(--red); stroke-width:2.6}
+.geo .on.pt{fill:var(--red)}
+.geo .on.lb{fill:var(--red); font-weight:600}
+.sol{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.5rem; outline:none; min-width:0}
+.sol:focus-visible{outline:3px solid var(--pen); outline-offset:4px}
+.sol-head{display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:center; margin-bottom:.4rem}
+.ref{font-family:var(--f-hand); color:var(--red); font-size:1.45rem; font-weight:700; line-height:1}
+.kind{font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.18rem .55rem; border-radius:999px; background:var(--pen-soft); color:var(--pen)}
+.sol-q{font-size:1.08rem; font-weight:700; max-width:68ch; margin:0}
+.sol-q i,.step i,.gp i{font-family:var(--f-math)}
+.sol-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1.2rem; align-items:start; margin-top:.9rem}
+@media (max-width:820px){.sol-grid{grid-template-columns:1fr}}
+.fig{position:sticky; top:3.6rem; background:var(--paper); border-radius:10px; padding:.4rem; border:1px solid var(--rule)}
+@media (max-width:820px){.fig{position:static}}
+.fig svg{max-height:380px}
+.gp{display:flex; flex-direction:column; gap:.25rem; background:var(--paper); border-radius:8px; padding:.6rem .8rem; margin-bottom:.7rem; font-size:.98rem}
+.gp b{color:var(--ink-2); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-right:.3rem}
+.try-box{display:flex; flex-direction:column; gap:.5rem; margin-bottom:.8rem}
+.opts2{display:flex; flex-wrap:wrap; gap:.45rem}
+.opts2 button{font:1rem/1.3 var(--f-body); border:1.5px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:.45rem .8rem; cursor:pointer}
+.opts2 button:hover:not(:disabled){border-color:var(--pen)}
+.opts2 button:disabled{cursor:default}
+.opts2 button.right{border-color:var(--good); background:var(--good-soft); color:var(--good); font-weight:700}
+.opts2 button.wrong{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.blanks{display:flex; flex-direction:column; gap:.45rem}
+.blanks label{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.98rem}
+.blanks input{font:1rem var(--f-body); padding:.3rem .5rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:11rem}
+.blanks input.ok{border-color:var(--good); background:var(--good-soft)}
+.blanks input.no{border-color:var(--bad); background:var(--bad-soft)}
+.msg{font-size:.95rem; font-weight:700}
+.msg.good{color:var(--good)}
+.msg.bad{color:var(--bad)}
+.msg:empty{display:none}
+.hint-box{font-size:.95rem; color:var(--ink-2); background:var(--paper); border-left:3px solid var(--red); padding:.45rem .7rem; border-radius:0 6px 6px 0}
+.steps-ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.45rem}
+.step{display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:.55rem; padding:.55rem .7rem; border-radius:8px; border:1.5px solid transparent; background:var(--paper)}
+.step .n{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.35rem; line-height:1.15}
+.step .tx2{line-height:1.55}
+.step .why{display:inline-block; margin-top:.3rem; font-size:.84rem; color:var(--ink-2); border:1px solid var(--rule); background:var(--sheet); border-radius:6px; padding:.05rem .5rem}
+.step.cur{border-color:var(--pen); background:var(--pen-faint)}
+.step.asking{border-color:var(--red)}
+.step-ask{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-top:.2rem}
+.step-ask label{font-weight:700; font-size:.92rem}
+.step-ask input{width:7rem; font:1.1rem var(--f-math); padding:.25rem .5rem; border:2px solid var(--red); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.sol-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0 .2rem}
+.sol-ctrl .switch{margin-left:auto}
+@media (max-width:640px){.sol-ctrl .switch{margin-left:0}}
+.final{display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; margin-top:.8rem; padding:.7rem .9rem; border:2px solid var(--ink); border-radius:3px; background:var(--sheet)}
+.final .lbl{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--good)}
+.final .ans{font-family:var(--f-math); font-size:1.15rem}
+.qfilter{display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 1rem}
+.qfilter a{font-size:.85rem; font-weight:700; text-decoration:none; border:1.5px solid var(--rule); border-radius:999px; padding:.2rem .65rem; color:var(--ink-2); background:var(--sheet)}
+.qfilter a:hover{border-color:var(--pen); color:var(--pen)}
+.cases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:1rem}
+.cases .mcard .big{font-family:var(--f-math); font-size:2rem; line-height:1}
+@media (max-width:700px){.cases{grid-template-columns:1fr}}
+.thm{border:2px solid var(--ink); border-radius:3px; background:var(--sheet); padding:.9rem 1.1rem; margin:.6rem 0 1rem; max-width:66ch}
+.thm b{font-family:var(--f-display); font-size:1.05rem}
+.summary-list{padding-left:1.4rem}
+.summary-list li{margin-bottom:.4rem}
+.summary-list li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.25rem}
+.sol{scroll-margin-top:4rem}
+.steps-ol .step,.final{scroll-margin:4.5rem 0 1rem}
+.geo .ra.goal:not(.on){visibility:hidden}
+.fig .geo .lb,.fig .geo .al{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
+.geo .on.al{fill:var(--red); font-weight:700}
+
+/* ---------- Light chapter ---------- */
+:root{
+  --ray:#C26A00; --ray-soft:rgba(232,140,0,.16); --mirror:#4E5D78; --glass:#DCE6F5;
+  --night:#121827; --night-ink:#A9B3CA; --glow:rgba(255,196,40,.42); --skin:#F1C9A0; --hair:#3B2A1F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+}
+:root[data-theme="dark"]{ --ray:#FFB547; --ray-soft:rgba(255,181,71,.14); --mirror:#A7B5CF; --glass:#24314D; --night:#070B14; --glow:rgba(255,196,40,.3); }
+
+.time{display:inline-block; vertical-align:middle; font:700 .78rem/1 var(--f-body); letter-spacing:.04em; color:var(--ink-3); border:1px solid var(--rule); border-radius:999px; padding:.3rem .6rem; margin-left:.4rem; background:var(--sheet)}
+.plan{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.15rem}
+.plan-h{font-family:var(--f-hand); color:var(--red); font-size:1.6rem; font-weight:700; line-height:1; margin-bottom:.5rem}
+.plan ol{margin:0; padding-left:1.3rem}
+.plan li{padding:.18rem 0; border-bottom:1px dashed var(--rule)}
+.plan li:last-child{border-bottom:0}
+.plan li::marker{font-family:var(--f-hand); color:var(--red); font-weight:700; font-size:1.15rem}
+.plan li{display:list-item}
+.plan li span{display:inline}
+.plan li em{float:right; font-style:normal; color:var(--ink-3); font-size:.88rem; font-weight:700; margin-left:.6rem}
+.next{background:var(--hl); border-radius:10px; padding:1rem 1.15rem; margin-top:1.2rem; max-width:66ch}
+
+.fig svg{width:100%; height:auto; display:block; touch-action:none}
+.fig.drag svg{cursor:grab}
+.say{font-size:1.12rem; min-height:3.4em; margin:.8rem 0 .7rem; max-width:62ch}
+
+/* drawing classes */
+.lt .ray{stroke:var(--ray); stroke-width:2.6; fill:none; stroke-linecap:round}
+.lt .ray.thin{stroke-width:1.6; opacity:.85}
+.lt .ray.d{stroke-dasharray:6 6; stroke-width:2}
+.lt .ah{fill:var(--ray)}
+.lt .mir{stroke:var(--mirror); stroke-width:4; fill:none; stroke-linecap:round}
+.lt .hatch{stroke:var(--ink-3); stroke-width:1.3}
+.lt .nrm{stroke:var(--ink-2); stroke-width:1.6; stroke-dasharray:5 5}
+.lt .axis{stroke:var(--ink-2); stroke-width:1.4}
+.lt .ang{fill:none; stroke:var(--pen); stroke-width:2.2}
+.lt .ang.r{stroke:var(--red)}
+.lt .angt{fill:var(--pen); font:600 17px var(--f-math)}
+.lt .angt.r{fill:var(--red)}
+.lt .obj{stroke:var(--ink); stroke-width:3.5; fill:var(--ink); stroke-linecap:round}
+.lt .img{stroke:var(--ink-3); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgf{fill:var(--ink-3); opacity:.45}
+.lt .lab{fill:var(--ink-2); font:600 14px var(--f-body)}
+.lt .lab.r{fill:var(--red)}
+.lt .lab.p{fill:var(--pen)}
+.lt .letter{fill:var(--ink); font:italic 19px var(--f-math)}
+.lt .dim{stroke:var(--ink-3); stroke-width:1.3}
+.lt .dimt{fill:var(--ink-2); font:600 14px var(--f-math)}
+.lt .card{fill:var(--ink-2)}
+.lt .screen{fill:var(--sheet); stroke:var(--ink-3); stroke-width:1.4}
+.lt .umbra{fill:var(--ink); opacity:.88}
+.lt .pen{fill:var(--ink-3); opacity:.4}
+.lt .src{fill:var(--ray)}
+.lt .glow{fill:var(--glow)}
+.lt .flame{fill:#F59E0B}
+.lt .flame2{fill:#FDE68A}
+.lt .wax{fill:#E8E3D3; stroke:var(--ink-3); stroke-width:1}
+.lt .eye{fill:var(--sheet); stroke:var(--ink); stroke-width:2}
+.lt .pupil{fill:var(--ink)}
+.lt .handle{fill:var(--ray); stroke:var(--sheet); stroke-width:3; cursor:grab}
+.lt .x{stroke:var(--bad); stroke-width:3.5; stroke-linecap:round}
+.lt .pt{fill:var(--ink)}
+.lt .sph{fill:none; stroke:var(--ink-3); stroke-width:1.4; stroke-dasharray:4 6}
+.lt .on{stroke:var(--red) !important; fill:var(--red)}
+.lt line.on,.lt path.on{fill:none; stroke-width:4 !important; stroke-dasharray:none !important}
+.lt text.on{fill:var(--red) !important; stroke:none !important; font-weight:700}
+.lt circle.on{stroke:var(--sheet) !important; stroke-width:2; r:7px}
+
+/* room scene */
+.lt .room{fill:var(--night); transition:fill .4s}
+.lt .room.on{fill:var(--pen-faint)}
+.lt .room-t{fill:var(--night-ink); font:600 14px var(--f-body)}
+.lt .room.on ~ .room-t{fill:var(--ink-2)}
+.lt .table{stroke:var(--ink-3); stroke-width:4; stroke-linecap:round}
+.lt .apple{fill:#D23B2E}
+.lt .leaf{fill:#2F9E5B}
+.lt .dim-obj{opacity:.14}
+.lt .bulb{fill:#C9CED8; stroke:var(--ink-3); stroke-width:1.5}
+.lt .bulb.lit{fill:#FFD54A; stroke:#E0A800}
+.lt .cord{stroke:var(--ink-3); stroke-width:2}
+
+.sort{display:flex; flex-wrap:wrap; gap:.5rem}
+.sort button{font:700 .95rem/1.25 var(--f-body); border:1.5px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:10px; padding:.5rem .8rem; cursor:pointer; text-align:left}
+.sort button:hover{border-color:var(--pen)}
+.sort button small{display:block; font-weight:700; font-size:.8rem; margin-top:.15rem}
+.sort button.own{border-color:var(--ray); background:var(--ray-soft)}
+.sort button.own small{color:var(--ray)}
+.sort button.ref{border-color:var(--pen); background:var(--pen-soft)}
+.sort button.ref small{color:var(--pen)}
+
+.cards4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem}
+.cards4 .mcard svg{width:100%; height:auto; display:block}
+@media (max-width:860px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.cards4{grid-template-columns:1fr}}
+
+.laws{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.laws .thm{margin:0; max-width:none}
+@media (max-width:700px){.laws{grid-template-columns:1fr}}
+
+.word-in{font:700 1.1rem var(--f-body); padding:.35rem .6rem; border:1.5px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); width:14rem; max-width:100%; letter-spacing:.06em}
+.lat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.4rem}
+.word{font:700 clamp(1.4rem, 1rem + 2.4vw, 2.4rem)/1.2 var(--f-body); letter-spacing:.06em; padding:.8rem 1rem; border:1px solid var(--rule); border-radius:10px; background:var(--paper); text-align:center; overflow:hidden; white-space:nowrap; margin-top:.3rem}
+.mirror-box{background:linear-gradient(135deg, var(--glass), var(--paper) 60%, var(--glass)); border:2px solid var(--mirror)}
+.flipx{display:inline-block; transform:scaleX(-1)}
+@media (max-width:600px){.lat{grid-template-columns:1fr}}
+
+.props{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.7rem}
+.props .mcard{padding:.8rem .85rem}
+.props .mcard p{font-size:.9rem}
+@media (max-width:900px){.props{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.spoon svg{max-width:620px; margin:0 auto}
+.lt .bowl{fill:var(--glass); stroke:var(--mirror); stroke-width:4}
+.lt .stem{fill:var(--mirror)}
+.lt .shine{fill:#fff; opacity:.35}
+.lt .skin{fill:var(--skin); stroke:#B58457; stroke-width:1.5}
+.lt .hair{fill:var(--hair)}
+.lt .feat{fill:#2A1E17}
+.lt .smile{fill:none; stroke:#7A2E1E; stroke-width:3; stroke-linecap:round}
+.lt .bow{fill:#D23B2E}
+.sym svg{width:100%; max-width:200px; height:auto; display:block; margin:.2rem auto}
+.uses{font-size:.92rem !important}
+
+.termbtns{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .8rem}
+.termbtns .flip{font-family:var(--f-body); font-size:.95rem; min-width:0}
+.termbtns .flip b{font-family:var(--f-math); font-style:italic}
+.def{min-height:4.2em; background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.6rem 0 .4rem; font-size:1.05rem}
+.def b{font-family:var(--f-display)}
+.warn{color:var(--bad); font-weight:700; font-size:.95rem}
+.status.ok{background:var(--good-soft); color:var(--good)}
+.status.no{background:var(--bad-soft); color:var(--bad)}
+
+/* ---------- Light Part 2: ray diagrams ---------- */
+:root{ --r1:#C26A00; --r2:#1F6FD1; --r3:#15845A; --r4:#8E44C9; --img:#C03636 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 } }
+:root[data-theme="dark"]{ --r1:#FFB547; --r2:#7FB2FF; --r3:#5FD39B; --r4:#D3A2FF; --img:#FF8C84 }
+
+.lt .ray.r1{stroke:var(--r1)} .lt .ah.r1{fill:var(--r1)}
+.lt .ray.r2{stroke:var(--r2)} .lt .ah.r2{fill:var(--r2)}
+.lt .ray.r3{stroke:var(--r3)} .lt .ah.r3{fill:var(--r3)}
+.lt .ray.r4{stroke:var(--r4)} .lt .ah.r4{fill:var(--r4)}
+.lt .guide{stroke:var(--ink-3); stroke-width:1.5; stroke-dasharray:2 5; stroke-linecap:round}
+.lt .imgR{stroke:var(--img); stroke-width:3.5; fill:var(--img)}
+.lt .imgV{stroke:var(--img); stroke-width:3; fill:none; stroke-dasharray:7 5}
+.lt .imgVh{fill:var(--img); opacity:.6}
+.lt .ipt{fill:var(--img)}
+.lt .letter.i{fill:var(--img)}
+.lt .lab.i{fill:var(--img)}
+.lt .car{fill:var(--ink-3); opacity:.28}
+.lt .car.seen{fill:var(--pen); opacity:1}
+.lt .wheel{fill:var(--ink); opacity:.5}
+.lt .cone{fill:var(--ray-soft); stroke:none}
+.lt .road{fill:var(--paper)}
+.lt .lane{stroke:var(--rule); stroke-width:3; stroke-dasharray:22 16}
+
+.rule-text{background:var(--paper); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:.6rem .9rem; margin:.2rem 0 .8rem; font-size:1.05rem; min-height:3.6em}
+.rule-text b{font-family:var(--f-display)}
+
+.ex-rays{display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:.2rem 0 .7rem}
+.sw{display:inline-block; width:1.4rem; height:4px; border-radius:2px; vertical-align:middle; margin-right:.1rem}
+.sw.r1{background:var(--r1)} .sw.r2{background:var(--r2)} .sw.r3{background:var(--r3)} .sw.r4{background:var(--r4)}
+.ex-dist{font-family:var(--f-math); font-size:1.15rem; min-width:4.5rem}
+.ex-say{font-size:1.06rem; min-height:2.8em; margin:.7rem 0 .4rem; max-width:70ch}
+.ex-say:empty{display:none}
+.ex-props{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin-top:.8rem}
+.ex-props > div{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:.55rem .75rem}
+.ex-props .w-h{margin-bottom:.15rem}
+.ex-props b{font-size:1.08rem}
+.ex-num{font-size:.98rem; color:var(--ink-2); margin-top:.6rem}
+@media (max-width:640px){.ex-props{grid-template-columns:1fr}}
+.ex-step{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.6rem}
+
+.cases-tbl td{font-family:var(--f-body); font-size:.98rem; white-space:normal; text-align:left}
+.cases-tbl th{text-align:left; white-space:normal}
+.cases-tbl tbody tr{cursor:pointer}
+.cases-tbl tbody tr:hover td{background:var(--pen-faint)}
+.cases-tbl tbody tr.cur td{background:var(--hl); font-weight:700}
+.cases-tbl td[colspan]{text-align:center; font-style:italic}
+.words td{font-family:var(--f-body); font-size:1rem; white-space:normal; text-align:left}
+.words th{text-align:left}
+
+.uses-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem}
+.uses-grid .mcard .btn{align-self:flex-start}
+@media (max-width:640px){.uses-grid{grid-template-columns:1fr}}
+
+.qa{display:grid; gap:.6rem}
+.qa details{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:.8rem 1rem}
+.qa summary{cursor:pointer; font-weight:700; list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"Show answer"; font-size:.8rem; color:var(--pen); border:1.5px solid var(--pen); border-radius:999px; padding:.1rem .55rem; margin-left:.6rem; white-space:nowrap}
+.qa details[open] summary::after{content:"Hide"}
+.qa details p{margin:.6rem 0 0; color:var(--ink-2)}
+
+/* ---------- Light Part 3: sign convention and mirror formula ---------- */
+.sgn-btn{font:700 1rem var(--f-math); border:1.5px dashed var(--pen); background:var(--pen-faint); color:var(--pen); border-radius:8px; padding:.15rem .8rem; cursor:pointer}
+.sgn-btn:hover{background:var(--pen-soft)}
+.sgn{font-family:var(--f-math); font-size:1.15rem; font-weight:600; white-space:nowrap}
+.sgn.neg{color:var(--red)}
+.sgn.pos{color:var(--good)}
+.signs-tbl td{vertical-align:middle}
+.signs-tbl td:first-child{font-family:var(--f-math); font-size:1.15rem; white-space:nowrap}
+
+.calc,.wsteps{display:grid; gap:.35rem}
+.calc{margin:.4rem 0 1rem}
+.cl{display:grid; grid-template-columns:10.5rem minmax(0,1fr); gap:.15rem 1rem; align-items:center; padding:.45rem .8rem; background:var(--paper); border-radius:8px}
+.cl-l{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-3)}
+.cl-m{font-family:var(--f-math); font-size:1.25rem; overflow-x:auto; padding-block:.2rem; min-width:0}
+.cl-m.txt{font-family:var(--f-body); font-size:1.05rem}
+.cl-n{grid-column:2; font-size:.95rem; color:var(--ink-2)}
+.cl.new{box-shadow:inset 0 0 0 2px var(--pen); background:var(--pen-faint)}
+.cl.ans{background:var(--hl)}
+.cl.ans.new{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:600px){.cl{grid-template-columns:1fr}.cl-n{grid-column:1}.cl-m{font-size:1.1rem}}
+
+.walk{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.15rem 1.2rem; margin:1rem 0 1.4rem; min-width:0}
+.wq{font-size:1.06rem; margin:.5rem 0 .9rem; max-width:70ch}
+.wsteps{margin-bottom:.8rem}
+.wsteps:empty{display:none}
+.wfig{margin-top:.9rem}
+.rules3{margin-top:1.2rem}
+.rules3 .mcard p{font-size:.98rem}
+.qa details .fig{margin-top:.6rem}
+
+/* ---------- Light Part 5: lenses ---------- */
+.lt .lens{fill:var(--glass); stroke:var(--mirror); stroke-width:2.5; fill-opacity:.85}
+.lt .lens.thick{stroke-width:3}
+.lt .sb{font-size:13px}
+.lt .sphere{fill:none; stroke:var(--ink-3); stroke-width:1.4; stroke-dasharray:4 6; opacity:.7}
+.lt .sphere.hi{stroke:var(--red); opacity:1; stroke-width:2}
+.lt .axis.hi{stroke:var(--red); stroke-width:3}
+.lt .pt.hi{fill:var(--red)}
+.lt .dim.hi{stroke:var(--red); stroke-width:2}
+.lt .ah.hi{fill:var(--red)}
+.lt .letter.r{fill:var(--red)}
+.lt .cover{fill:var(--ink); opacity:.92}
+.lt .paper{fill:var(--sheet); stroke:var(--ink-3); stroke-width:1.4}
+.lt .spotc{fill:#FFC21A}
+.lt .spotf{fill:#FFC21A}
+.lt .char{fill:#5B3A1E; opacity:.85}
+.lt .sunc{fill:#F59E0B}
+.lt .sunray{stroke:#F59E0B; stroke-width:3; stroke-linecap:round}
+.lt .smoke{fill:var(--ink-3); opacity:.45}
+.lt .smoke.go{animation:smoke 1.8s ease-out infinite; transform-box:fill-box; transform-origin:center}
+@keyframes smoke{from{transform:translateY(0) scale(.6); opacity:.55} to{transform:translateY(-70px) scale(1.5); opacity:0}}
+.caution{background:var(--bad-soft); color:var(--ink); border-left:4px solid var(--bad); border-radius:0 8px 8px 0; padding:.55rem .9rem; max-width:66ch}
+.caution b{color:var(--bad)}
+.qa details p .btn{margin-left:.4rem; vertical-align:middle}
+.lt .dimt,.lt .lab{paint-order:stroke; stroke:var(--sheet); stroke-width:4px; stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Chapter 9 <span>Light</span></a>
+    <nav class="nav" aria-label="Lesson parts">
+      <a href="#lens"><b>1</b> What is a lens</a>
+      <a href="#words"><b>2</b> Words to know</a>
+      <a href="#sun"><b>3</b> Burning paper</a>
+      <a href="#rules"><b>4</b> Three rules</a>
+      <a href="#convex"><b>5</b> Convex lens images</a>
+      <a href="#concave"><b>6</b> Concave lens images</a>
+      <a href="#half"><b>7</b> Half-covered lens</a>
+      <a href="#exercise"><b>8</b> Exercises</a>
+      <a href="#quiz"><b>9</b> Quick check</a>
+      <a href="#summary"><b>10</b> Summary</a>
+    </nav>
+    <button class="btn small" id="bigtext" type="button" aria-pressed="false" title="Make text larger for the projector">A+</button>
+  </div>
+</header>
+
+<main class="page" id="top">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Class 10 · Science · Chapter 9 · Part 5</div>
+      <h1>Spherical lenses</h1>
+      <p class="lead">A watchmaker's magnifying glass, your spectacles, a camera, a microscope: all of them use lenses. A lens bends light by refraction, the topic of our last class. Today we see how a lens gathers or spreads light, and what images it makes.</p>
+      <p class="muted">Every ray on these boards follows the real lens law, so each ray passes exactly through the image.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-h">Today's 35 minutes</div>
+      <ol>
+        <li><span>What is a lens</span><em>4 min</em></li>
+        <li><span>Words to know</span><em>4 min</em></li>
+        <li><span>Burning paper (Activity 9.11)</span><em>3 min</em></li>
+        <li><span>Three rules for ray diagrams</span><em>5 min</em></li>
+        <li><span>Convex lens images (Activity 9.12)</span><em>8 min</em></li>
+        <li><span>Concave lens images (Activity 9.13)</span><em>3 min</em></li>
+        <li><span>Half-covered lens</span><em>3 min</em></li>
+        <li><span>Exercises and quick check</span><em>5 min</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. LENS -->
+  <section class="lesson" id="lens">
+    <span class="qno" aria-hidden="true">1.</span>
+    <h2>What is a lens? <span class="time">4 min</span></h2>
+    <p>Touch a magnifying glass. Its surfaces are curved, and it is thicker in the middle than at the edges. <b>A lens is a piece of transparent material bound by two surfaces, of which one or both are spherical.</b></p>
+    <div class="panel">
+      <div class="try">Try it · send parallel rays through a lens</div>
+      <div class="ctrl-row">
+        <div class="seg" id="ln-t" role="group" aria-label="Type of lens">
+          <button type="button" data-v="cx" aria-pressed="true">Convex lens</button>
+          <button type="button" data-v="cc" aria-pressed="false">Concave lens</button>
+        </div>
+      </div>
+      <div class="slider-row"><label for="ln-c">How curved is the lens?</label><input type="range" id="ln-c" min="0" max="10" value="4"><span class="ex-dist" id="ln-f"></span></div>
+      <div id="ln-svg" class="fig"></div>
+      <p class="say" id="ln-say" aria-live="polite"></p>
+    </div>
+    <div class="vs">
+      <div class="mcard">
+        <h4>Convex lens (double convex)</h4>
+        <p>Both surfaces bulge <b>outwards</b>. It is <b>thicker at the middle</b> than at the edges.</p>
+        <p>It brings parallel rays together, so it is a <b>converging lens</b>.</p>
+      </div>
+      <div class="mcard">
+        <h4>Concave lens (double concave)</h4>
+        <p>Both surfaces curve <b>inwards</b>. It is <b>thicker at the edges</b> than at the middle.</p>
+        <p>It spreads parallel rays apart, so it is a <b>diverging lens</b>.</p>
+      </div>
+    </div>
+    <p class="note">Make the lens more curved: it bends the rays more and the meeting point comes closer.</p>
+  </section>
+
+  <!-- 2. WORDS -->
+  <section class="lesson" id="words">
+    <span class="qno" aria-hidden="true">2.</span>
+    <h2>Words to know <span class="time">4 min</span></h2>
+    <p>These words are almost the same as for mirrors. Tap each word to see it on the lens.</p>
+    <div class="panel">
+      <div class="try">Try it · tap a word</div>
+      <div class="ctrl-row">
+        <div class="seg" id="wd-t" role="group" aria-label="Word">
+          <button type="button" data-v="C" aria-pressed="true">Centres of curvature</button>
+          <button type="button" data-v="axis" aria-pressed="false">Principal axis</button>
+          <button type="button" data-v="O" aria-pressed="false">Optical centre</button>
+          <button type="button" data-v="ap" aria-pressed="false">Aperture</button>
+          <button type="button" data-v="F" aria-pressed="false">Principal focus</button>
+          <button type="button" data-v="f" aria-pressed="false">Focal length</button>
+        </div>
+      </div>
+      <div class="ctrl-row" id="wd-sidebox" hidden>
+        <div class="seg" id="wd-side" role="group" aria-label="Direction of the light">
+          <button type="button" data-v="L" aria-pressed="true">Light from the left</button>
+          <button type="button" data-v="R" aria-pressed="false">Light from the right</button>
+        </div>
+      </div>
+      <div class="rule-text" id="wd-def" aria-live="polite"></div>
+      <div id="wd-svg" class="fig"></div>
+    </div>
+    <ul class="steps-list">
+      <li>A lens has <b>two</b> centres of curvature (C<sub>1</sub>, C<sub>2</sub>) and <b>two</b> principal foci (F<sub>1</sub>, F<sub>2</sub>), one on each side.</li>
+      <li>We study only <b>thin lenses with small apertures</b>, whose two centres of curvature are at equal distances from O.</li>
+    </ul>
+    <p class="aside"><b>Careful:</b> <i>f</i> = <i>R</i>/2 is a rule for mirrors only. Do not use it for lenses.</p>
+  </section>
+
+  <!-- 3. SUN -->
+  <section class="lesson" id="sun">
+    <span class="qno" aria-hidden="true">3.</span>
+    <h2>Burning paper with a lens <span class="time">3 min</span></h2>
+    <p><b>Activity 9.11.</b> Hold a convex lens towards the Sun and catch the light on a sheet of paper. Move the paper until you get a sharp, bright spot. Hold it there.</p>
+    <p class="caution"><b>Caution:</b> never look at the Sun directly or through a lens. It can damage your eyes.</p>
+    <div class="panel">
+      <div class="try">Try it · move the paper</div>
+      <div class="slider-row"><label for="sn-d">Distance of the paper from the lens</label><input type="range" id="sn-d" min="3" max="32" step="0.5" value="26"><span class="ex-dist" id="sn-dv"></span></div>
+      <div id="sun-svg" class="fig"></div>
+      <div class="readout2"><span class="status n" id="sun-st"></span></div>
+      <p class="say" id="sun-say" aria-live="polite"></p>
+    </div>
+    <ul class="steps-list">
+      <li>Sunlight arrives as <b>parallel rays</b>. The lens brings them together at one point.</li>
+      <li>The bright spot is a <b>real image of the Sun</b>. So much light at one point makes heat, and the paper burns.</li>
+      <li>The distance from the lens to the sharp spot is (about) the <b>focal length</b> of the lens. This is how you find <i>f</i> of a convex lens.</li>
+    </ul>
+  </section>
+
+  <!-- 4. RULES -->
+  <section class="lesson" id="rules">
+    <span class="qno" aria-hidden="true">4.</span>
+    <h2>Three rules for ray diagrams <span class="time">5 min</span></h2>
+    <p>To find an image, draw <b>any two</b> of these rays from the top of the object. Where they meet (or seem to meet) is the top of the image.</p>
+    <div class="panel">
+      <div class="try">Try it · pick a rule and a lens</div>
+      <div class="ctrl-row">
+        <div class="seg" id="ru-n" role="group" aria-label="Rule">
+          <button type="button" data-v="1" aria-pressed="true">Rule 1</button>
+          <button type="button" data-v="2" aria-pressed="false">Rule 2</button>
+          <button type="button" data-v="3" aria-pressed="false">Rule 3</button>
+        </div>
+        <div class="seg" id="ru-t" role="group" aria-label="Type of lens">
+          <button type="button" data-v="cx" aria-pressed="true">Convex lens</button>
+          <button type="button" data-v="cc" aria-pressed="false">Concave lens</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="ru-predict"><span>Let the class predict first</span></label>
+      </div>
+      <div class="rule-text" id="ru-text" aria-live="polite"></div>
+      <div id="ru-svg" class="fig"></div>
+      <div class="btn-row"><button class="btn primary" type="button" id="ru-reveal" hidden>Show the refracted ray</button></div>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl words">
+        <thead><tr><th>Ray from the object</th><th>Convex lens: after refraction</th><th>Concave lens: after refraction</th></tr></thead>
+        <tbody>
+          <tr><td><b>1.</b> Parallel to the principal axis</td><td>passes through F<sub>2</sub> on the other side</td><td>appears to come from F<sub>1</sub> on the same side</td></tr>
+          <tr><td><b>2.</b> Through F<sub>1</sub> (convex) / aimed at F<sub>2</sub> (concave)</td><td>comes out parallel to the principal axis</td><td>comes out parallel to the principal axis</td></tr>
+          <tr><td><b>3.</b> Through the optical centre O</td><td>goes straight on, no bending</td><td>goes straight on, no bending</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. CONVEX -->
+  <section class="lesson" id="convex">
+    <span class="qno" aria-hidden="true">5.</span>
+    <h2>Images formed by a convex lens <span class="time">8 min</span></h2>
+    <p><b>Activity 9.12.</b> Draw five chalk lines on a long table, one focal length apart. Put the lens on the middle line. The lines on either side are F and 2F: mark them 2F<sub>1</sub>, F<sub>1</sub>, F<sub>2</sub>, 2F<sub>2</sub>. Move a candle closer and closer, and catch the image on a screen each time. The board below is that table. Here <i>f</i> = 10 cm.</p>
+    <div class="panel" id="ex-cx"></div>
+    <h3>Table 9.4 · Image formed by a convex lens</h3>
+    <p class="muted">Tap a row to draw it above.</p>
+    <div class="table-wrap">
+      <table class="tbl cases-tbl" id="tbl-cx">
+        <thead><tr><th>Position of the object</th><th>Position of the image</th><th>Size of the image</th><th>Nature of the image</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Only one position gives a virtual image: between F<sub>1</sub> and O. That is how a magnifying glass is held.</p>
+  </section>
+
+  <!-- 6. CONCAVE -->
+  <section class="lesson" id="concave">
+    <span class="qno" aria-hidden="true">6.</span>
+    <h2>Images formed by a concave lens <span class="time">3 min</span></h2>
+    <p><b>Activity 9.13.</b> Look at a candle through a concave lens. You cannot catch its image on a screen. Move the candle away and watch the image size.</p>
+    <div class="panel" id="ex-cc"></div>
+    <h3>Table 9.5 · Image formed by a concave lens</h3>
+    <div class="table-wrap">
+      <table class="tbl cases-tbl" id="tbl-cc">
+        <thead><tr><th>Position of the object</th><th>Position of the image</th><th>Size of the image</th><th>Nature of the image</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="thm" style="margin-top:1rem"><b>Conclusion:</b> a concave lens always gives a <b>virtual, erect and diminished</b> image, wherever the object is. The farther the object, the smaller the image.</div>
+  </section>
+
+  <!-- 7. HALF -->
+  <section class="lesson" id="half">
+    <span class="qno" aria-hidden="true">7.</span>
+    <h2>What if half the lens is covered? <span class="time">3 min</span></h2>
+    <p><b>Exercise 9.</b> Cover one half of a convex lens with black paper. Will you still get the whole image? Ask the class to guess first.</p>
+    <div class="panel">
+      <div class="try">Try it · cover the lens</div>
+      <div class="ctrl-row">
+        <div class="seg" id="hf-c" role="group" aria-label="Cover">
+          <button type="button" data-v="none" aria-pressed="true">Nothing covered</button>
+          <button type="button" data-v="top" aria-pressed="false">Top half covered</button>
+          <button type="button" data-v="bot" aria-pressed="false">Bottom half covered</button>
+        </div>
+      </div>
+      <div id="hf-svg" class="fig"></div>
+      <div class="readout2"><span class="status" id="hf-st"></span></div>
+      <p class="say" id="hf-say" aria-live="polite"></p>
+    </div>
+    <p class="note">Every point of the object sends light to every part of the lens. Covering half only lets less light through.</p>
+  </section>
+
+  <!-- 8. EXERCISE -->
+  <section class="lesson" id="exercise">
+    <span class="qno" aria-hidden="true">8.</span>
+    <h2>Textbook exercises <span class="time">2 min</span></h2>
+    <p>From the exercises at the end of the chapter (pages 159–160). Questions 10 and 11 need the lens formula, which comes next class, but you can already draw Question 10.</p>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <!-- 9. QUIZ -->
+  <section class="lesson" id="quiz">
+    <span class="qno" aria-hidden="true">9.</span>
+    <h2>Quick check <span class="time">3 min</span></h2>
+    <p>Let the class vote before you tap an answer. <span class="score" id="qz-score"></span></p>
+    <div class="quiz" id="qz"></div>
+    <div class="btn-row" style="margin-top:1rem"><button class="btn" type="button" id="qz-reset">Start again</button></div>
+  </section>
+
+  <!-- 10. SUMMARY -->
+  <section class="lesson" id="summary">
+    <span class="qno" aria-hidden="true">10.</span>
+    <h2>What we learnt today</h2>
+    <ul class="steps-list">
+      <li>A convex lens is thicker in the middle and converges light. A concave lens is thicker at the edges and diverges light.</li>
+      <li>A lens has two centres of curvature, one principal axis, an optical centre O, and two principal foci F<sub>1</sub> and F<sub>2</sub>. The focal length <i>f</i> is the distance from O to F.</li>
+      <li>The sharp image of the Sun made by a convex lens is at its focus, so it gives the focal length.</li>
+      <li>Ray rules: parallel → through F (or from F); through F → parallel; through O → straight on.</li>
+      <li>A convex lens gives real, inverted images, except when the object is between F<sub>1</sub> and O: then the image is virtual, erect and enlarged.</li>
+      <li>A concave lens always gives a virtual, erect, diminished image.</li>
+    </ul>
+    <div class="next">
+      <div class="plan-h">Next class</div>
+      <p style="margin:0">Sign convention for lenses, the lens formula 1/<i>v</i> − 1/<i>u</i> = 1/<i>f</i>, magnification and the power of a lens (Sections 9.3.6 to 9.3.8).</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    Follows NCERT Class 10 Science, Chapter 9 Light – Reflection and Refraction (Reprint 2026-27): Sections 9.3.3, 9.3.4 and 9.3.5, Activities 9.11 to 9.13, Figures 9.12 to 9.17, Tables 9.4 and 9.5, and Exercises 1, 3, 6, 9 and 10.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* ============ helpers ============ */
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const n=v=>+(+v).toFixed(1);
+  const rad=d=>d*Math.PI/180;
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const norm=a=>{ const l=Math.hypot(a[0],a[1])||1; return [a[0]/l,a[1]/l]; };
+  const L=(x1,y1,x2,y2,c)=>`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${c}"/>`;
+  function AH(x1,y1,x2,y2,t,c){
+    t=t==null?.5:t;
+    const a=Math.atan2(y2-y1,x2-x1), x=x1+(x2-x1)*t+6*Math.cos(a), y=y1+(y2-y1)*t+6*Math.sin(a), s=13;
+    const p=[[x,y],[x-s*Math.cos(a-.4),y-s*Math.sin(a-.4)],[x-s*Math.cos(a+.4),y-s*Math.sin(a+.4)]];
+    return `<polygon class="ah${c?" "+c:""}" points="${p.map(q=>n(q[0])+","+n(q[1])).join(" ")}"/>`;
+  }
+  const TX=(x,y,s,c,a)=>`<text x="${n(x)}" y="${n(y)}" class="${c||"lab"}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+  const SVG=(w,h,inner,label,vb)=>`<svg class="lt" viewBox="${vb||`0 0 ${w} ${h}`}" role="img" aria-label="${label}">${inner}</svg>`;
+  const EYE=(x,y,dir)=>`<path class="eye" d="M${x-17} ${y} Q${x} ${y-15} ${x+17} ${y} Q${x} ${y+15} ${x-17} ${y}Z"/><circle class="pupil" cx="${x+dir*5}" cy="${y}" r="5.5"/>`;
+  function ARC(cx,cy,r,a1,a2,c){
+    const p=a=>[cx+r*Math.cos(rad(a)),cy+r*Math.sin(rad(a))], A=p(a1), B=p(a2);
+    return `<path class="${c}" d="M${n(A[0])} ${n(A[1])} A${r} ${r} 0 0 ${a2>a1?1:0} ${n(B[0])} ${n(B[1])}"/>`;
+  }
+  function ARCHATCH(cx,cy,R,a1,a2,out){
+    let s=""; const step=12/R*180/Math.PI;
+    for(let a=a1+step/2; a<=a2; a+=step){
+      const c=Math.cos(rad(a)), sn=Math.sin(rad(a)), px=cx+R*c, py=cy+R*sn;
+      s+=L(px,py,px+out*(c*10)-sn*6,py+out*(sn*10)+c*6,"hatch");
+    }
+    return s;
+  }
+  function seg(el,cb){
+    $$("button",el).forEach(b=>b.addEventListener("click",()=>{ setSeg(el,b.dataset.v); cb(b.dataset.v); }));
+  }
+  function setSeg(el,v){ $$("button",el).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v))); }
+
+  /* ============ mirror geometry ============
+     Maths coordinates: pole P at the origin, x to the right, y up. Objects stand at negative x.
+     Scale 10 px = 1 cm. Focal length 16 cm, so R = 32 cm. Ray paths follow the paraxial mirror
+     formula, so every reflected ray passes exactly through the image. */
+  const W=960, H=400, AXY=200, FPX=160, RPX=320, AP=160, OH=40;
+  function cfg(type){ const cc=type==="cc"; return {cc, PX:cc?690:560, fs:cc?-FPX:FPX, cx:cc?-RPX:RPX}; }
+  const sx=(g,x)=>g.PX+x, sy=y=>AXY-y;
+  const LS=(g,a,b,c)=>L(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),c);
+  const AS=(g,a,b,t,c)=>AH(sx(g,a[0]),sy(a[1]),sx(g,b[0]),sy(b[1]),t,c);
+  const RAYS=(g,a,b,t,c)=>LS(g,a,b,"ray "+c)+(t===false?"":AS(g,a,b,t,c));
+  function base(g){
+    const C=sx(g,g.cx); let s=L(8,AXY,W-8,AXY,"axis");
+    const a1=g.cc?-30:150, a2=g.cc?30:210;
+    s+=ARC(C,AXY,RPX,g.cc?-30:210,g.cc?30:150,"mir")+ARCHATCH(C,AXY,RPX,a1,a2,g.cc?1:-1);
+    [["P",0],["F",g.fs],["C",2*g.fs]].forEach(([k,x])=>{
+      const X=sx(g,x); s+=`<circle class="pt" cx="${X}" cy="${AXY}" r="4.5"/>`+TX(X+(k==="P"?(g.cc?15:-15):0),AXY+25,k,"letter","middle");
+    });
+    return s;
+  }
+  function hitArc(g,O,d){
+    const ox=O[0]-g.cx, oy=O[1], b=ox*d[0]+oy*d[1], c=ox*ox+oy*oy-RPX*RPX, disc=b*b-c;
+    if(disc<0) return null;
+    const t=g.cc?-b+Math.sqrt(disc):-b-Math.sqrt(disc);
+    if(t<=1e-6) return null;
+    const p=[O[0]+t*d[0],O[1]+t*d[1]];
+    return Math.abs(p[1])>AP+.5?null:p;
+  }
+  function clip(g,Q,d){
+    const xm=8-g.PX, xM=W-8-g.PX, ym=-(H-AXY-8), yM=AXY-8; let t=1e9;
+    if(d[0]<0) t=Math.min(t,(xm-Q[0])/d[0]); if(d[0]>0) t=Math.min(t,(xM-Q[0])/d[0]);
+    if(d[1]<0) t=Math.min(t,(ym-Q[1])/d[1]); if(d[1]>0) t=Math.min(t,(yM-Q[1])/d[1]);
+    t=Math.max(t,0); return [Q[0]+t*d[0],Q[1]+t*d[1]];
+  }
+  function imageOf(g,u){
+    if(g.cc && Math.abs(u-g.fs)<1e-6) return {atF:true};
+    const v=1/(1/g.fs-1/u), m=-v/u; return {v,m,I:[v,m*OH],real:v<0};
+  }
+  function traceRay(g,id,u,im){
+    const O=[u,OH], F=[g.fs,0], C=[2*g.fs,0]; let d, guide=null;
+    if(id===1) d=[1,0];
+    else if(id===2){
+      if(g.cc){
+        if(Math.abs(u-g.fs)<1e-6) return {id,miss:"Ray 2 cannot be drawn here: from F it would run straight up."};
+        d=u<g.fs?sub(F,O):sub(O,F); if(u>g.fs) guide=[F,O];
+      } else d=sub(F,O);
+    }
+    else if(id===3){
+      if(g.cc){
+        if(Math.abs(u-2*g.fs)<1e-6) return {id,miss:"Ray 3 cannot be drawn here: the object stands at C itself."};
+        d=u<2*g.fs?sub(C,O):sub(O,C); if(u>2*g.fs) guide=[C,O];
+      } else d=sub(C,O);
+    }
+    else d=sub([0,0],O);
+    d=norm(d);
+    const hit=id===4?[0,0]:hitArc(g,O,d);
+    if(!hit) return {id,miss:`Ray ${id} misses the mirror for this position. Try another ray.`};
+    let rd, ext=null;
+    if(im.atF) rd=norm(sub(C,O));
+    else if(im.real) rd=norm(sub(im.I,hit));
+    else { rd=norm(sub(hit,im.I)); ext=[hit,im.I]; }
+    if(!g.cc){ if(id===2) guide=[hit,F]; if(id===3) guide=[hit,C]; }
+    return {id,inc:[O,hit],ref:[hit,clip(g,hit,rd)],ext,guide};
+  }
+
+
+  /* ============ page chrome ============ */
+  (function(){
+    const big=$("#bigtext");
+    function setBig(on){ document.documentElement.classList.toggle("big",on); big.setAttribute("aria-pressed",String(on)); try{ localStorage.setItem("stat13-big",on?"1":"0"); }catch(e){} }
+    try{ if(localStorage.getItem("stat13-big")==="1") setBig(true); }catch(e){}
+    big.addEventListener("click",()=>setBig(!document.documentElement.classList.contains("big")));
+    if("IntersectionObserver" in window){
+      const links=$$(".nav a");
+      const io=new IntersectionObserver(es=>{
+        es.forEach(e=>{
+          if(!e.isIntersecting) return;
+          links.forEach(a=>a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+e.target.id)));
+          const cur=links.find(a=>a.getAttribute("href")==="#"+e.target.id), nav=cur&&cur.parentElement;
+          if(cur){ const nr=nav.getBoundingClientRect(), cr=cur.getBoundingClientRect(); if(cr.left<nr.left||cr.right>nr.right) nav.scrollLeft+=cr.left-nr.left-8; }
+        });
+      },{rootMargin:"-40% 0px -55% 0px"});
+      $$(".lesson").forEach(s=>io.observe(s));
+    }
+  })();
+  /* ============ lens geometry ============
+     Maths coordinates: optical centre O at the origin, x to the right, y up. Objects stand at negative x.
+     10 px = 1 cm. Thin-lens rule: a ray meeting the lens at height y with slope s leaves with slope s − y/f,
+     so every refracted ray passes exactly through the image given by 1/v − 1/u = 1/f. */
+  const LW=960, LHH=400, LY=200, LX=480, LF=100, LAP=150, LOH=40;
+  const lg=k=>({cx:k==="cx", f:k==="cx"?LF:-LF});
+  const qx=x=>LX+x, qy=y=>LY-y;
+  const QL=(a,b,c)=>L(qx(a[0]),qy(a[1]),qx(b[0]),qy(b[1]),c);
+  const QA=(a,b,t,c)=>AH(qx(a[0]),qy(a[1]),qx(b[0]),qy(b[1]),t,c);
+  const QR=(a,b,t,c)=>QL(a,b,"ray "+c)+(t===false?"":QA(a,b,t,c));
+  const SB=(s,k)=>`${s}<tspan class="sb" dy="5">${k}</tspan>`;
+  const fH=s=>s.replace(/F(\d)/g,"F<sub>$1</sub>");
+
+  function lensPath(cx,cy,ap,kind,k){
+    if(kind==="cx"){ const b=k||28; return `<path class="lens" d="M${n(cx)} ${n(cy-ap)} Q${n(cx+b)} ${n(cy)} ${n(cx)} ${n(cy+ap)} Q${n(cx-b)} ${n(cy)} ${n(cx)} ${n(cy-ap)}Z"/>`; }
+    const e=k||13, q=2*3-e;
+    return `<path class="lens" d="M${n(cx-e)} ${n(cy-ap)} L${n(cx+e)} ${n(cy-ap)} Q${n(cx+q)} ${n(cy)} ${n(cx+e)} ${n(cy+ap)} L${n(cx-e)} ${n(cy+ap)} Q${n(cx-q)} ${n(cy)} ${n(cx-e)} ${n(cy-ap)}Z"/>`;
+  }
+  function lbase(g){
+    let s=L(8,LY,LW-8,LY,"axis")+lensPath(LX,LY,LAP,g.cx?"cx":"cc");
+    [["2F","1",-2*LF],["F","1",-LF],["F","2",LF],["2F","2",2*LF]].forEach(([a,k,x])=>{
+      s+=`<circle class="pt" cx="${qx(x)}" cy="${LY}" r="4.5"/>`+TX(qx(x),LY+27,SB(a,k),"letter","middle");
+    });
+    s+=`<circle class="pt" cx="${LX}" cy="${LY}" r="4.5"/>`+TX(LX+16,LY+27,"O","letter","middle");
+    return s;
+  }
+  function lclip(Q,d){
+    const xm=8-LX, xM=LW-8-LX, ym=-(LHH-LY-8), yM=LY-8; let t=1e9;
+    if(d[0]<0) t=Math.min(t,(xm-Q[0])/d[0]); if(d[0]>0) t=Math.min(t,(xM-Q[0])/d[0]);
+    if(d[1]<0) t=Math.min(t,(ym-Q[1])/d[1]); if(d[1]>0) t=Math.min(t,(yM-Q[1])/d[1]);
+    t=Math.max(t,0); return [Q[0]+t*d[0],Q[1]+t*d[1]];
+  }
+  const bend=(g,d,y)=>norm([1,d[1]/d[0]-y/g.f]);
+  function lensRay(g,id,u,h){
+    const A=[u,h], F1=[-LF,0], F2=[LF,0]; let d, guide=null;
+    if(id===1) d=[1,0];
+    else if(id===2){
+      if(g.cx){
+        if(Math.abs(u-F1[0])<1e-6) return {miss:"Ray 2 cannot be drawn here: the object stands at F₁, so a ray through F₁ would go straight up."};
+        if(u<F1[0]) d=sub(F1,A); else { d=sub(A,F1); guide=[F1,A]; }
+      } else d=sub(F2,A);
+    } else d=sub([0,0],A);
+    d=norm(d);
+    const y=h+(-u/d[0])*d[1];
+    if(Math.abs(y)>LAP) return {miss:`Ray ${id} would miss the lens for this position. Use another ray.`};
+    const hit=[0,y], od=bend(g,d,y);
+    if(!g.cx&&id===2) guide=[hit,F2];
+    return {inc:[A,hit],out:[hit,lclip(hit,od)],guide};
+  }
+  function image(g,u){
+    if(g.cx&&Math.abs(u+LF)<1e-6) return {atF:true};
+    const v=1/(1/g.f+1/u), m=v/u; return {v,m,I:[v,m*LOH],real:v>0};
+  }
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============ 1. what is a lens ============ */
+  (function(){
+    let T="cx"; const sl=$("#ln-c"), CX=380, CY=180, AP=140;
+    function draw(){
+      const c=+sl.value, f=260-c*17, fc=f/10, cx=T==="cx";
+      let s=L(8,CY,952,CY,"axis");
+      const hs=[110,55,0,-55,-110], F=[cx?CX+f:CX-f,CY];
+      hs.forEach(h=>{
+        const y=CY-h; s+=L(20,y,CX,y,"ray r1")+AH(20,y,CX,y,.5,"r1");
+        const dx=1, dy=(cx?(F[1]-y)/(F[0]-CX):(y-F[1])/(CX-F[0]));
+        let t=(952-CX)/dx; if(dy>0) t=Math.min(t,(352-y)/dy); if(dy<0) t=Math.min(t,(8-y)/dy);
+        const ex=CX+t*dx, ey=y+t*dy;
+        s+=L(CX,y,ex,ey,"ray r1")+AH(CX,y,ex,ey,.3,"r1");
+        if(!cx&&h!==0) s+=L(CX,y,F[0],F[1],"ray d r1");
+      });
+      s+=lensPath(CX,CY,AP,T,cx?10+c*3.2:7+c*1.3);
+      s+=`<circle class="pt" cx="${F[0]}" cy="${CY}" r="5"/>`+TX(F[0],CY+28,"F","letter","middle");
+      const a=Math.min(CX,F[0]), b=Math.max(CX,F[0]), yy=CY+52;
+      s+=L(a,yy,b,yy,"dim")+L(a,yy-6,a,yy+6,"dim")+L(b,yy-6,b,yy+6,"dim")+TX((a+b)/2,yy+20,`f = ${fc.toFixed(1)} cm`,"dimt","middle");
+      s+=TX(CX,CY-AP-14,cx?"convex lens":"concave lens","lab","middle");
+      $("#ln-svg").innerHTML=SVG(960,360,s,(cx?"Convex":"Concave")+" lens with parallel rays");
+      $("#ln-f").textContent=`f = ${fc.toFixed(1)} cm`;
+      $("#ln-say").textContent=cx
+        ?`The convex lens bends every ray towards the axis, and they all meet at one point F, ${fc.toFixed(1)} cm from the lens. It converges light.`
+        :`The concave lens bends every ray away from the axis. Trace them back (dashed) and they seem to come from one point F, ${fc.toFixed(1)} cm in front of the lens. It diverges light.`;
+    }
+    seg($("#ln-t"),v=>{ T=v; draw(); }); sl.addEventListener("input",draw); draw();
+  })();
+
+  /* ============ 2. words to know ============ */
+  (function(){
+    let K="C", side="L"; const box=$("#wd-sidebox");
+    const DEF={
+      C:"<b>Centres of curvature (C<sub>1</sub>, C<sub>2</sub>).</b> Each surface of a lens is part of a sphere (dashed). The centres of these two spheres are the centres of curvature. Notice: each surface's centre lies on the <i>other</i> side of the lens.",
+      axis:"<b>Principal axis.</b> The imaginary straight line passing through the two centres of curvature of the lens.",
+      O:"<b>Optical centre (O).</b> The central point of the lens. A ray of light through O passes straight on, without any deviation.",
+      ap:"<b>Aperture.</b> The effective diameter of the circular outline of the lens: how wide the lens is.",
+      F:"<b>Principal focus (F).</b> Rays parallel to the principal axis meet at a point on the axis after passing through a convex lens. For a concave lens they appear to spread out from such a point. Send light from the other side and you get the second focus, so a lens has two: F<sub>1</sub> and F<sub>2</sub>.",
+      f:"<b>Focal length (<i>f</i>).</b> The distance of the principal focus from the optical centre O. The two foci are at equal distances from O."
+    };
+    function parts(){
+      const R=170, AP=110, sag=R-Math.sqrt(R*R-AP*AP), C1=480+sag-R, C2=480-sag+R, cy=200;
+      const hi=k=>K===k?" hi":"";
+      let s=`<circle class="sphere${hi("C")}" cx="${n(C2)}" cy="${cy}" r="${R}"/><circle class="sphere${hi("C")}" cx="${n(C1)}" cy="${cy}" r="${R}"/>`;
+      s+=L(8,cy,952,cy,"axis"+(K==="axis"?" hi":""));
+      s+=`<path class="lens thick" d="M480 ${cy-AP} A${R} ${R} 0 0 0 480 ${cy+AP} A${R} ${R} 0 0 0 480 ${cy-AP}Z"/>`;
+      if(K==="O") s+=L(250,cy-115,710,cy+115,"ray r3")+AH(250,cy-115,710,cy+115,.25,"r3")+AH(250,cy-115,710,cy+115,.8,"r3")+TX(720,cy+140,"no bending through O","lab","middle");
+      if(K==="ap"){ const x=600; s+=L(480,cy-AP,x+14,cy-AP,"dim")+L(480,cy+AP,x+14,cy+AP,"dim")+L(x,cy-AP,x,cy+AP,"dim hi")+AH(x,cy,x,cy-AP,1,"hi")+AH(x,cy,x,cy+AP,1,"hi")+TX(x+12,cy-8,"aperture","lab r"); }
+      [[C1,"C","1"],[C2,"C","2"]].forEach(([x,a,k])=>{ s+=`<circle class="pt${hi("C")}" cx="${n(x)}" cy="${cy}" r="5"/>`+TX(x,cy+28,SB(a,k),"letter"+(K==="C"?" r":""),"middle"); });
+      s+=`<circle class="pt${hi("O")}" cx="480" cy="${cy}" r="5"/>`+TX(496,cy+28,"O","letter"+(K==="O"?" r":""),"middle");
+      if(K==="axis") s+=TX(870,cy-12,"principal axis","lab r","middle");
+      return SVG(960,400,s,"Parts of a convex lens");
+    }
+    function focus(){
+      const cy=200, f=200, F1=480-f, F2=480+f, fromL=side==="L";
+      let s=L(8,cy,952,cy,"axis");
+      [90,45,0,-45,-90].forEach(h=>{
+        const y=cy-h, st=fromL?20:940, F=fromL?F2:F1, dir=fromL?1:-1;
+        s+=L(st,y,480,y,"ray r1")+AH(st,y,480,y,.5,"r1");
+        const ex=fromL?940:20, ey=y+(cy-y)*(ex-480)/(F-480);
+        s+=L(480,y,ex,ey,"ray r1")+AH(480,y,ex,ey,.25,"r1");
+      });
+      s+=lensPath(480,cy,130,"cx");
+      const on=fromL?F2:F1;
+      [[F1,"1"],[F2,"2"]].forEach(([x,k])=>{ const h=x===on; s+=`<circle class="pt${h?" hi":""}" cx="${x}" cy="${cy}" r="${h?7:5}"/>`+TX(x,cy+28,SB("F",k),"letter"+(h?" r":""),"middle"); });
+      s+=`<circle class="pt" cx="480" cy="${cy}" r="4.5"/>`+TX(496,cy+28,"O","letter","middle");
+      if(K==="f"){ const a=Math.min(480,on), b=Math.max(480,on), yy=cy+80; s+=L(a,yy,b,yy,"dim hi")+L(a,yy-7,a,yy+7,"dim hi")+L(b,yy-7,b,yy+7,"dim hi")+TX((a+b)/2,yy+24,"focal length f","lab r","middle"); }
+      return SVG(960,400,s,"Principal focus of a convex lens");
+    }
+    function draw(){
+      const fv=K==="F"||K==="f"; box.hidden=!fv;
+      $("#wd-svg").innerHTML=fv?focus():parts();
+      $("#wd-def").innerHTML=DEF[K];
+    }
+    seg($("#wd-t"),v=>{ K=v; draw(); }); seg($("#wd-side"),v=>{ side=v; draw(); }); draw();
+  })();
+
+  /* ============ 3. burning paper ============ */
+  (function(){
+    const sl=$("#sn-d"), CY=160, LXs=250, FC=15, PX=20, AP=100, BW=80; let timer=null, burnt=false;
+    function draw(){
+      const d=+sl.value, P=LXs+d*PX, at=Math.abs(d-FC)<=0.5, k=1-d/FC;
+      let s=`<circle class="sunc" cx="58" cy="${CY}" r="30"/>`;
+      for(let a=0;a<360;a+=30){ const c=Math.cos(rad(a)), sn=Math.sin(rad(a)); s+=L(58+38*c,CY+38*sn,58+50*c,CY+50*sn,"sunray"); }
+      s+=TX(58,CY-48,"Sun (very far)","lab","middle");
+      s+=L(100,CY,940,CY,"axis");
+      const hs=[BW,BW*2/3,BW/3,0,-BW/3,-BW*2/3,-BW];
+      hs.forEach(h=>{ const y=CY-h, ey=CY-h*k; s+=L(110,y,LXs,y,"ray r1")+AH(110,y,LXs,y,.55,"r1")+L(LXs,y,P,ey,"ray r1"); });
+      s+=lensPath(LXs,CY,AP,"cx",24);
+      s+=`<circle class="pt" cx="${LXs+FC*PX}" cy="${CY}" r="4.5"/>`+TX(LXs+FC*PX,CY+26,"F","letter","middle");
+      const r=Math.max(2.5,BW*Math.abs(k));
+      s+=`<rect class="paper" x="${n(P)}" y="${CY-125}" width="8" height="250" rx="2"/>`;
+      s+=`<rect class="spotc" x="${n(P-1)}" y="${n(CY-r)}" width="10" height="${n(2*r)}" rx="3" style="opacity:${n(Math.min(1,.25+6/r))}"/>`;
+      s+=TX(P+4,CY+150,"paper","lab","middle");
+      const a=LXs, yy=CY+170;
+      s+=L(a,yy,P,yy,"dim")+L(a,yy-6,a,yy+6,"dim")+L(P,yy-6,P,yy+6,"dim")+TX((a+P)/2,yy+20,`${d} cm`,"dimt","middle");
+      // the paper seen from the front
+      const bx=30, by=250, ri=Math.max(2.5,r*.6);
+      s+=`<rect class="paper" x="${bx}" y="${by}" width="130" height="120" rx="6"/>`+TX(bx+65,by-8,"paper, seen from the front","lab","middle");
+      if(burnt&&at) s+=`<circle class="char" cx="${bx+65}" cy="${by+60}" r="14"/>`;
+      s+=`<circle class="spotf" cx="${bx+65}" cy="${by+60}" r="${n(ri)}" style="opacity:${n(Math.min(1,.2+5/ri))}"/>`;
+      if(burnt&&at) [0,1,2].forEach(i=>{ s+=`<circle class="smoke${reduce?"":" go"}" style="animation-delay:${i*.6}s" cx="${n(P+4+(i-1)*8)}" cy="${CY-10-(reduce?i*18:0)}" r="${9+i*2}"/>`; });
+      $("#sun-svg").innerHTML=SVG(960,400,s,"Convex lens focusing sunlight on a paper");
+      $("#sn-dv").textContent=`${d} cm`;
+      const st=$("#sun-st");
+      if(at){ st.className="status "+(burnt?"no":"ok"); st.textContent=burnt?"The paper is burning!":"Sharp, bright spot"; }
+      else { st.className="status n"; st.textContent="Big, dim patch of light"; }
+      $("#sun-say").textContent=at
+        ?(burnt?`All the sunlight is packed into one tiny spot, so the paper gets hot enough to burn. This spot is ${FC} cm from the lens: the focal length of this lens is ${FC} cm.`
+               :`All the rays meet at one point ${FC} cm from the lens. Hold the paper here…`)
+        :(d<FC?"The rays have not met yet, so the light is spread over a big patch. Move the paper farther from the lens."
+              :"The rays have already met and are spreading out again. Move the paper closer to the lens.");
+    }
+    function update(){
+      const at=Math.abs(+sl.value-FC)<=0.5;
+      clearTimeout(timer);
+      if(!at) burnt=false;
+      else if(!burnt) timer=setTimeout(()=>{ burnt=true; draw(); },reduce?0:1600);
+      draw();
+    }
+    sl.addEventListener("input",update); update();
+  })();
+
+  /* ============ 4. three rules ============ */
+  (function(){
+    let N=1, T="cx", shown=true;
+    const TXT={
+      1:{t:"Rule 1 · Ray parallel to the principal axis",cx:"After refraction it passes through the principal focus F<sub>2</sub> on the other side of the lens.",cc:"After refraction it spreads out as if it came from the principal focus F<sub>1</sub> on the same side (dashed line)."},
+      2:{t:"Rule 2 · Ray through the focus",cx:"A ray passing through F<sub>1</sub> comes out parallel to the principal axis.",cc:"A ray heading towards F<sub>2</sub> on the other side comes out parallel to the principal axis."},
+      3:{t:"Rule 3 · Ray through the optical centre",cx:"A ray through the optical centre O goes straight on, without any deviation.",cc:"A ray through the optical centre O goes straight on, without any deviation."}
+    };
+    const predict=$("#ru-predict"), reveal=$("#ru-reveal");
+    function draw(){
+      const g=lg(T), F1=[-LF,0], F2=[LF,0]; let s=lbase(g), S, d;
+      if(N===1){ S=[-420,80]; d=[1,0]; }
+      else if(N===2){ if(g.cx){ S=[-420,-90]; d=norm(sub(F1,S)); } else { S=[-420,150]; d=norm(sub(F2,S)); } }
+      else { S=[-420,110]; d=norm(sub([0,0],S)); }
+      const y=S[1]+(-S[0]/d[0])*d[1], hit=[0,y], od=bend(g,d,y), end=lclip(hit,od), c="r"+N;
+      let out=QR(hit,end,.4,c);
+      if(N===1&&!g.cx) out+=QL(hit,F1,"ray d "+c);
+      if(N===2&&!g.cx) s+=QL(hit,F2,"guide");
+      s+=`<circle class="src" cx="${qx(S[0])}" cy="${qy(S[1])}" r="6"/>`+QR(S,hit,.5,c);
+      if(shown) s+=out;
+      $("#ru-svg").innerHTML=SVG(LW,LHH,s,TXT[N].t.replace(/<[^>]+>/g,""));
+      $("#ru-text").innerHTML=`<b>${TXT[N].t}</b><br>${TXT[N][T]}`;
+      reveal.hidden=shown;
+    }
+    seg($("#ru-n"),v=>{ N=+v; shown=!predict.checked; draw(); });
+    seg($("#ru-t"),v=>{ T=v; shown=!predict.checked; draw(); });
+    predict.addEventListener("change",()=>{ shown=!predict.checked; draw(); });
+    reveal.addEventListener("click",()=>{ shown=true; draw(); });
+    draw();
+  })();
+
+  /* ============ 5 & 6. image explorers ============ */
+  const LINFO={
+    cx:{
+      inf:["At infinity","At focus F2","Highly diminished, point-sized","Real and inverted"],
+      beyond2F:["Beyond 2F1","Between F2 and 2F2","Diminished","Real and inverted"],
+      at2F:["At 2F1","At 2F2","Same size","Real and inverted"],
+      F2F:["Between F1 and 2F1","Beyond 2F2","Enlarged","Real and inverted"],
+      atF:["At focus F1","At infinity","Image would not be formed",""],
+      FO:["Between focus F1 and optical centre O","On the same side of the lens as the object","Enlarged","Virtual and erect"]
+    },
+    cc:{
+      inf:["At infinity","At focus F1","Highly diminished, point-sized","Virtual and erect"],
+      fin:["Between infinity and optical centre O of the lens","Between focus F1 and optical centre O","Diminished","Virtual and erect"]
+    }
+  };
+  const LBTN={inf:"At infinity",beyond2F:"Beyond 2F1",at2F:"At 2F1",F2F:"Between F1 and 2F1",atF:"At F1",FO:"Between F1 and O",fin:"Anywhere in front"};
+  const LPRE={cx:{beyond2F:30,at2F:20,F2F:15,atF:10,FO:6},cc:{fin:20}};
+  const LDEF={beyond2F:[1,2],at2F:[1,2],F2F:[1,3],atF:[1,3],FO:[1,3],fin:[1,3]};
+  function lcase(type,d,inf){
+    if(inf) return "inf";
+    if(type==="cc") return "fin";
+    return d>20?"beyond2F":d===20?"at2F":d>10?"F2F":d===10?"atF":"FO";
+  }
+  const EXP={};
+  function makeExplorer(root,type){
+    const g=lg(type), cases=Object.keys(LINFO[type]);
+    const RL=["parallel to the axis",g.cx?"through F<sub>1</sub>":"aimed at F<sub>2</sub>","through O"];
+    root.innerHTML=`<div class="try">Try it · pick a position or drag the slider</div>
+      <div class="seg ex-cases" role="group" aria-label="Position of the object">${cases.map(c=>`<button type="button" data-v="${c}" aria-pressed="false">${fH(LBTN[c])}</button>`).join("")}</div>
+      <div class="slider-row"><label for="${type}-d">Object distance from O</label><input type="range" id="${type}-d" min="2" max="44" step="1"><span class="ex-dist"></span></div>
+      <div class="ex-rays">${[1,2,3].map(i=>`<label class="switch"><input type="checkbox" data-ray="${i}"><span><i class="sw r${i}"></i> Ray ${i}: ${RL[i-1]}</span></label>`).join("")}</div>
+      <div class="fig ex-svg"></div>
+      <div class="ex-step">
+        <button class="btn" type="button" data-act="step">Draw step by step</button>
+        <button class="btn" type="button" data-act="back" hidden>◂ Back</button>
+        <button class="btn primary" type="button" data-act="next" hidden>Next ▸</button>
+        <button class="btn" type="button" data-act="all" hidden>Show all</button>
+        <span class="w-count"></span>
+      </div>
+      <p class="ex-say" aria-live="polite"></p>
+      <p class="warn ex-warn"></p>
+      <div class="ex-props" aria-live="polite">
+        <div><div class="w-h">Position of the image</div><b data-p="1"></b></div>
+        <div><div class="w-h">Size of the image</div><b data-p="2"></b></div>
+        <div><div class="w-h">Nature of the image</div><b data-p="3"></b></div>
+      </div>
+      <div class="ex-num"></div>`;
+    const sl=$("input[type=range]",root), casesEl=$(".ex-cases",root), svgEl=$(".ex-svg",root), say=$(".ex-say",root), tbl=$("#tbl-"+type);
+    tbl.querySelector("tbody").innerHTML=cases.map(c=>{ const r=LINFO[type][c].map(fH);
+      return `<tr data-case="${c}" tabindex="0"><td>${r[0]}</td><td>${r[1]}</td>${r[3]?`<td>${r[2]}</td><td>${r[3]}</td>`:`<td colspan="2">${r[2]}</td>`}</tr>`; }).join("");
+    let inf=false, cur=null, rays=new Set(), step=null, items=[];
+    function setRays(list){ rays=new Set(list); $$("[data-ray]",root).forEach(x=>{ x.checked=rays.has(+x.dataset.ray); }); }
+    function setCase(c){ inf=c==="inf"; if(!inf) sl.value=LPRE[type][c]; step=null; update(true); }
+    function setDist(d){ inf=false; sl.value=d; step=null; update(false); }
+    function update(forceRays){
+      const d=+sl.value, c=lcase(type,d,inf);
+      if(c!==cur||forceRays){ cur=c; if(LDEF[c]) setRays(LDEF[c]); }
+      setSeg(casesEl,c);
+      $$("tr",tbl.tBodies[0]).forEach(r=>r.classList.toggle("cur",r.dataset.case===c));
+      $(".ex-dist",root).textContent=inf?"∞":`${d} cm`;
+      const row=LINFO[type][c].map(fH);
+      $('[data-p="1"]',root).innerHTML=row[1]; $('[data-p="2"]',root).innerHTML=row[2]; $('[data-p="3"]',root).innerHTML=row[3]||"—";
+      $$("[data-ray]",root).forEach(x=>{ x.disabled=inf; });
+      draw(d);
+    }
+    function draw(d){
+      let s=lbase(g); items=[]; const warn=[]; let num="";
+      if(inf){
+        const F=g.cx?[LF,0]:[-LF,0], incs=[], outs=[];
+        [70,30,-30,-70].forEach(h=>{ const A=[8-LX,h], hit=[0,h]; incs.push(QR(A,hit,.5,"r1"));
+          outs.push(QR(hit,lclip(hit,bend(g,[1,0],h)),.4,"r1")+(g.cx?"":QL(hit,F,"ray d r1"))); });
+        items.push({svg:incs.join(""),say:"Rays from a very distant object arrive parallel to the principal axis."});
+        items.push({svg:outs.join(""),say:g.cx?"After refraction they all pass through the focus F₂.":"After refraction they spread out as if they all came from F₁ (dashed)."});
+        items.push({svg:`<circle class="ipt" cx="${qx(F[0])}" cy="${LY}" r="7"/>`+TX(qx(F[0]),LY-16,"image","lab i","middle"),
+          say:g.cx?"The image is a tiny bright point at F₂: real and inverted. This is the burning spot of Activity 9.11.":"The image is a tiny point at F₁, on the same side as the object: virtual and erect."});
+        num=g.cx?"The object is very far away, so the image is at F₂, 10 cm behind the lens.":"The object is very far away, so the image appears at F₁, 10 cm in front of the lens.";
+      } else {
+        const u=-d*10, im=image(g,u), X=qx(u);
+        s+=L(X,LY,X,qy(LOH),"obj")+AH(X,LY,X,qy(LOH),1,"")+TX(X-14,qy(LOH)-4,"A","letter","middle")+TX(X-14,LY-7,"B","letter","middle");
+        [1,2,3].forEach(id=>{
+          if(!rays.has(id)) return;
+          const r=lensRay(g,id,u,LOH);
+          if(r.miss){ warn.push(r.miss); return; }
+          const c="r"+id, guideIn=r.guide&&g.cx, guideOut=r.guide&&!g.cx;
+          let ext="";
+          if(!im.atF&&!im.real){ const e=(!g.cx&&id===1)?[-LF,0]:im.I; ext=QL(r.out[0],e,"ray d "+c); }
+          items.push({svg:(guideIn?QL(r.guide[0],r.guide[1],"guide"):"")+QR(r.inc[0],r.inc[1],.5,c),say:incSay(id,u)});
+          items.push({svg:QR(r.out[0],r.out[1],.35,c)+ext+(guideOut?QL(r.guide[0],r.guide[1],"guide"):""),say:outSay(id,im)});
+        });
+        if(im.atF){
+          items.push({svg:"",say:"The refracted rays come out parallel to each other. They never meet, so the image would be at infinity: no image forms on any screen."});
+          num=`Object ${d} cm from O, at the focus F₁. The refracted rays come out parallel.`;
+        } else {
+          const IX=qx(im.v), IY=qy(im.I[1]), off=IX<8||IX>LW-8||IY<0||IY>LHH;
+          let sv="";
+          if(im.real&&!off) sv+=`<rect class="screen" x="${n(IX+4)}" y="${LY-34}" width="9" height="${n(IY-LY+58)}" rx="2"/>`;
+          sv+=im.real?L(IX,LY,IX,IY,"imgR")+AH(IX,LY,IX,IY,1,"imgR"):L(IX,LY,IX,IY,"imgV")+AH(IX,LY,IX,IY,1,"imgVh");
+          sv+=TX(IX+(im.real?22:16),IY+(im.real?18:-4),"A′","letter i","middle")+TX(IX-16,LY+(im.real?-7:-7),"B′","letter i","middle");
+          items.push({svg:sv,say:im.real
+            ?"The refracted rays really meet at A′. Draw A′B′ to the axis: that is the image. It is real, so a screen placed there catches it."
+            :"The refracted rays spread apart and never meet on the other side. Traced back (dashed), they meet at A′ on the same side as the object. The image is virtual: look through the lens to see it."});
+          if(off) warn.push("The image is so far away that it is off the board.");
+          const vv=Math.abs(im.v)/10, mm=Math.abs(im.m);
+          num=`Object <b>${d} cm</b> from O &nbsp;→&nbsp; image <b>${vv.toFixed(1)} cm</b> from O, ${im.real?"on the other side of the lens":"on the same side as the object"}, <b>${mm.toFixed(2)}×</b> the height of the object.`;
+        }
+      }
+      if(!items.length) warn.push("Switch on at least one ray.");
+      const k=step===null?items.length:Math.min(step,items.length);
+      s+=items.slice(0,k).map(i=>i.svg).join("");
+      svgEl.innerHTML=SVG(LW,LHH,s,"Ray diagram for a "+(g.cx?"convex":"concave")+" lens");
+      say.textContent=step===null?"":(k>0?items[k-1].say:"Press Next to draw the first ray.");
+      $(".ex-warn",root).textContent=warn.join(" ");
+      $(".ex-num",root).innerHTML=num;
+      const stepping=step!==null;
+      $('[data-act="step"]',root).hidden=stepping; ["back","next","all"].forEach(a=>{ $(`[data-act="${a}"]`,root).hidden=!stepping; });
+      $(".w-count",root).textContent=stepping?`Step ${k} of ${items.length}`:"";
+      if(stepping){ $('[data-act="back"]',root).disabled=k===0; $('[data-act="next"]',root).disabled=k>=items.length; }
+    }
+    function incSay(id,u){
+      if(id===1) return "Ray 1 leaves A parallel to the principal axis.";
+      if(id===2) return g.cx?(u<-LF?"Ray 2 leaves A and passes through F₁ on its way to the lens.":"Ray 2 travels from A as if it had come from F₁ (dotted line)."):"Ray 2 leaves A heading towards F₂ on the other side of the lens.";
+      return "Ray 3 goes from A to the optical centre O.";
+    }
+    function outSay(id,im){
+      const v=!im.atF&&!im.real?" Its dashed backward extension is shown.":"";
+      if(id===1) return (g.cx?"After refraction it passes through F₂.":"After refraction it spreads out as if it came from F₁.")+v;
+      if(id===2) return "After refraction it comes out parallel to the principal axis."+v;
+      return "It passes straight through O without bending."+v;
+    }
+    seg(casesEl,c=>setCase(c));
+    sl.addEventListener("input",()=>{ inf=false; step=null; update(false); });
+    $$("[data-ray]",root).forEach(x=>x.addEventListener("change",()=>{ if(x.checked) rays.add(+x.dataset.ray); else rays.delete(+x.dataset.ray); update(false); }));
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act;
+      if(a==="step") step=0; else if(a==="all") step=null; else if(a==="next") step++; else if(a==="back") step=Math.max(0,step-1);
+      update(false);
+    });
+    tbl.addEventListener("click",e=>{ const r=e.target.closest("tr[data-case]"); if(r) setCase(r.dataset.case); });
+    tbl.addEventListener("keydown",e=>{ const r=e.target.closest("tr[data-case]"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); setCase(r.dataset.case); } });
+    setCase(type==="cx"?"beyond2F":"fin");
+    return {setCase,setDist};
+  }
+  EXP.cx=makeExplorer($("#ex-cx"),"cx");
+  EXP.cc=makeExplorer($("#ex-cc"),"cc");
+
+  /* ============ 7. half-covered lens ============ */
+  (function(){
+    const g=lg("cx"), u=-260, h=60, im=image(g,u);
+    function draw(cov){
+      let s=lbase(g), pass=0, tot=0;
+      const A=[u,h], X=qx(u);
+      s+=L(X,LY,X,qy(h),"obj")+AH(X,LY,X,qy(h),1,"")+TX(X-14,qy(h)-4,"A","letter","middle");
+      for(let y=-140;y<=140;y+=35){
+        tot++;
+        const blocked=(cov==="top"&&y>0)||(cov==="bot"&&y<0);
+        s+=QL(A,[0,y],"ray thin r1");
+        if(blocked) continue;
+        pass++;
+        const d=norm(sub([0,y],A)), od=bend(g,d,y), t=(im.v)/od[0];
+        s+=QL([0,y],[im.v,y+t*od[1]],"ray thin r1");
+      }
+      if(cov!=="none") s+=`<rect class="cover" x="${LX-18}" y="${cov==="top"?LY-LAP-4:LY+2}" width="36" height="${LAP+2}" rx="3"/>`+TX(LX,cov==="top"?LY-LAP-12:LY+LAP+26,"black paper","lab","middle");
+      const IX=qx(im.v), IY=qy(im.I[1]), op=n(.25+.75*pass/tot);
+      s+=`<rect class="screen" x="${n(IX+4)}" y="${LY-34}" width="9" height="${n(IY-LY+58)}" rx="2"/>`;
+      s+=`<g style="opacity:${op}">`+L(IX,LY,IX,IY,"imgR")+AH(IX,LY,IX,IY,1,"imgR")+`</g>`+TX(IX+22,IY+18,"A′","letter i","middle");
+      $("#hf-svg").innerHTML=SVG(LW,LHH,s,"Convex lens with part of it covered");
+      const st=$("#hf-st");
+      st.className="status "+(cov==="none"?"":"t");
+      st.textContent=cov==="none"?"Complete image · full brightness":"Still a complete image · about half as bright";
+      $("#hf-say").textContent=cov==="none"
+        ?"Light from the tip A reaches every part of the lens, and all of it meets again at A′."
+        :`The black paper stops the rays that hit the ${cov==="top"?"upper":"lower"} half. The other rays from A still meet at A′, so the whole image forms. With less light reaching it, the image is dimmer.`;
+    }
+    seg($("#hf-c"),draw); draw("none");
+  })();
+
+  /* ============ 8. exercises, 9. quiz ============ */
+  (function(){
+    const QA=[
+      ["1. Which one of the following materials cannot be used to make a lens? (a) Water (b) Glass (c) Plastic (d) Clay","<b>(d) Clay.</b> A lens must let light pass through it. Clay is opaque, so it cannot refract light. Water, glass and plastic are transparent."],
+      ["3. Where should an object be placed in front of a convex lens to get a real image of the size of the object?","<b>(b) At twice the focal length (2F<sub>1</sub>).</b> The image forms at 2F<sub>2</sub>: real, inverted and the same size. <button class=\"btn small\" type=\"button\" data-go=\"at2F\">Draw it</button>"],
+      ["6. Which lens would you prefer for reading small letters in a dictionary? (a) convex, f = 50 cm (b) concave, f = 50 cm (c) convex, f = 5 cm (d) concave, f = 5 cm","<b>(c) A convex lens of focal length 5 cm.</b> A concave lens only makes things look smaller. A convex lens held so that the letters are between F<sub>1</sub> and O gives a virtual, erect, enlarged image. One with a short focal length bends light more strongly and magnifies more. <button class=\"btn small\" type=\"button\" data-go=\"FO\">Draw it</button>"],
+      ["9. One-half of a convex lens is covered with a black paper. Will this lens produce a complete image of the object?","<b>Yes.</b> Every point of the object sends rays to all parts of the lens. Rays through the uncovered half still meet to form every point of the image. Only the brightness falls, because less light gets through. <button class=\"btn small\" type=\"button\" data-jump=\"half\">See section 7</button>"],
+      ["10. An object 5 cm long is held 25 cm from a converging lens of focal length 10 cm. Draw the ray diagram.","The object is beyond 2F<sub>1</sub> (2F = 20 cm), so the image is between F<sub>2</sub> and 2F<sub>2</sub>: real, inverted and diminished. The board in section 5 also has <i>f</i> = 10 cm, so set the object at 25 cm to draw it. Next class, the lens formula will give the exact answer: <i>v</i> ≈ 16.7 cm, height ≈ 3.3 cm. <button class=\"btn small\" type=\"button\" data-dist=\"25\">Draw it at 25 cm</button>"]
+    ];
+    $("#qa").innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+    $("#qa").addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b) return;
+      if(b.dataset.go){ EXP.cx.setCase(b.dataset.go); $("#convex").scrollIntoView({behavior:"smooth",block:"start"}); }
+      if(b.dataset.dist){ EXP.cx.setDist(+b.dataset.dist); $("#convex").scrollIntoView({behavior:"smooth",block:"start"}); }
+      if(b.dataset.jump) document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    const QZ=[
+      {q:"Parallel rays pass through a concave lens. After refraction they",o:["meet at F₂","appear to come from F₁","stay parallel","go back the same way"],a:1,w:"A concave lens diverges light. Traced back, the rays seem to come from the focus F₁ on the same side."},
+      {q:"A ray of light passing through the optical centre of a lens",o:["bends towards the axis","bends away from the axis","goes straight on","comes out parallel to the axis"],a:2,w:"That is Rule 3: a ray through O passes without any deviation."},
+      {q:"A convex lens burns paper in sunlight when the paper is held",o:["touching the lens","at the focus","at 2F","anywhere behind the lens"],a:1,w:"Parallel sunlight meets at the focus, making a sharp, hot image of the Sun there."},
+      {q:"To get a real image of the same size from a convex lens, the object must be",o:["at F₁","between F₁ and O","at 2F₁","at infinity"],a:2,w:"At 2F₁ the image forms at 2F₂: real, inverted, same size."},
+      {q:"A convex lens gives a virtual, erect, enlarged image when the object is",o:["beyond 2F₁","at 2F₁","between F₁ and 2F₁","between F₁ and O"],a:3,w:"Only between F₁ and O do the refracted rays spread apart, so the image is virtual. This is a magnifying glass."},
+      {q:"The image formed by a concave lens is always",o:["real, inverted, enlarged","virtual, erect, diminished","virtual, inverted, diminished","real, erect, same size"],a:1,w:"Wherever the object is, a concave lens gives a virtual, erect, diminished image between F₁ and O."},
+      {q:"If half of a convex lens is covered with black paper, the image",o:["disappears","is only half formed","is complete but dimmer","becomes virtual"],a:2,w:"Rays through the open half still form every point of the image. Less light gets through, so it is dimmer."}
+    ];
+    const box=$("#qz"), score=$("#qz-score"); let right=0, done=0;
+    function render(){
+      right=0; done=0; score.textContent="";
+      box.innerHTML=QZ.map((x,i)=>`<div class="qz" data-q="${i}"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("");
+    }
+    box.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const card=b.closest(".qz"), x=QZ[+card.dataset.q], j=+b.dataset.j;
+      $$("button",card).forEach((y,k)=>{ y.disabled=true; if(k===x.a) y.classList.add("right"); else if(k===j) y.classList.add("wrong"); });
+      const w=$(".why",card); w.hidden=false; w.textContent=(j===x.a?"Correct. ":"Not quite. ")+x.w;
+      done++; if(j===x.a) right++; score.textContent=`${right} / ${done}`;
+    });
+    $("#qz-reset").addEventListener("click",render);
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
